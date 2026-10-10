@@ -1,0 +1,413 @@
+{
+ "id": "2017-pp1-Q12",
+ "points": {
+  "A": [
+   -9,
+   -9,
+   0
+  ],
+  "B": [
+   9,
+   -9,
+   0
+  ],
+  "C": [
+   9,
+   9,
+   0
+  ],
+  "D": [
+   -9,
+   9,
+   0
+  ],
+  "V": [
+   0,
+   0,
+   12
+  ],
+  "O": [
+   0,
+   0,
+   0
+  ],
+  "E": [
+   19,
+   -6,
+   0
+  ],
+  "F": [
+   31,
+   -6,
+   0
+  ],
+  "G": [
+   31,
+   6,
+   0
+  ],
+  "H": [
+   19,
+   6,
+   0
+  ],
+  "W": [
+   25,
+   0,
+   8
+  ],
+  "K": [
+   25,
+   0,
+   0
+  ]
+ },
+ "aux_points": {
+  "N": [
+   31,
+   0,
+   0
+  ]
+ },
+ "faces": [
+  [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  [
+   "V",
+   "A",
+   "B"
+  ],
+  [
+   "V",
+   "B",
+   "C"
+  ],
+  [
+   "V",
+   "C",
+   "D"
+  ],
+  [
+   "V",
+   "D",
+   "A"
+  ],
+  [
+   "E",
+   "F",
+   "G",
+   "H"
+  ],
+  [
+   "W",
+   "E",
+   "F"
+  ],
+  [
+   "W",
+   "F",
+   "G"
+  ],
+  [
+   "W",
+   "G",
+   "H"
+  ],
+  [
+   "W",
+   "H",
+   "E"
+  ]
+ ],
+ "edges": [
+  [
+   "A",
+   "B"
+  ],
+  [
+   "B",
+   "C"
+  ],
+  [
+   "C",
+   "D"
+  ],
+  [
+   "D",
+   "A"
+  ],
+  [
+   "V",
+   "A"
+  ],
+  [
+   "B",
+   "V"
+  ],
+  [
+   "C",
+   "V"
+  ],
+  [
+   "D",
+   "V"
+  ],
+  [
+   "E",
+   "F"
+  ],
+  [
+   "F",
+   "G"
+  ],
+  [
+   "G",
+   "H"
+  ],
+  [
+   "H",
+   "E"
+  ],
+  [
+   "W",
+   "E"
+  ],
+  [
+   "F",
+   "W"
+  ],
+  [
+   "G",
+   "W"
+  ],
+  [
+   "H",
+   "W"
+  ],
+  [
+   "V",
+   "O"
+  ],
+  [
+   "W",
+   "K"
+  ]
+ ],
+ "given": {},
+ "parts": {
+  "a": {
+   "tab": "(a)",
+   "legend": [
+    {
+     "color": "#2563eb",
+     "text": "Larger pyramid"
+    },
+    {
+     "color": "#16a34a",
+     "text": "Smaller pyramid"
+    },
+    {
+     "text": "Base areas 4 : 9, so lengths 2 : 3 and volumes 8 : 27"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "color": "#2563eb"
+     },
+     {
+      "pts": [
+       "V",
+       "A",
+       "B"
+      ],
+      "color": "#2563eb"
+     },
+     {
+      "pts": [
+       "V",
+       "B",
+       "C"
+      ],
+      "color": "#2563eb"
+     },
+     {
+      "pts": [
+       "V",
+       "C",
+       "D"
+      ],
+      "color": "#2563eb"
+     },
+     {
+      "pts": [
+       "V",
+       "D",
+       "A"
+      ],
+      "color": "#2563eb"
+     },
+     {
+      "pts": [
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "color": "#16a34a"
+     },
+     {
+      "pts": [
+       "W",
+       "E",
+       "F"
+      ],
+      "color": "#16a34a"
+     },
+     {
+      "pts": [
+       "W",
+       "F",
+       "G"
+      ],
+      "color": "#16a34a"
+     },
+     {
+      "pts": [
+       "W",
+       "G",
+       "H"
+      ],
+      "color": "#16a34a"
+     },
+     {
+      "pts": [
+       "W",
+       "H",
+       "E"
+      ],
+      "color": "#16a34a"
+     }
+    ]
+   },
+   "answer": [
+    "Prism volume = 84 × 20 = 1680 cm³",
+    "Base areas 4 : 9, so lengths 2 : 3 and volumes (2/3)³ = 8/27",
+    "V + (8/27)V = 1680, so (35/27)V = 1680",
+    "V = 1296",
+    "The volume of the larger pyramid is 1296 cm³."
+   ]
+  },
+  "b": {
+   "tab": "(b)",
+   "legend": [
+    {
+     "color": "#16a34a",
+     "text": "Smaller pyramid"
+    },
+    {
+     "text": "Height of the larger pyramid = 12 cm (VO)"
+    },
+    {
+     "text": "N = mid-point of FG, WN = slant height of a face"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "E",
+       "F",
+       "G",
+       "H"
+      ],
+      "color": "#16a34a"
+     },
+     {
+      "pts": [
+       "W",
+       "E",
+       "F"
+      ],
+      "color": "#16a34a"
+     },
+     {
+      "pts": [
+       "W",
+       "F",
+       "G"
+      ],
+      "color": "#16a34a"
+     },
+     {
+      "pts": [
+       "W",
+       "G",
+       "H"
+      ],
+      "color": "#16a34a"
+     },
+     {
+      "pts": [
+       "W",
+       "H",
+       "E"
+      ],
+      "color": "#16a34a"
+     }
+    ]
+   },
+   "aux": {
+    "points": [
+     "N"
+    ],
+    "lines": [
+     [
+      "W",
+      "N"
+     ],
+     [
+      "K",
+      "N"
+     ]
+    ],
+    "angles": [
+     {
+      "at": "K",
+      "from": "W",
+      "to": "N",
+      "right": true
+     }
+    ]
+   },
+   "answer": [
+    "Base of larger pyramid: (1/3)(base area)(12) = 1296, base area = 324, side = 18 cm",
+    "Smaller pyramid: side = (2/3)(18) = 12 cm, height = (2/3)(12) = 8 cm",
+    "Slant height WN = √(8² + 6²) = 10 cm",
+    "Total surface area = 12² + 4 × (1/2)(12)(10) = 144 + 240 = 384 cm²"
+   ]
+  }
+ },
+ "view": {
+  "position": [
+   28.5331,
+   -82.4215,
+   32.1935
+  ],
+  "target": [
+   14,
+   0,
+   5
+  ]
+ }
+}

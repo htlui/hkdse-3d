@@ -1,0 +1,196 @@
+{
+ "id": "2014-pp1-Q14",
+ "points": {
+  "V": [
+   0,
+   0,
+   0
+  ],
+  "A": [
+   0,
+   0,
+   36
+  ],
+  "B": [
+   27,
+   0,
+   36
+  ],
+  "C": [
+   0,
+   0,
+   64
+  ],
+  "D": [
+   48,
+   0,
+   64
+  ],
+  "E": [
+   0,
+   0,
+   96
+  ],
+  "F": [
+   72,
+   0,
+   96
+  ]
+ },
+ "solids": [
+  {
+   "id": "vessel",
+   "type": "frustum",
+   "center": [
+    0,
+    0,
+    36
+   ],
+   "height": 60,
+   "r1": 27,
+   "r2": 72
+  },
+  {
+   "id": "tip",
+   "type": "frustum",
+   "center": [
+    0,
+    0,
+    36
+   ],
+   "height": 36,
+   "r1": 27,
+   "r2": 0,
+   "axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "water",
+   "type": "frustum",
+   "center": [
+    0,
+    0,
+    36
+   ],
+   "height": 28,
+   "r1": 27,
+   "r2": 48
+  }
+ ],
+ "faces": [],
+ "edges": [
+  [
+   "V",
+   "E"
+  ],
+  [
+   "A",
+   "B"
+  ],
+  [
+   "C",
+   "D"
+  ],
+  [
+   "E",
+   "F"
+  ]
+ ],
+ "given": {
+  "lengths": [
+   {
+    "p": [
+     "E",
+     "F"
+    ],
+    "value": 72,
+    "text": "72 cm"
+   },
+   {
+    "p": [
+     "A",
+     "E"
+    ],
+    "value": 60,
+    "text": "60 cm"
+   },
+   {
+    "p": [
+     "A",
+     "C"
+    ],
+    "value": 28,
+    "text": "28 cm"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "tab": "(a)",
+   "legend": [
+    {
+     "color": "#2563eb",
+     "text": "Water in the vessel (depth 28 cm)"
+    },
+    {
+     "text": "The vessel is the inverted cone (r = 72, h = 96) with its lower 36 cm cut off"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "water",
+      "color": "#2563eb"
+     }
+    ]
+   },
+   "answer": [
+    "Radius at the bottom of the vessel = 72 × 36/96 = 27 cm",
+    "Radius at the water surface = 72 × 64/96 = 48 cm",
+    "Slant height of the wet part = √(28² + (48 − 27)²) = 35 cm",
+    "Wet curved surface area = π(27 + 48)(35) = 2625π cm²"
+   ]
+  },
+  "b": {
+   "tab": "(b)",
+   "legend": [
+    {
+     "color": "#2563eb",
+     "text": "Water in the vessel"
+    },
+    {
+     "text": "Water surface is at height 36 + 28 = 64 cm above the cone apex V"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "water",
+      "color": "#2563eb"
+     }
+    ]
+   },
+   "answer": [
+    "Volume of water = (1/3)π(48²)(64) − (1/3)π(27²)(36)",
+    "= 49152π − 8748π = 40404π cm³ ≈ 126900 cm³ ≈ 0.127 m³",
+    "0.127 m³ > 0.1 m³",
+    "The claim is agreed."
+   ]
+  }
+ },
+ "view": {
+  "position": [
+   95.825726,
+   -294.921261,
+   164.866647
+  ],
+  "target": [
+   0,
+   0,
+   52
+  ]
+ }
+}

@@ -1,0 +1,276 @@
+{
+ "id": "2018-pp1-Q14",
+ "points": {
+  "V": [
+   0,
+   0,
+   0
+  ],
+  "A": [
+   0,
+   0,
+   60
+  ],
+  "B": [
+   20,
+   0,
+   60
+  ],
+  "C": [
+   0,
+   0,
+   48
+  ],
+  "D": [
+   16,
+   0,
+   48
+  ],
+  "S": [
+   0,
+   0,
+   44.271887
+  ],
+  "P": [
+   -45,
+   0,
+   0
+  ],
+  "Q": [
+   -45,
+   0,
+   64
+  ],
+  "R": [
+   -37,
+   0,
+   0
+  ]
+ },
+ "solids": [
+  {
+   "id": "tin",
+   "type": "frustum",
+   "center": [
+    -45,
+    0,
+    0
+   ],
+   "height": 64,
+   "r1": 8,
+   "r2": 8
+  },
+  {
+   "id": "vessel",
+   "type": "frustum",
+   "center": [
+    0,
+    0,
+    60
+   ],
+   "height": 60,
+   "r1": 20,
+   "r2": 0,
+   "axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "water",
+   "type": "frustum",
+   "center": [
+    0,
+    0,
+    48
+   ],
+   "height": 48,
+   "r1": 16,
+   "r2": 0,
+   "axis": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "id": "ball",
+   "type": "sphere",
+   "center": [
+    0,
+    0,
+    44.271887
+   ],
+   "r": 14
+  }
+ ],
+ "faces": [],
+ "edges": [
+  [
+   "V",
+   "A"
+  ],
+  [
+   "A",
+   "B"
+  ],
+  [
+   "C",
+   "D"
+  ],
+  [
+   "P",
+   "Q"
+  ],
+  [
+   "P",
+   "R"
+  ]
+ ],
+ "given": {
+  "lengths": [
+   {
+    "p": [
+     "P",
+     "Q"
+    ],
+    "value": 64,
+    "text": "64 cm"
+   },
+   {
+    "p": [
+     "P",
+     "R"
+    ],
+    "value": 8,
+    "text": "8 cm"
+   },
+   {
+    "p": [
+     "A",
+     "B"
+    ],
+    "value": 20,
+    "text": "20 cm"
+   },
+   {
+    "p": [
+     "V",
+     "A"
+    ],
+    "value": 60,
+    "text": "60 cm"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "tab": "(a)",
+   "legend": [
+    {
+     "color": "#2563eb",
+     "text": "Container (full of water)"
+    },
+    {
+     "color": "#16a34a",
+     "text": "The same water in the conical vessel"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "tin",
+      "color": "#2563eb"
+     },
+     {
+      "id": "water",
+      "color": "#16a34a"
+     }
+    ]
+   },
+   "answer": [
+    "Volume of water = π(8²)(64)",
+    "= 4096π cm³"
+   ]
+  },
+  "b": {
+   "tab": "(b)",
+   "legend": [
+    {
+     "color": "#16a34a",
+     "text": "Water in the vessel"
+    },
+    {
+     "color": "#dc2626",
+     "text": "Depth of water VC"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "water",
+      "color": "#16a34a"
+     }
+    ],
+    "lines": [
+     {
+      "pts": [
+       "V",
+       "C"
+      ],
+      "color": "#dc2626"
+     }
+    ]
+   },
+   "answer": [
+    "Let h cm be the depth. The radius of the water surface is h/3 cm (20 : 60 = 1 : 3)",
+    "(1/3)π(h/3)² h = 4096π",
+    "h³ = 110592",
+    "h = 48",
+    "The depth of water is 48 cm."
+   ]
+  },
+  "c": {
+   "tab": "(c)",
+   "legend": [
+    {
+     "color": "#dc2626",
+     "text": "Metal sphere, radius 14 cm"
+    },
+    {
+     "text": "The vessel is drawn with the sphere resting at the bottom"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "ball",
+      "color": "#dc2626"
+     },
+     {
+      "id": "water",
+      "color": "#16a34a"
+     }
+    ]
+   },
+   "answer": [
+    "Volume not occupied by water = (1/3)π(20²)(60) − 4096π = 3904π cm³",
+    "Volume of sphere = (4/3)π(14³) = (10976/3)π ≈ 3658.67π cm³ < 3904π cm³",
+    "The water will not overflow."
+   ]
+  }
+ },
+ "view": {
+  "position": [
+   28.557148,
+   -134.055119,
+   79.303021
+  ],
+  "target": [
+   -15,
+   0,
+   28
+  ]
+ }
+}

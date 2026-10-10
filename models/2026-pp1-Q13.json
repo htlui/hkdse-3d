@@ -1,0 +1,270 @@
+{
+ "id": "2026-pp1-Q13",
+ "points": {
+  "S": [
+   -25,
+   0,
+   10
+  ],
+  "T": [
+   -15,
+   0,
+   10
+  ],
+  "X": [
+   0,
+   0,
+   6
+  ],
+  "Y": [
+   15,
+   0,
+   9
+  ],
+  "Z": [
+   35,
+   0,
+   15
+  ]
+ },
+ "solids": [
+  {
+   "id": "ball",
+   "type": "sphere",
+   "center": [
+    -25,
+    0,
+    10
+   ],
+   "r": 10
+  },
+  {
+   "id": "X",
+   "type": "frustum",
+   "center": [
+    0,
+    0,
+    0
+   ],
+   "height": 6,
+   "r1": 3.3333333333333335,
+   "r2": 3.3333333333333335
+  },
+  {
+   "id": "Y",
+   "type": "frustum",
+   "center": [
+    15,
+    0,
+    0
+   ],
+   "height": 9,
+   "r1": 5,
+   "r2": 5
+  },
+  {
+   "id": "Z",
+   "type": "frustum",
+   "center": [
+    35,
+    0,
+    0
+   ],
+   "height": 15,
+   "r1": 8.333333333333334,
+   "r2": 8.333333333333334
+  }
+ ],
+ "faces": [],
+ "edges": [
+  [
+   "S",
+   "T"
+  ],
+  [
+   "P1",
+   "X"
+  ],
+  [
+   "P1",
+   "Q1"
+  ],
+  [
+   "P2",
+   "Y"
+  ],
+  [
+   "P2",
+   "Q2"
+  ],
+  [
+   "P3",
+   "Z"
+  ],
+  [
+   "P3",
+   "Q3"
+  ]
+ ],
+ "given": {
+  "lengths": [
+   {
+    "p": [
+     "S",
+     "T"
+    ],
+    "value": 10,
+    "text": "10 cm"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "tab": "(a)",
+   "legend": [
+    {
+     "color": "#dc2626",
+     "text": "Sphere, radius 10 cm"
+    },
+    {
+     "color": "#16a34a",
+     "text": "X"
+    },
+    {
+     "color": "#2563eb",
+     "text": "Y"
+    },
+    {
+     "color": "#ea580c",
+     "text": "Z"
+    },
+    {
+     "text": "Radii in the ratio 2 : 3 : 5"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "ball",
+      "color": "#dc2626"
+     },
+     {
+      "id": "X",
+      "color": "#16a34a"
+     },
+     {
+      "id": "Y",
+      "color": "#2563eb"
+     },
+     {
+      "id": "Z",
+      "color": "#ea580c"
+     }
+    ]
+   },
+   "answer": [
+    "The cylinders are similar, so volumes are in the ratio 2³ : 3³ : 5³ = 8 : 27 : 125",
+    "Volume of sphere = (4/3)π(10³) = (4000/3)π cm³",
+    "Volume of Y = (4000/3)π × 27/(8 + 27 + 125) = 225π cm³"
+   ]
+  },
+  "b-i": {
+   "tab": "(b)(i)",
+   "legend": [
+    {
+     "color": "#2563eb",
+     "text": "Cylinder Y: height 9 cm"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "Y",
+      "color": "#2563eb"
+     }
+    ]
+   },
+   "answer": [
+    "π(r₂²)(9) = 225π",
+    "r₂² = 25",
+    "r₂ = 5"
+   ]
+  },
+  "b-ii": {
+   "tab": "(b)(ii)",
+   "legend": [
+    {
+     "color": "#ea580c",
+     "text": "Cylinder Z"
+    },
+    {
+     "color": "#dc2626",
+     "text": "Sphere"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "Z",
+      "color": "#ea580c"
+     },
+     {
+      "id": "ball",
+      "color": "#dc2626"
+     }
+    ]
+   },
+   "answer": [
+    "r₃ = (5/3)(5) = 25/3 cm; similar cylinders, so height of Z = (5/3)(9) = 15 cm",
+    "Total surface area of Z = 2π(25/3)(25/3 + 15) = (3500/9)π ≈ 388.9π cm²",
+    "Surface area of the sphere = 4π(10²) = 400π cm²",
+    "388.9π < 400π",
+    "The claim is disagreed."
+   ]
+  }
+ },
+ "view": {
+  "position": [
+   57.8023,
+   -130.6902,
+   59.303
+  ],
+  "target": [
+   5,
+   0,
+   8
+  ]
+ },
+ "aux_points": {
+  "P1": [
+   0,
+   0,
+   0
+  ],
+  "P2": [
+   15,
+   0,
+   0
+  ],
+  "P3": [
+   35,
+   0,
+   0
+  ],
+  "Q1": [
+   3.333333,
+   0,
+   0
+  ],
+  "Q2": [
+   20,
+   0,
+   0
+  ],
+  "Q3": [
+   43.333333,
+   0,
+   0
+  ]
+ }
+}

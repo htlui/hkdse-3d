@@ -51,11 +51,49 @@ async function start() {
   }
 }
 
+// Curved solids: `frustum` (cone r2=0, cylinder r1=r2; base circle at `center`, rising `height` along `axis`), `sphere`, `hemisphere` (lower bowl, open on top).
+function solidData(s) {
+  const c = new THREE.Vector3(...(s.center || [0, 0, 0]));
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...(s.axis || [0, 0, 1])).normalize());
+  const place = (x, y, z) => new THREE.Vector3(x, y, z).applyQuaternion(q).add(c);
+  const arc = (f, t0, t1, n = 64) => Array.from({ length: n + 1 }, (_, i) => f(t0 + ((t1 - t0) * i) / n));
+  let geo;
+  const rings = [];
+  const gens = [];
+  if (s.type === 'sphere' || s.type === 'hemisphere') {
+    const r = s.r;
+    const bowl = s.type === 'hemisphere';
+    geo = bowl ? new THREE.SphereGeometry(r, 48, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2) : new THREE.SphereGeometry(r, 48, 32);
+    const t0 = bowl ? Math.PI : 0;
+    rings.push(arc((t) => place(r * Math.cos(t), 0, r * Math.sin(t)), 0, Math.PI * 2));
+    rings.push(arc((t) => place(r * Math.cos(t), r * Math.sin(t), 0), t0, Math.PI * 2));
+    rings.push(arc((t) => place(0, r * Math.sin(t), r * Math.cos(t)), t0, Math.PI * 2));
+  } else {
+    const h = s.height;
+    const r1 = s.r1;
+    const r2 = s.r2 || 0;
+    geo = new THREE.CylinderGeometry(r2, r1, h, 64, 1);
+    geo.translate(0, h / 2, 0);
+    rings.push(arc((t) => place(r1 * Math.cos(t), 0, r1 * Math.sin(t)), 0, Math.PI * 2));
+    if (r2 > 0) rings.push(arc((t) => place(r2 * Math.cos(t), h, r2 * Math.sin(t)), 0, Math.PI * 2));
+    for (const a of [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2]) gens.push([place(r1 * Math.cos(a), 0, r1 * Math.sin(a)), place(r2 * Math.cos(a), h, r2 * Math.sin(a))]);
+  }
+  geo.applyQuaternion(q);
+  geo.translate(c.x, c.y, c.z);
+  return { geo, rings, gens };
+}
+
 function build(model) {
   const stage = $('stage');
   const P = {};
   for (const [k, v] of Object.entries({ ...model.points, ...(model.aux_points || {}) })) P[k] = new THREE.Vector3(...v);
+  const solids = {};
+  for (const s of model.solids || []) solids[s.id] = solidData(s);
   const box = new THREE.Box3().setFromPoints(Object.values(P));
+  for (const o of Object.values(solids)) {
+    o.geo.computeBoundingBox();
+    box.union(o.geo.boundingBox);
+  }
   const center = box.getCenter(new THREE.Vector3());
   const radius = box.getBoundingSphere(new THREE.Sphere()).radius;
 
@@ -158,6 +196,15 @@ function build(model) {
     m1.renderOrder = 0;
     base.add(m1, new THREE.Mesh(geo, tintMat));
   }
+  for (const o of Object.values(solids)) {
+    const m1 = new THREE.Mesh(o.geo, depthMat);
+    m1.renderOrder = 0;
+    base.add(m1, new THREE.Mesh(o.geo, tintMat));
+    for (const pts of [...o.rings, ...o.gens]) {
+      base.add(line(pts, { color: 0xa6a6a6, width: 1.5, dashed: true, depthTest: false, order: 1 }));
+      base.add(line(pts, { color: 0x111111, width: 2, order: 2 }));
+    }
+  }
   for (const [a, b] of model.edges || []) edge(base, a, b, 0x111111, 2.5);
   for (const name of Object.keys(model.points)) pointLabel(name, base, 'pt');
   scene.add(base);
@@ -185,6 +232,14 @@ function build(model) {
       mesh.renderOrder = 3;
       hi.add(mesh);
       hi.add(line([...f.pts, f.pts[0]].map((n) => P[n]), { color, width: 3, depthTest: false, order: 4 }));
+    }
+    for (const sh of (part.highlight && part.highlight.solids) || []) {
+      const color = new THREE.Color(sh.color);
+      const o = solids[sh.id];
+      const mesh = new THREE.Mesh(o.geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthTest: false, depthWrite: false }));
+      mesh.renderOrder = 3;
+      hi.add(mesh);
+      for (const pts of o.rings) hi.add(line(pts, { color, width: 3, depthTest: false, order: 4 }));
     }
     for (const l of (part.highlight && part.highlight.lines) || []) hi.add(line(l.pts.map((n) => P[n]), { color: new THREE.Color(l.color), width: 4, depthTest: false, order: 4 }));
     for (const a of (part.highlight && part.highlight.angles) || []) hi.add(angleMark(a, 0xb0114f, 'ang'));

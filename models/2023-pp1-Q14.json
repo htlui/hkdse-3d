@@ -1,0 +1,237 @@
+{
+ "id": "2023-pp1-Q14",
+ "points": {
+  "O": [
+   0,
+   0,
+   0
+  ],
+  "V": [
+   0,
+   0,
+   48
+  ],
+  "B": [
+   14,
+   0,
+   0
+  ],
+  "N": [
+   3.5,
+   0,
+   36
+  ],
+  "S1": [
+   32,
+   0,
+   10.5
+  ],
+  "S2": [
+   54,
+   0,
+   10.5
+  ]
+ },
+ "solids": [
+  {
+   "id": "Y",
+   "type": "frustum",
+   "center": [
+    0,
+    0,
+    0
+   ],
+   "height": 36,
+   "r1": 14,
+   "r2": 3.5
+  },
+  {
+   "id": "X",
+   "type": "frustum",
+   "center": [
+    0,
+    0,
+    36
+   ],
+   "height": 12,
+   "r1": 3.5,
+   "r2": 0
+  },
+  {
+   "id": "s1",
+   "type": "sphere",
+   "center": [
+    32,
+    0,
+    10.5
+   ],
+   "r": 10.5
+  },
+  {
+   "id": "s2",
+   "type": "sphere",
+   "center": [
+    54,
+    0,
+    10.5
+   ],
+   "r": 10.5
+  }
+ ],
+ "faces": [],
+ "edges": [
+  [
+   "O",
+   "V"
+  ],
+  [
+   "O",
+   "B"
+  ],
+  [
+   "M",
+   "N"
+  ]
+ ],
+ "given": {
+  "lengths": [
+   {
+    "p": [
+     "O",
+     "B"
+    ],
+    "value": 14,
+    "text": "14 cm"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "tab": "(a)",
+   "legend": [
+    {
+     "color": "#2563eb",
+     "text": "Whole cone: base radius 14 cm, curved surface area 700π cm²"
+    },
+    {
+     "text": "l = slant height VB, h = height VO"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "Y",
+      "color": "#ea580c"
+     },
+     {
+      "id": "X",
+      "color": "#2563eb"
+     }
+    ]
+   },
+   "aux": {
+    "points": [],
+    "lines": [
+     [
+      "V",
+      "B"
+     ]
+    ],
+    "angles": [
+     {
+      "at": "O",
+      "from": "V",
+      "to": "B",
+      "right": true
+     }
+    ]
+   },
+   "answer": [
+    "Let l cm be the slant height: π(14)(l) = 700π, so l = 50",
+    "Height = √(50² − 14²) = 48 cm"
+   ]
+  },
+  "b-i": {
+   "tab": "(b)(i)",
+   "legend": [
+    {
+     "color": "#ea580c",
+     "text": "Frustum Y"
+    },
+    {
+     "color": "#2563eb",
+     "text": "Cone X"
+    },
+    {
+     "text": "Curved areas of X : whole cone = 1 : 16"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "Y",
+      "color": "#ea580c"
+     }
+    ]
+   },
+   "answer": [
+    "Cone X is similar to the whole cone; (scale factor)² = 1/(15 + 1) = 1/16, so scale factor = 1/4",
+    "Volume of Y = (1/3)π(14²)(48)[1 − (1/4)³] = 3136π × 63/64",
+    "= 3087π cm³"
+   ]
+  },
+  "b-ii": {
+   "tab": "(b)(ii)",
+   "legend": [
+    {
+     "color": "#ea580c",
+     "text": "Frustum Y"
+    },
+    {
+     "color": "#dc2626",
+     "text": "The 2 identical spheres"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "Y",
+      "color": "#ea580c"
+     },
+     {
+      "id": "s1",
+      "color": "#dc2626"
+     },
+     {
+      "id": "s2",
+      "color": "#dc2626"
+     }
+    ]
+   },
+   "answer": [
+    "Let d cm be the diameter of each sphere: (4/3)π(d/2)³ = 3087π / 2",
+    "d = 21",
+    "The diameter of each sphere is 21 cm."
+   ]
+  }
+ },
+ "view": {
+  "position": [
+   68.5571,
+   -134.0551,
+   71.303
+  ],
+  "target": [
+   25,
+   0,
+   20
+  ]
+ },
+ "aux_points": {
+  "M": [
+   0,
+   0,
+   36
+  ]
+ }
+}

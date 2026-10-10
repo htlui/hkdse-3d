@@ -1,0 +1,197 @@
+{
+ "id": "2020-pp1-Q12",
+ "points": {
+  "V": [
+   0,
+   0,
+   36
+  ],
+  "O1": [
+   0,
+   0,
+   0
+  ],
+  "O2": [
+   0,
+   0,
+   12
+  ],
+  "O3": [
+   0,
+   0,
+   24
+  ],
+  "A": [
+   15,
+   0,
+   0
+  ],
+  "B": [
+   10,
+   0,
+   12
+  ],
+  "C": [
+   5,
+   0,
+   24
+  ]
+ },
+ "solids": [
+  {
+   "id": "bottom",
+   "type": "frustum",
+   "center": [
+    0,
+    0,
+    0
+   ],
+   "height": 12,
+   "r1": 15,
+   "r2": 10
+  },
+  {
+   "id": "middle",
+   "type": "frustum",
+   "center": [
+    0,
+    0,
+    12
+   ],
+   "height": 12,
+   "r1": 10,
+   "r2": 5
+  },
+  {
+   "id": "top",
+   "type": "frustum",
+   "center": [
+    0,
+    0,
+    24
+   ],
+   "height": 12,
+   "r1": 5,
+   "r2": 0
+  }
+ ],
+ "faces": [],
+ "edges": [
+  [
+   "V",
+   "O1"
+  ],
+  [
+   "O1",
+   "A"
+  ],
+  [
+   "O2",
+   "B"
+  ],
+  [
+   "O3",
+   "C"
+  ]
+ ],
+ "given": {
+  "lengths": [
+   {
+    "p": [
+     "V",
+     "O1"
+    ],
+    "value": 36,
+    "text": "36 cm"
+   },
+   {
+    "p": [
+     "O1",
+     "A"
+    ],
+    "value": 15,
+    "text": "15 cm"
+   }
+  ]
+ },
+ "parts": {
+  "a": {
+   "tab": "(a)",
+   "legend": [
+    {
+     "color": "#ea580c",
+     "text": "Middle part"
+    },
+    {
+     "text": "Three parts of equal height 12 cm"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "middle",
+      "color": "#ea580c"
+     }
+    ]
+   },
+   "answer": [
+    "Cone above the 2nd plane: height 24 cm, radius 15 × 24/36 = 10 cm. Cone above the 1st plane: height 12 cm, radius 5 cm",
+    "Volume of the middle part = (1/3)π(10²)(24) − (1/3)π(5²)(12)",
+    "= 800π − 100π = 700π cm³"
+   ]
+  },
+  "b": {
+   "tab": "(b)",
+   "legend": [
+    {
+     "color": "#ea580c",
+     "text": "Middle part, curved surface"
+    },
+    {
+     "text": "Radii 10 cm and 5 cm"
+    }
+   ],
+   "highlight": {
+    "solids": [
+     {
+      "id": "middle",
+      "color": "#ea580c"
+     }
+    ]
+   },
+   "aux": {
+    "points": [
+     "B",
+     "C"
+    ],
+    "lines": [
+     [
+      "O2",
+      "B"
+     ],
+     [
+      "O3",
+      "C"
+     ]
+    ]
+   },
+   "answer": [
+    "Slant heights: √(10² + 24²) = 26 cm and √(5² + 12²) = 13 cm",
+    "Curved surface area = π(10)(26) − π(5)(13) = 260π − 65π",
+    "= 195π cm²"
+   ]
+  }
+ },
+ "view": {
+  "position": [
+   34.8457,
+   -107.2441,
+   59.0424
+  ],
+  "target": [
+   0,
+   0,
+   18
+  ]
+ }
+}
