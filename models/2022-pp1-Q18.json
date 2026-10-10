@@ -190,7 +190,11 @@
       "right": true
      }
     ]
-   }
+   },
+   "answer": [
+    "θ ≈ 38.99° < 40°",
+    "The claim is not correct"
+   ]
   }
  },
  "view": {

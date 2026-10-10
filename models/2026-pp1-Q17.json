@@ -269,7 +269,11 @@
       "right": true
      }
     ]
-   }
+   },
+   "answer": [
+    "θ ≈ 48.87° < 50°",
+    "The claim is correct"
+   ]
   }
  },
  "view": {

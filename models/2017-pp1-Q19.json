@@ -152,7 +152,10 @@
      }
     ]
    },
-   "aux": {}
+   "aux": {},
+   "answer": [
+    "CF ≈ 11.41 cm"
+   ]
   },
   "b-ii": {
    "tab": "(b)(ii)",
@@ -174,7 +177,10 @@
      }
     ]
    },
-   "aux": {}
+   "aux": {},
+   "answer": [
+    "Area of △ABF ≈ 458.19 cm²"
+   ]
   },
   "b-iii": {
    "tab": "(b)(iii)",
@@ -247,7 +253,10 @@
       "right": true
      }
     ]
-   }
+   },
+   "answer": [
+    "Inclination ≈ 21.35°"
+   ]
   },
   "b-iv": {
    "tab": "(b)(iv)",
@@ -269,7 +278,11 @@
      }
     ]
    },
-   "aux": {}
+   "aux": {},
+   "answer": [
+    "Area of △BDF ≈ 426.74 cm² < 460 cm²",
+    "Disagree"
+   ]
   }
  },
  "view": {

@@ -214,7 +214,10 @@
       "right": true
      }
     ]
-   }
+   },
+   "answer": [
+    "Shortest distance ≈ 11.17 cm"
+   ]
   },
   "b-ii": {
    "tab": "(b)(ii)",
@@ -307,7 +310,11 @@
       "right": true
      }
     ]
-   }
+   },
+   "answer": [
+    "Shortest PX ≈ 8.06 cm > 8 cm",
+    "The claim is correct"
+   ]
   }
  },
  "view": {

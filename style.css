@@ -16,6 +16,9 @@ body { display: flex; flex-direction: column; height: 100dvh; padding: env(safe-
 #legend { margin: 0; padding: 6px 12px; min-height: 1.6em; font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
 #legend i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; border-radius: 2px; vertical-align: -1px; }
 
+#answer { margin: 0; padding: 8px 12px; background: #fff7e0; border-top: 1px solid #e6c766; font-weight: 600; }
+#answer p { margin: 2px 0; }
+
 #ctrl { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 12px 12px; border-top: 1px solid #ddd; }
 #ctrl button { flex: 1 1 auto; min-height: 44px; padding: 6px 12px; border: 1px solid #888; border-radius: 8px; background: #fff; font: inherit; }
 #ctrl button[aria-pressed="true"] { background: #e8eefc; border-color: #1f4fbf; }

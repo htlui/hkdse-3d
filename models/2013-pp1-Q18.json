@@ -150,7 +150,10 @@
      }
     ]
    },
-   "aux": {}
+   "aux": {},
+   "answer": [
+    "AC ≈ 28.1 cm"
+   ]
   },
   "b-ii": {
    "tab": "(b)(ii)",
@@ -220,7 +223,11 @@
       "right": true
      }
     ]
-   }
+   },
+   "answer": [
+    "∠ANC ≈ 89.06° (or 90.94°), not 90°",
+    "∠ANM is not the angle between face BCM and the ground: disagree"
+   ]
   }
  },
  "view": {

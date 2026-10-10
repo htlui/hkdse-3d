@@ -199,7 +199,12 @@
       "right": true
      }
     ]
-   }
+   },
+   "answer": [
+    "CP ≈ 11.39 cm, not perpendicular to AD",
+    "∠BPC ≈ 44.5° is not the angle between faces ABD and ACD: claim is incorrect",
+    "The actual angle ≈ 43.8°"
+   ]
   }
  },
  "view": {

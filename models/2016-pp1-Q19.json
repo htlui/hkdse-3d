@@ -174,7 +174,12 @@
       "C"
      ]
     ]
-   }
+   },
+   "answer": [
+    "∠ACD ≈ 86.5° ≠ 90°, so AC is not perpendicular to plane BCD",
+    "∠ABC is not the angle between AB and face BCD: disagree",
+    "The actual angle ≈ 36.8°"
+   ]
   }
  },
  "view": {

@@ -207,7 +207,11 @@
       "right": true
      }
     ]
-   }
+   },
+   "answer": [
+    "θ ≈ 42.87° < 45°",
+    "The angle does not exceed 45°"
+   ]
   }
  },
  "view": {

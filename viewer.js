@@ -205,7 +205,7 @@ function build(model) {
     scene.add(hi, aux);
   }
 
-  const state = { part: params.get('p') && model.parts[params.get('p')] ? params.get('p') : partIds[0], aux: params.get('aux') === '1', given: true, letters: true };
+  const state = { part: params.get('p') && model.parts[params.get('p')] ? params.get('p') : partIds[0], aux: params.get('aux') === '1', given: true, letters: true, answer: false };
   const setVis = (g, v) => g.traverse((o) => { o.visible = v; });
   const refresh = () => {
     for (const id of partIds) {
@@ -218,6 +218,12 @@ function build(model) {
     $('t-aux').setAttribute('aria-pressed', String(state.aux));
     $('t-given').setAttribute('aria-pressed', String(state.given));
     $('t-letters').setAttribute('aria-pressed', String(state.letters));
+    const lines = model.parts[state.part].answer || [];
+    $('t-answer').hidden = !lines.length;
+    $('t-answer').setAttribute('aria-pressed', String(state.answer));
+    const ans = $('answer');
+    ans.hidden = !(state.answer && lines.length);
+    ans.replaceChildren(...lines.map((t) => Object.assign(document.createElement('p'), { textContent: t })));
     const legend = $('legend');
     legend.replaceChildren();
     for (const it of model.parts[state.part].legend || []) {
@@ -241,6 +247,7 @@ function build(model) {
       b.textContent = model.parts[id].tab || id;
       b.addEventListener('click', () => {
         state.part = id;
+        state.answer = false;
         const u = new URL(location.href);
         u.searchParams.set('p', id);
         history.replaceState(null, '', u);
@@ -250,7 +257,7 @@ function build(model) {
     }
   }
   $('ctrl').hidden = false;
-  for (const k of ['aux', 'given', 'letters']) {
+  for (const k of ['aux', 'given', 'letters', 'answer']) {
     $(`t-${k}`).addEventListener('click', () => { state[k] = !state[k]; refresh(); });
   }
 

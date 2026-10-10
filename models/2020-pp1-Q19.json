@@ -194,7 +194,10 @@
       "right": true
      }
     ]
-   }
+   },
+   "answer": [
+    "Shortest distance from P to the ground ≈ 15.90 cm"
+   ]
   },
   "c-ii": {
    "tab": "(c)(ii)",
@@ -266,7 +269,10 @@
       "right": true
      }
     ]
-   }
+   },
+   "answer": [
+    "φ ≈ 18.26°"
+   ]
   }
  },
  "view": {
