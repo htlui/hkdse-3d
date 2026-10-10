@@ -1,0 +1,238 @@
+{
+ "id": "2013-pp1-Q18",
+ "points": {
+  "A": [
+   28,
+   0,
+   0
+  ],
+  "B": [
+   0,
+   0,
+   0
+  ],
+  "C": [
+   7.735672,
+   19.523303,
+   0
+  ],
+  "M": [
+   13.681237,
+   6.130466,
+   8.817316
+  ]
+ },
+ "aux_points": {
+  "N": [
+   3.955902,
+   9.983913,
+   0.0
+  ]
+ },
+ "faces": [
+  [
+   "A",
+   "B",
+   "C"
+  ],
+  [
+   "M",
+   "A",
+   "B"
+  ],
+  [
+   "M",
+   "B",
+   "C"
+  ],
+  [
+   "M",
+   "A",
+   "C"
+  ]
+ ],
+ "edges": [
+  [
+   "A",
+   "B"
+  ],
+  [
+   "B",
+   "C"
+  ],
+  [
+   "C",
+   "A"
+  ],
+  [
+   "M",
+   "A"
+  ],
+  [
+   "B",
+   "M"
+  ],
+  [
+   "C",
+   "M"
+  ]
+ ],
+ "given": {
+  "lengths": [
+   {
+    "p": [
+     "A",
+     "B"
+    ],
+    "value": 28,
+    "text": "28 cm"
+   },
+   {
+    "p": [
+     "B",
+     "C"
+    ],
+    "value": 21,
+    "text": "21 cm"
+   }
+  ],
+  "angles": [
+   {
+    "at": "M",
+    "from": "A",
+    "to": "C",
+    "deg": 107,
+    "text": "107°"
+   },
+   {
+    "at": "M",
+    "from": "B",
+    "to": "C",
+    "deg": 75,
+    "text": "75°"
+   }
+  ]
+ },
+ "parts": {
+  "b-i": {
+   "tab": "(b)(i)",
+   "legend": [
+    {
+     "text": "Card folded along BM; AB and BC lie on the ground"
+    },
+    {
+     "color": "#16a34a",
+     "text": "Ground triangle ABC"
+    },
+    {
+     "color": "#dc2626",
+     "text": "Distance AC"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "A",
+       "B",
+       "C"
+      ],
+      "color": "#16a34a"
+     }
+    ],
+    "lines": [
+     {
+      "pts": [
+       "A",
+       "C"
+      ],
+      "color": "#dc2626"
+     }
+    ]
+   },
+   "aux": {}
+  },
+  "b-ii": {
+   "tab": "(b)(ii)",
+   "legend": [
+    {
+     "color": "#2563eb",
+     "text": "Face BCM"
+    },
+    {
+     "color": "#16a34a",
+     "text": "Ground"
+    },
+    {
+     "text": "N on BC with MN ⟂ BC"
+    },
+    {
+     "text": "Peter's claim: the angle is ∠ANM"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "B",
+       "C",
+       "M"
+      ],
+      "color": "#2563eb"
+     },
+     {
+      "pts": [
+       "A",
+       "B",
+       "C"
+      ],
+      "color": "#16a34a"
+     }
+    ],
+    "angles": [
+     {
+      "at": "N",
+      "from": "A",
+      "to": "M",
+      "text": "∠ANM"
+     }
+    ]
+   },
+   "aux": {
+    "points": [
+     "N"
+    ],
+    "lines": [
+     [
+      "M",
+      "N"
+     ],
+     [
+      "A",
+      "N"
+     ]
+    ],
+    "angles": [
+     {
+      "at": "N",
+      "from": "M",
+      "to": "C",
+      "right": true
+     }
+    ]
+   }
+  }
+ },
+ "view": {
+  "position": [
+   -34.287,
+   1.247,
+   24.219
+  ],
+  "target": [
+   14.0,
+   9.762,
+   4.409
+  ]
+ }
+}

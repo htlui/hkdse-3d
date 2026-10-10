@@ -1,0 +1,325 @@
+{
+ "id": "2024-pp1-Q18",
+ "points": {
+  "P": [
+   8.771991,
+   8.188539,
+   0
+  ],
+  "Q": [
+   0,
+   0,
+   0
+  ],
+  "R": [
+   6.358005,
+   1.969019,
+   11.166859
+  ],
+  "S": [
+   14.512011,
+   0,
+   0
+  ]
+ },
+ "aux_points": {
+  "T": [
+   6.358005,
+   0,
+   0
+  ],
+  "H": [
+   6.358005,
+   1.969019,
+   0
+  ],
+  "G": [
+   8.771991,
+   0,
+   0
+  ],
+  "F": [
+   8.771991,
+   0.246915,
+   1.400323
+  ]
+ },
+ "faces": [
+  [
+   "P",
+   "Q",
+   "S"
+  ],
+  [
+   "Q",
+   "R",
+   "S"
+  ]
+ ],
+ "edges": [
+  [
+   "P",
+   "Q"
+  ],
+  [
+   "Q",
+   "S"
+  ],
+  [
+   "S",
+   "P"
+  ],
+  [
+   "Q",
+   "R"
+  ],
+  [
+   "R",
+   "S"
+  ]
+ ],
+ "given": {
+  "lengths": [
+   {
+    "p": [
+     "P",
+     "Q"
+    ],
+    "value": 12,
+    "text": "12 cm"
+   },
+   {
+    "p": [
+     "P",
+     "S"
+    ],
+    "value": 10,
+    "text": "10 cm"
+   },
+   {
+    "p": [
+     "Q",
+     "R"
+    ],
+    "value": 13,
+    "text": "13 cm"
+   }
+  ],
+  "angles": [
+   {
+    "at": "P",
+    "from": "Q",
+    "to": "S",
+    "deg": 82,
+    "text": "82°"
+   },
+   {
+    "at": "R",
+    "from": "Q",
+    "to": "S",
+    "deg": 65,
+    "text": "65°"
+   }
+  ]
+ },
+ "parts": {
+  "b-i": {
+   "tab": "(b)(i)",
+   "legend": [
+    {
+     "color": "#16a34a",
+     "text": "Plane PQS"
+    },
+    {
+     "color": "#2563eb",
+     "text": "Plane QRS"
+    },
+    {
+     "text": "T = foot of perpendicular from R to QS"
+    },
+    {
+     "text": "H = foot of perpendicular from R to plane PQS"
+    },
+    {
+     "color": "#dc2626",
+     "text": "Shortest distance RH"
+    },
+    {
+     "text": "Planes PQS and QRS make 80°"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "P",
+       "Q",
+       "S"
+      ],
+      "color": "#16a34a"
+     },
+     {
+      "pts": [
+       "Q",
+       "R",
+       "S"
+      ],
+      "color": "#2563eb"
+     }
+    ],
+    "lines": [
+     {
+      "pts": [
+       "R",
+       "H"
+      ],
+      "color": "#dc2626"
+     }
+    ],
+    "angles": [
+     {
+      "at": "T",
+      "from": "R",
+      "to": "H",
+      "text": "80°"
+     }
+    ]
+   },
+   "aux": {
+    "points": [
+     "T",
+     "H"
+    ],
+    "lines": [
+     [
+      "R",
+      "T"
+     ],
+     [
+      "T",
+      "H"
+     ]
+    ],
+    "angles": [
+     {
+      "at": "T",
+      "from": "R",
+      "to": "S",
+      "right": true
+     },
+     {
+      "at": "H",
+      "from": "R",
+      "to": "T",
+      "right": true
+     }
+    ]
+   }
+  },
+  "b-ii": {
+   "tab": "(b)(ii)",
+   "legend": [
+    {
+     "color": "#16a34a",
+     "text": "Plane PQS"
+    },
+    {
+     "color": "#2563eb",
+     "text": "Plane QRS"
+    },
+    {
+     "text": "G = foot of perpendicular from P to QS"
+    },
+    {
+     "text": "F = foot of perpendicular from P to plane QRS"
+    },
+    {
+     "color": "#dc2626",
+     "text": "Shortest distance PF (X = F)"
+    },
+    {
+     "text": "Planes PQS and QRS make 80°"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "P",
+       "Q",
+       "S"
+      ],
+      "color": "#16a34a"
+     },
+     {
+      "pts": [
+       "Q",
+       "R",
+       "S"
+      ],
+      "color": "#2563eb"
+     }
+    ],
+    "lines": [
+     {
+      "pts": [
+       "P",
+       "F"
+      ],
+      "color": "#dc2626"
+     }
+    ],
+    "angles": [
+     {
+      "at": "G",
+      "from": "P",
+      "to": "F",
+      "text": "80°"
+     }
+    ]
+   },
+   "aux": {
+    "points": [
+     "G",
+     "F"
+    ],
+    "lines": [
+     [
+      "P",
+      "G"
+     ],
+     [
+      "G",
+      "F"
+     ]
+    ],
+    "angles": [
+     {
+      "at": "G",
+      "from": "P",
+      "to": "S",
+      "right": true
+     },
+     {
+      "at": "F",
+      "from": "P",
+      "to": "G",
+      "right": true
+     }
+    ]
+   }
+  }
+ },
+ "view": {
+  "position": [
+   -20,
+   -14,
+   15
+  ],
+  "target": [
+   8,
+   4,
+   4
+  ]
+ }
+}

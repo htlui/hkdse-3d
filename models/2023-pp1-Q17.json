@@ -1,0 +1,225 @@
+{
+ "id": "2023-pp1-Q17",
+ "points": {
+  "W": [
+   3.138847,
+   -5.113476,
+   0
+  ],
+  "X": [
+   0,
+   0,
+   0
+  ],
+  "Y": [
+   5,
+   0,
+   0
+  ],
+  "Z": [
+   2.5,
+   -1.985515,
+   1.84321
+  ]
+ },
+ "aux_points": {
+  "P": [
+   2.5,
+   -1.985515,
+   0
+  ],
+  "M": [
+   2.5,
+   0,
+   0
+  ]
+ },
+ "faces": [
+  [
+   "W",
+   "X",
+   "Y"
+  ],
+  [
+   "Z",
+   "X",
+   "Y"
+  ],
+  [
+   "Z",
+   "W",
+   "X"
+  ],
+  [
+   "Z",
+   "W",
+   "Y"
+  ]
+ ],
+ "edges": [
+  [
+   "W",
+   "X"
+  ],
+  [
+   "X",
+   "Y"
+  ],
+  [
+   "Y",
+   "W"
+  ],
+  [
+   "Z",
+   "X"
+  ],
+  [
+   "Y",
+   "Z"
+  ],
+  [
+   "Z",
+   "W"
+  ]
+ ],
+ "given": {
+  "lengths": [
+   {
+    "p": [
+     "W",
+     "X"
+    ],
+    "value": 6,
+    "text": "6 cm"
+   },
+   {
+    "p": [
+     "X",
+     "Y"
+    ],
+    "value": 5,
+    "text": "5 cm"
+   }
+  ],
+  "angles": [
+   {
+    "at": "Y",
+    "from": "W",
+    "to": "X",
+    "deg": 70,
+    "text": "70°"
+   }
+  ]
+ },
+ "parts": {
+  "b": {
+   "tab": "(b)",
+   "legend": [
+    {
+     "text": "WZ = XZ = YZ"
+    },
+    {
+     "text": "P = foot of perpendicular from Z to the base"
+    },
+    {
+     "text": "M = mid-point of XY"
+    },
+    {
+     "color": "#2563eb",
+     "text": "Base WXY"
+    },
+    {
+     "color": "#16a34a",
+     "text": "Triangle XYZ"
+    },
+    {
+     "text": "∠ZWP = 30°, θ = angle between the two triangles"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "W",
+       "X",
+       "Y"
+      ],
+      "color": "#2563eb"
+     },
+     {
+      "pts": [
+       "Z",
+       "X",
+       "Y"
+      ],
+      "color": "#16a34a"
+     }
+    ],
+    "angles": [
+     {
+      "at": "W",
+      "from": "Z",
+      "to": "P",
+      "text": "30°"
+     },
+     {
+      "at": "M",
+      "from": "Z",
+      "to": "P",
+      "text": "θ"
+     }
+    ]
+   },
+   "aux": {
+    "points": [
+     "P",
+     "M"
+    ],
+    "lines": [
+     [
+      "Z",
+      "P"
+     ],
+     [
+      "P",
+      "W"
+     ],
+     [
+      "P",
+      "M"
+     ],
+     [
+      "Z",
+      "M"
+     ]
+    ],
+    "angles": [
+     {
+      "at": "P",
+      "from": "Z",
+      "to": "M",
+      "right": true
+     },
+     {
+      "at": "M",
+      "from": "P",
+      "to": "X",
+      "right": true
+     }
+    ]
+   }
+  }
+ },
+ "view": {
+  "position": [
+   -2,
+   -11,
+   6
+  ],
+  "target": [
+   2.5,
+   -1.5,
+   1
+  ]
+ }
+}

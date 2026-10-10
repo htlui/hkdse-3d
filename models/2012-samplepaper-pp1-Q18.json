@@ -1,0 +1,183 @@
+{
+ "id": "2012-samplepaper-pp1-Q18",
+ "points": {
+  "A": [
+   0,
+   -14.142136,
+   0
+  ],
+  "B": [
+   0,
+   -16.829141,
+   17.798315
+  ],
+  "C": [
+   14.142136,
+   0,
+   0
+  ],
+  "D": [
+   0,
+   0,
+   0
+  ]
+ },
+ "faces": [
+  [
+   "A",
+   "C",
+   "D"
+  ],
+  [
+   "B",
+   "C",
+   "D"
+  ],
+  [
+   "A",
+   "B",
+   "C"
+  ],
+  [
+   "A",
+   "B",
+   "D"
+  ]
+ ],
+ "edges": [
+  [
+   "A",
+   "C"
+  ],
+  [
+   "C",
+   "D"
+  ],
+  [
+   "D",
+   "A"
+  ],
+  [
+   "B",
+   "C"
+  ],
+  [
+   "D",
+   "B"
+  ],
+  [
+   "A",
+   "B"
+  ]
+ ],
+ "given": {
+  "lengths": [
+   {
+    "p": [
+     "A",
+     "C"
+    ],
+    "value": 20,
+    "text": "20 cm"
+   },
+   {
+    "p": [
+     "A",
+     "B"
+    ],
+    "value": 18,
+    "text": "18 cm"
+   }
+  ],
+  "angles": [
+   {
+    "at": "A",
+    "from": "C",
+    "to": "D",
+    "deg": 45,
+    "text": "45°"
+   },
+   {
+    "at": "B",
+    "from": "C",
+    "to": "D",
+    "deg": 30,
+    "text": "30°"
+   }
+  ]
+ },
+ "parts": {
+  "b-i": {
+   "tab": "(b)(i)",
+   "legend": [
+    {
+     "text": "Card folded along CD; △ACD lies on the horizontal plane"
+    },
+    {
+     "color": "#16a34a",
+     "text": "△ACD (horizontal)"
+    },
+    {
+     "color": "#2563eb",
+     "text": "Plane BCD"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "A",
+       "C",
+       "D"
+      ],
+      "color": "#16a34a"
+     },
+     {
+      "pts": [
+       "B",
+       "C",
+       "D"
+      ],
+      "color": "#2563eb"
+     }
+    ],
+    "angles": [
+     {
+      "at": "D",
+      "from": "A",
+      "to": "B",
+      "text": "θ"
+     }
+    ]
+   },
+   "aux": {
+    "angles": [
+     {
+      "at": "D",
+      "from": "A",
+      "to": "C",
+      "right": true
+     },
+     {
+      "at": "D",
+      "from": "B",
+      "to": "C",
+      "right": true
+     }
+    ]
+   }
+  }
+ },
+ "view": {
+  "position": [
+   62,
+   -34,
+   28
+  ],
+  "target": [
+   5,
+   -9,
+   5
+  ]
+ }
+}

@@ -1,0 +1,338 @@
+{
+ "id": "2012-pp1-Q18",
+ "points": {
+  "A": [
+   0,
+   0,
+   0
+  ],
+  "B": [
+   20,
+   0,
+   0
+  ],
+  "C": [
+   20,
+   20,
+   0
+  ],
+  "D": [
+   0,
+   20,
+   0
+  ],
+  "V": [
+   10,
+   10,
+   29.106934
+  ],
+  "P": [
+   7.202272,
+   7.202272,
+   20.963606
+  ],
+  "Q": [
+   7.202272,
+   12.797728,
+   20.963606
+  ]
+ },
+ "aux_points": {
+  "T": [
+   20,
+   7.202272,
+   0
+  ],
+  "X": [
+   7.202272,
+   7.202272,
+   0
+  ]
+ },
+ "faces": [
+  [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  [
+   "V",
+   "A",
+   "B"
+  ],
+  [
+   "V",
+   "B",
+   "C"
+  ],
+  [
+   "V",
+   "C",
+   "D"
+  ],
+  [
+   "V",
+   "D",
+   "A"
+  ]
+ ],
+ "edges": [
+  [
+   "A",
+   "B"
+  ],
+  [
+   "B",
+   "C"
+  ],
+  [
+   "C",
+   "D"
+  ],
+  [
+   "D",
+   "A"
+  ],
+  [
+   "V",
+   "A"
+  ],
+  [
+   "B",
+   "V"
+  ],
+  [
+   "C",
+   "V"
+  ],
+  [
+   "D",
+   "V"
+  ],
+  [
+   "P",
+   "B"
+  ],
+  [
+   "Q",
+   "C"
+  ],
+  [
+   "P",
+   "Q"
+  ]
+ ],
+ "given": {
+  "lengths": [
+   {
+    "p": [
+     "A",
+     "B"
+    ],
+    "value": 20,
+    "text": "20 cm"
+   }
+  ],
+  "angles": [
+   {
+    "at": "A",
+    "from": "V",
+    "to": "B",
+    "deg": 72,
+    "text": "72°"
+   },
+   {
+    "at": "B",
+    "from": "P",
+    "to": "A",
+    "deg": 60,
+    "text": "60°"
+   }
+  ]
+ },
+ "parts": {
+  "b-i": {
+   "tab": "(b)(i)",
+   "legend": [
+    {
+     "text": "Right pyramid VABCD; PQ ∥ BC"
+    },
+    {
+     "color": "#2563eb",
+     "text": "Plane PBCQ"
+    },
+    {
+     "color": "#16a34a",
+     "text": "Base ABCD"
+    },
+    {
+     "text": "α = angle between PBCQ and ABCD"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "P",
+       "B",
+       "C",
+       "Q"
+      ],
+      "color": "#2563eb"
+     },
+     {
+      "pts": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "color": "#16a34a"
+     }
+    ],
+    "angles": [
+     {
+      "at": "T",
+      "from": "P",
+      "to": "X",
+      "text": "α"
+     }
+    ]
+   },
+   "aux": {
+    "points": [
+     "T",
+     "X"
+    ],
+    "lines": [
+     [
+      "P",
+      "T"
+     ],
+     [
+      "T",
+      "X"
+     ],
+     [
+      "P",
+      "X"
+     ]
+    ],
+    "angles": [
+     {
+      "at": "T",
+      "from": "P",
+      "to": "C",
+      "right": true
+     },
+     {
+      "at": "X",
+      "from": "P",
+      "to": "T",
+      "right": true
+     }
+    ]
+   }
+  },
+  "b-ii": {
+   "tab": "(b)(ii)",
+   "legend": [
+    {
+     "color": "#2563eb",
+     "text": "Plane PBCQ"
+    },
+    {
+     "color": "#dc2626",
+     "text": "Line PB"
+    },
+    {
+     "text": "α = angle between PBCQ and ABCD"
+    },
+    {
+     "text": "β = angle between PB and ABCD"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "P",
+       "B",
+       "C",
+       "Q"
+      ],
+      "color": "#2563eb"
+     }
+    ],
+    "lines": [
+     {
+      "pts": [
+       "P",
+       "B"
+      ],
+      "color": "#dc2626"
+     }
+    ],
+    "angles": [
+     {
+      "at": "T",
+      "from": "P",
+      "to": "X",
+      "text": "α"
+     },
+     {
+      "at": "B",
+      "from": "P",
+      "to": "X",
+      "text": "β"
+     }
+    ]
+   },
+   "aux": {
+    "points": [
+     "T",
+     "X"
+    ],
+    "lines": [
+     [
+      "P",
+      "T"
+     ],
+     [
+      "T",
+      "X"
+     ],
+     [
+      "P",
+      "X"
+     ],
+     [
+      "B",
+      "X"
+     ]
+    ],
+    "angles": [
+     {
+      "at": "X",
+      "from": "P",
+      "to": "T",
+      "right": true
+     }
+    ]
+   }
+  }
+ },
+ "view": {
+  "position": [
+   -22,
+   -72,
+   52
+  ],
+  "target": [
+   10,
+   10,
+   12
+  ]
+ }
+}

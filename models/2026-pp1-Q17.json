@@ -1,0 +1,287 @@
+{
+ "id": "2026-pp1-Q17",
+ "points": {
+  "V": [
+   28.932704,
+   41.718142,
+   0
+  ],
+  "A": [
+   0,
+   0,
+   0
+  ],
+  "B": [
+   90.0,
+   0.0,
+   0.0
+  ],
+  "C": [
+   73.850657,
+   15.903089,
+   34.104284
+  ],
+  "D": [
+   -21.894998,
+   28.0989,
+   60.258285
+  ]
+ },
+ "aux_points": {
+  "E": [
+   -21.894998,
+   0,
+   0
+  ],
+  "F": [
+   -21.894998,
+   28.0989,
+   0
+  ]
+ },
+ "faces": [
+  [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  [
+   "V",
+   "A",
+   "B"
+  ],
+  [
+   "V",
+   "B",
+   "C"
+  ],
+  [
+   "V",
+   "C",
+   "D"
+  ],
+  [
+   "V",
+   "D",
+   "A"
+  ]
+ ],
+ "edges": [
+  [
+   "A",
+   "B"
+  ],
+  [
+   "B",
+   "C"
+  ],
+  [
+   "C",
+   "D"
+  ],
+  [
+   "D",
+   "A"
+  ],
+  [
+   "V",
+   "A"
+  ],
+  [
+   "B",
+   "V"
+  ],
+  [
+   "C",
+   "V"
+  ],
+  [
+   "D",
+   "V"
+  ]
+ ],
+ "given": {
+  "lengths": [
+   {
+    "p": [
+     "A",
+     "B"
+    ],
+    "value": 90,
+    "text": "90 cm"
+   },
+   {
+    "p": [
+     "A",
+     "D"
+    ],
+    "value": 70,
+    "text": "70 cm"
+   },
+   {
+    "p": [
+     "C",
+     "D"
+    ],
+    "value": 100,
+    "text": "100 cm"
+   },
+   {
+    "p": [
+     "V",
+     "D"
+    ],
+    "value": 80,
+    "text": "80 cm"
+   }
+  ],
+  "angles": [
+   {
+    "at": "D",
+    "from": "A",
+    "to": "C",
+    "deg": 55,
+    "text": "55°"
+   },
+   {
+    "at": "C",
+    "from": "B",
+    "to": "D",
+    "deg": 130,
+    "text": "130°"
+   }
+  ]
+ },
+ "parts": {
+  "b": {
+   "tab": "(b)",
+   "legend": [
+    {
+     "text": "Face VAB lies on the horizontal ground"
+    },
+    {
+     "color": "#2563eb",
+     "text": "Base ABCD (65° to the ground)"
+    },
+    {
+     "color": "#16a34a",
+     "text": "Ground (plane VAB)"
+    },
+    {
+     "text": "E = foot of perpendicular from D to AB"
+    },
+    {
+     "text": "F = foot of perpendicular from D to the ground"
+    },
+    {
+     "color": "#ea580c",
+     "text": "VD = 80 cm"
+    },
+    {
+     "text": "θ = angle between VD and the ground"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "color": "#2563eb"
+     },
+     {
+      "pts": [
+       "V",
+       "A",
+       "B"
+      ],
+      "color": "#16a34a"
+     }
+    ],
+    "lines": [
+     {
+      "pts": [
+       "V",
+       "D"
+      ],
+      "color": "#ea580c"
+     }
+    ],
+    "angles": [
+     {
+      "at": "E",
+      "from": "D",
+      "to": "F",
+      "text": "65°"
+     },
+     {
+      "at": "V",
+      "from": "D",
+      "to": "F",
+      "text": "θ"
+     }
+    ]
+   },
+   "aux": {
+    "points": [
+     "E",
+     "F"
+    ],
+    "lines": [
+     [
+      "D",
+      "E"
+     ],
+     [
+      "E",
+      "F"
+     ],
+     [
+      "D",
+      "F"
+     ],
+     [
+      "V",
+      "F"
+     ]
+    ],
+    "angles": [
+     {
+      "at": "E",
+      "from": "D",
+      "to": "A",
+      "right": true
+     },
+     {
+      "at": "E",
+      "from": "F",
+      "to": "A",
+      "right": true
+     },
+     {
+      "at": "F",
+      "from": "D",
+      "to": "E",
+      "right": true
+     }
+    ]
+   }
+  }
+ },
+ "view": {
+  "position": [
+   210,
+   -70,
+   80
+  ],
+  "target": [
+   30,
+   32,
+   22
+  ]
+ }
+}

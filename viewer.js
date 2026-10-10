@@ -186,6 +186,7 @@ function build(model) {
       hi.add(mesh);
       hi.add(line([...f.pts, f.pts[0]].map((n) => P[n]), { color, width: 3, depthTest: false, order: 4 }));
     }
+    for (const l of (part.highlight && part.highlight.lines) || []) hi.add(line(l.pts.map((n) => P[n]), { color: new THREE.Color(l.color), width: 4, depthTest: false, order: 4 }));
     for (const a of (part.highlight && part.highlight.angles) || []) hi.add(angleMark(a, 0xb0114f, 'ang'));
 
     const aux = new THREE.Group();
@@ -204,7 +205,7 @@ function build(model) {
     scene.add(hi, aux);
   }
 
-  const state = { part: params.get('p') && model.parts[params.get('p')] ? params.get('p') : partIds[0], aux: false, given: true, letters: true };
+  const state = { part: params.get('p') && model.parts[params.get('p')] ? params.get('p') : partIds[0], aux: params.get('aux') === '1', given: true, letters: true };
   const setVis = (g, v) => g.traverse((o) => { o.visible = v; });
   const refresh = () => {
     for (const id of partIds) {
@@ -269,6 +270,8 @@ function build(model) {
     renderer.setSize(w, h);
     labelRenderer.setSize(w, h);
     camera.aspect = w / h;
+    // keep the horizontal field of view in portrait so the model is never cropped sideways
+    camera.fov = camera.aspect < 1 ? (2 * Math.atan(Math.tan((35 * Math.PI) / 360) / camera.aspect) * 180) / Math.PI : 35;
     camera.updateProjectionMatrix();
     for (const m of lineMats) m.resolution.set(w, h);
   };

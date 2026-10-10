@@ -1,0 +1,287 @@
+{
+ "id": "2017-pp1-Q19",
+ "points": {
+  "A": [
+   -10.795976,
+   28.548732,
+   10
+  ],
+  "B": [
+   0,
+   0,
+   0
+  ],
+  "C": [
+   23.916521,
+   0,
+   2
+  ],
+  "D": [
+   -10.795976,
+   28.548732,
+   0
+  ],
+  "E": [
+   23.916521,
+   0,
+   0
+  ],
+  "F": [
+   32.594646,
+   -7.137183,
+   0.0
+  ]
+ },
+ "aux_points": {
+  "H": [
+   -16.267267,
+   3.56201,
+   0.0
+  ]
+ },
+ "faces": [
+  [
+   "A",
+   "B",
+   "C"
+  ],
+  [
+   "B",
+   "D",
+   "F"
+  ]
+ ],
+ "edges": [
+  [
+   "A",
+   "B"
+  ],
+  [
+   "B",
+   "C"
+  ],
+  [
+   "A",
+   "F"
+  ],
+  [
+   "B",
+   "F"
+  ],
+  [
+   "A",
+   "D"
+  ],
+  [
+   "C",
+   "E"
+  ],
+  [
+   "B",
+   "D"
+  ],
+  [
+   "D",
+   "F"
+  ]
+ ],
+ "given": {
+  "lengths": [
+   {
+    "p": [
+     "B",
+     "C"
+    ],
+    "value": 24,
+    "text": "24 cm"
+   },
+   {
+    "p": [
+     "A",
+     "D"
+    ],
+    "value": 10,
+    "text": "10 cm"
+   },
+   {
+    "p": [
+     "C",
+     "E"
+    ],
+    "value": 2,
+    "text": "2 cm"
+   }
+  ],
+  "angles": [
+   {
+    "at": "A",
+    "from": "B",
+    "to": "C",
+    "deg": 30,
+    "text": "30°"
+   },
+   {
+    "at": "C",
+    "from": "B",
+    "to": "A",
+    "deg": 42,
+    "text": "42°"
+   }
+  ]
+ },
+ "parts": {
+  "b-i": {
+   "tab": "(b)(i)",
+   "legend": [
+    {
+     "text": "Only B lies on the horizontal ground (shaded)"
+    },
+    {
+     "color": "#dc2626",
+     "text": "Line CF"
+    }
+   ],
+   "highlight": {
+    "lines": [
+     {
+      "pts": [
+       "C",
+       "F"
+      ],
+      "color": "#dc2626"
+     }
+    ]
+   },
+   "aux": {}
+  },
+  "b-ii": {
+   "tab": "(b)(ii)",
+   "legend": [
+    {
+     "color": "#2563eb",
+     "text": "△ABF"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "A",
+       "B",
+       "F"
+      ],
+      "color": "#2563eb"
+     }
+    ]
+   },
+   "aux": {}
+  },
+  "b-iii": {
+   "tab": "(b)(iii)",
+   "legend": [
+    {
+     "color": "#2563eb",
+     "text": "Sheet ABC (plane ABF)"
+    },
+    {
+     "color": "#16a34a",
+     "text": "Ground"
+    },
+    {
+     "text": "H = foot of perpendicular from D to BF"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "A",
+       "B",
+       "F"
+      ],
+      "color": "#2563eb"
+     },
+     {
+      "pts": [
+       "B",
+       "D",
+       "F"
+      ],
+      "color": "#16a34a"
+     }
+    ],
+    "angles": [
+     {
+      "at": "H",
+      "from": "A",
+      "to": "D",
+      "text": "θ"
+     }
+    ]
+   },
+   "aux": {
+    "points": [
+     "H"
+    ],
+    "lines": [
+     [
+      "D",
+      "H"
+     ],
+     [
+      "A",
+      "H"
+     ]
+    ],
+    "angles": [
+     {
+      "at": "H",
+      "from": "D",
+      "to": "B",
+      "right": true
+     },
+     {
+      "at": "H",
+      "from": "A",
+      "to": "B",
+      "right": true
+     }
+    ]
+   }
+  },
+  "b-iv": {
+   "tab": "(b)(iv)",
+   "legend": [
+    {
+     "color": "#16a34a",
+     "text": "△BDF"
+    }
+   ],
+   "highlight": {
+    "faces": [
+     {
+      "pts": [
+       "B",
+       "D",
+       "F"
+      ],
+      "color": "#16a34a"
+     }
+    ]
+   },
+   "aux": {}
+  }
+ },
+ "view": {
+  "position": [
+   -75.333,
+   41.096,
+   28.809
+  ],
+  "target": [
+   8.164,
+   10.706,
+   5.0
+  ]
+ }
+}
