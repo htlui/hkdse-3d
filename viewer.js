@@ -1,0 +1,289 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { Line2 } from 'three/addons/lines/Line2.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const qid = params.get('q');
+
+function message(text) {
+  const p = document.createElement('p');
+  p.className = 'msg';
+  p.textContent = text;
+  $('stage').replaceChildren(p);
+}
+
+async function showIndex() {
+  try {
+    const list = await (await fetch('models/index.json')).json();
+    const box = document.createElement('div');
+    box.id = 'list';
+    box.className = 'msg';
+    for (const m of list) {
+      const a = document.createElement('a');
+      a.href = `?q=${encodeURIComponent(m.id)}`;
+      a.textContent = m.id;
+      box.append(a);
+    }
+    $('stage').replaceChildren(box);
+  } catch {
+    message('No models listed.');
+  }
+}
+
+async function start() {
+  let model;
+  try {
+    const r = await fetch(`models/${qid}.json`);
+    if (!r.ok) throw new Error(r.status);
+    model = await r.json();
+  } catch {
+    return message('Model not found.');
+  }
+  try {
+    build(model);
+  } catch (e) {
+    console.error(e);
+    message('This model could not be displayed (WebGL is required).');
+  }
+}
+
+function build(model) {
+  const stage = $('stage');
+  const P = {};
+  for (const [k, v] of Object.entries({ ...model.points, ...(model.aux_points || {}) })) P[k] = new THREE.Vector3(...v);
+  const box = new THREE.Box3().setFromPoints(Object.values(P));
+  const center = box.getCenter(new THREE.Vector3());
+  const radius = box.getBoundingSphere(new THREE.Sphere()).radius;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, radius * 0.05, radius * 40);
+  camera.up.set(0, 0, 1);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0xffffff);
+  stage.replaceChildren(renderer.domElement);
+  const labelRenderer = new CSS2DRenderer();
+  labelRenderer.domElement.className = 'css2d';
+  stage.append(labelRenderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.minDistance = radius * 1.2;
+  controls.maxDistance = radius * 10;
+
+  const lineMats = [];
+  const line = (pts, { color = 0x111111, width = 2, dashed = false, depthTest = true, order = 2, opacity = 1 } = {}) => {
+    const g = new LineGeometry();
+    g.setPositions(pts.flatMap((p) => [p.x, p.y, p.z]));
+    const m = new LineMaterial({ color, linewidth: width, dashed, dashSize: radius * 0.04, gapSize: radius * 0.03, depthTest, transparent: opacity < 1, opacity });
+    lineMats.push(m);
+    const l = new Line2(g, m);
+    if (dashed) l.computeLineDistances();
+    l.renderOrder = order;
+    return l;
+  };
+
+  // Visible part solid, hidden part dashed: faces write depth only, so lines behind them fail the depth test.
+  const edge = (g, a, b, color, width) => {
+    const pts = [P[a], P[b]];
+    g.add(line(pts, { color: 0xa6a6a6, width: 1.5, dashed: true, depthTest: false, order: 1 }));
+    g.add(line(pts, { color, width, order: 2 }));
+  };
+
+  const polyGeometry = (names) => {
+    const v = names.map((n) => P[n]);
+    const pos = [];
+    for (let i = 1; i < v.length - 1; i++) pos.push(v[0].x, v[0].y, v[0].z, v[i].x, v[i].y, v[i].z, v[i + 1].x, v[i + 1].y, v[i + 1].z);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    return g;
+  };
+
+  const label = (text, pos, cls) => {
+    const el = document.createElement('div');
+    el.className = `lbl ${cls}`;
+    el.textContent = text;
+    const o = new CSS2DObject(el);
+    o.position.copy(pos);
+    return o;
+  };
+
+  const pointLabel = (name, g, cls) => {
+    const dir = P[name].clone().sub(center);
+    if (dir.lengthSq() > 0) dir.normalize();
+    g.add(label(name, P[name].clone().addScaledVector(dir, radius * 0.07), cls));
+  };
+
+  const angleMark = (a, color, textCls) => {
+    const g = new THREE.Group();
+    const V = P[a.at];
+    const u = P[a.from].clone().sub(V);
+    const w = P[a.to].clone().sub(V);
+    const rho = Math.min(radius * 0.14, 0.35 * Math.min(u.length(), w.length()));
+    u.normalize();
+    w.normalize();
+    let pts;
+    if (a.right) {
+      const s = rho * 0.7;
+      pts = [V.clone().addScaledVector(u, s), V.clone().addScaledVector(u, s).addScaledVector(w, s), V.clone().addScaledVector(w, s)];
+    } else {
+      const th = u.angleTo(w);
+      pts = [];
+      for (let i = 0; i <= 24; i++) {
+        const t = i / 24;
+        const d = u.clone().multiplyScalar(Math.sin((1 - t) * th)).addScaledVector(w, Math.sin(t * th)).divideScalar(Math.sin(th));
+        pts.push(V.clone().addScaledVector(d, rho));
+      }
+    }
+    g.add(line(pts, { color, width: 2.5, depthTest: false, order: 4 }));
+    if (a.text) {
+      const bis = u.clone().add(w).normalize();
+      g.add(label(a.text, V.clone().addScaledVector(bis, rho * 1.7), textCls));
+    }
+    return g;
+  };
+
+  // Base solid
+  const base = new THREE.Group();
+  const depthMat = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 8 });
+  const tintMat = new THREE.MeshBasicMaterial({ color: 0x6b8cc7, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false });
+  for (const f of model.faces || []) {
+    const geo = polyGeometry(f);
+    const m1 = new THREE.Mesh(geo, depthMat);
+    m1.renderOrder = 0;
+    base.add(m1, new THREE.Mesh(geo, tintMat));
+  }
+  for (const [a, b] of model.edges || []) edge(base, a, b, 0x111111, 2.5);
+  for (const name of Object.keys(model.points)) pointLabel(name, base, 'pt');
+  scene.add(base);
+
+  // Given data
+  const given = new THREE.Group();
+  const gv = model.given || {};
+  for (const l of gv.lengths || []) {
+    if (l.text) given.add(label(l.text, P[l.p[0]].clone().add(P[l.p[1]]).multiplyScalar(0.5), 'giv'));
+  }
+  for (const a of gv.angles || []) {
+    if (a.text || a.right) given.add(angleMark(a, 0x0b6b3a, 'giv'));
+  }
+  scene.add(given);
+
+  // Parts
+  const partIds = Object.keys(model.parts);
+  const groups = {};
+  for (const id of partIds) {
+    const part = model.parts[id];
+    const hi = new THREE.Group();
+    for (const f of (part.highlight && part.highlight.faces) || []) {
+      const color = new THREE.Color(f.color);
+      const mesh = new THREE.Mesh(polyGeometry(f.pts), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthTest: false, depthWrite: false }));
+      mesh.renderOrder = 3;
+      hi.add(mesh);
+      hi.add(line([...f.pts, f.pts[0]].map((n) => P[n]), { color, width: 3, depthTest: false, order: 4 }));
+    }
+    for (const a of (part.highlight && part.highlight.angles) || []) hi.add(angleMark(a, 0xb0114f, 'ang'));
+
+    const aux = new THREE.Group();
+    const ax = part.aux || {};
+    const AUX = 0xc2410c;
+    for (const [a, b] of ax.lines || []) edge(aux, a, b, AUX, 2.5);
+    for (const name of ax.points || []) {
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.014, 12, 8), new THREE.MeshBasicMaterial({ color: AUX, depthTest: false }));
+      dot.position.copy(P[name]);
+      dot.renderOrder = 4;
+      aux.add(dot);
+      pointLabel(name, aux, 'pt aux');
+    }
+    for (const a of ax.angles || []) aux.add(angleMark(a, 0xb0114f, 'ang'));
+    groups[id] = { hi, aux };
+    scene.add(hi, aux);
+  }
+
+  const state = { part: params.get('p') && model.parts[params.get('p')] ? params.get('p') : partIds[0], aux: false, given: true, letters: true };
+  const setVis = (g, v) => g.traverse((o) => { o.visible = v; });
+  const refresh = () => {
+    for (const id of partIds) {
+      setVis(groups[id].hi, id === state.part);
+      setVis(groups[id].aux, id === state.part && state.aux);
+    }
+    setVis(given, state.given);
+    document.body.classList.toggle('noletters', !state.letters);
+    for (const b of $('parts').children) b.setAttribute('aria-pressed', String(b.dataset.id === state.part));
+    $('t-aux').setAttribute('aria-pressed', String(state.aux));
+    $('t-given').setAttribute('aria-pressed', String(state.given));
+    $('t-letters').setAttribute('aria-pressed', String(state.letters));
+    const legend = $('legend');
+    legend.replaceChildren();
+    for (const it of model.parts[state.part].legend || []) {
+      const s = document.createElement('span');
+      if (it.color) {
+        const sw = document.createElement('i');
+        sw.style.background = it.color;
+        s.append(sw);
+      }
+      s.append(it.text);
+      legend.append(s);
+    }
+  };
+
+  $('qid').textContent = model.id;
+  if (partIds.length > 1) {
+    for (const id of partIds) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.id = id;
+      b.textContent = model.parts[id].tab || id;
+      b.addEventListener('click', () => {
+        state.part = id;
+        const u = new URL(location.href);
+        u.searchParams.set('p', id);
+        history.replaceState(null, '', u);
+        refresh();
+      });
+      $('parts').append(b);
+    }
+  }
+  $('ctrl').hidden = false;
+  for (const k of ['aux', 'given', 'letters']) {
+    $(`t-${k}`).addEventListener('click', () => { state[k] = !state[k]; refresh(); });
+  }
+
+  const resetView = () => {
+    const v = model.view || {};
+    const t = v.target ? new THREE.Vector3(...v.target) : center;
+    const pos = v.position ? new THREE.Vector3(...v.position) : center.clone().add(new THREE.Vector3(-1, -1.2, 0.9).normalize().multiplyScalar(radius * 4.2));
+    camera.position.copy(pos);
+    controls.target.copy(t);
+    controls.update();
+  };
+  $('reset').addEventListener('click', resetView);
+
+  const resize = () => {
+    const w = stage.clientWidth || 1;
+    const h = stage.clientHeight || 1;
+    renderer.setSize(w, h);
+    labelRenderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    for (const m of lineMats) m.resolution.set(w, h);
+  };
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  resetView();
+  refresh();
+
+  renderer.setAnimationLoop(() => {
+    controls.update();
+    renderer.render(scene, camera);
+    labelRenderer.render(scene, camera);
+  });
+}
+
+if (!qid) showIndex();
+else if (!/^[\w-]+$/.test(qid)) message('Invalid question id.');
+else start();

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HKDSE 3D Model</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<header id="bar">
+  <span id="qid">HKDSE 3D</span>
+  <nav id="parts"></nav>
+</header>
+<main id="stage"></main>
+<p id="legend"></p>
+<footer id="ctrl" hidden>
+  <button type="button" id="t-aux" aria-pressed="false">Auxiliary lines</button>
+  <button type="button" id="t-given" aria-pressed="true">Given</button>
+  <button type="button" id="t-letters" aria-pressed="true">Letters</button>
+  <button type="button" id="reset">Reset view</button>
+</footer>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>
