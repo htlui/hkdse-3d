@@ -1,16 +1,6 @@
 {
  "id": "2026-pp1-Q13",
  "points": {
-  "S": [
-   -25,
-   0,
-   10
-  ],
-  "T": [
-   -15,
-   0,
-   10
-  ],
   "X": [
    0,
    0,
@@ -78,10 +68,6 @@
  "faces": [],
  "edges": [
   [
-   "S",
-   "T"
-  ],
-  [
    "P1",
    "X"
   ],
@@ -107,16 +93,7 @@
   ]
  ],
  "given": {
-  "lengths": [
-   {
-    "p": [
-     "S",
-     "T"
-    ],
-    "value": 10,
-    "text": "10 cm"
-   }
-  ]
+  "lengths": []
  },
  "parts": {
   "a": {
@@ -199,7 +176,7 @@
     },
     {
      "color": "#dc2626",
-     "text": "Sphere"
+     "text": "Sphere, radius 10 cm"
     }
    ],
    "highlight": {
