@@ -21,13 +21,30 @@ async function showIndex() {
     const list = await (await fetch('models/index.json')).json();
     const box = document.createElement('div');
     box.id = 'list';
-    box.className = 'msg';
+    const years = new Map();
     for (const m of list) {
-      const a = document.createElement('a');
-      a.href = `?q=${encodeURIComponent(m.id)}`;
-      a.textContent = m.id;
-      box.append(a);
+      const y = m.id.split('-')[0];
+      if (!years.has(y)) years.set(y, []);
+      years.get(y).push(m);
     }
+    for (const y of [...years.keys()].sort()) {
+      const h = document.createElement('h2');
+      h.textContent = y;
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      for (const m of years.get(y)) {
+        const a = document.createElement('a');
+        a.href = `?q=${encodeURIComponent(m.id)}`;
+        const b = document.createElement('b');
+        b.textContent = m.id.slice(y.length + 1) || m.id;
+        const s = document.createElement('small');
+        s.textContent = m.parts.length > 1 ? `${m.parts.length} parts` : '1 part';
+        a.append(b, s);
+        grid.append(a);
+      }
+      box.append(h, grid);
+    }
+    document.body.classList.add('index');
     $('stage').replaceChildren(box);
   } catch {
     message('No models listed.');
@@ -109,7 +126,13 @@ function build(model) {
   labelRenderer.domElement.className = 'css2d';
   stage.append(labelRenderer.domElement);
 
+  const hint = document.createElement('div');
+  hint.id = 'hint';
+  hint.textContent = 'Drag to rotate · Pinch or scroll to zoom';
+  stage.append(hint);
+
   const controls = new OrbitControls(camera, renderer.domElement);
+  controls.addEventListener('start', () => hint.classList.add('gone'), { once: true });
   controls.enableDamping = true;
   controls.minDistance = radius * 1.2;
   controls.maxDistance = radius * 10;
@@ -294,6 +317,7 @@ function build(model) {
   };
 
   $('qid').textContent = model.id;
+  document.title = `${model.id} · HKDSE 3D`;
   if (partIds.length > 1) {
     for (const id of partIds) {
       const b = document.createElement('button');

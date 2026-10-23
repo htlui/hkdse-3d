@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>HKDSE 3D Model</title>
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
@@ -11,11 +12,12 @@
 </head>
 <body>
 <header id="bar">
-  <span id="qid">HKDSE 3D</span>
-  <nav id="parts"></nav>
+  <a id="home" href="./">HKDSE 3D</a>
+  <span id="qid"></span>
+  <nav id="parts" aria-label="Parts"></nav>
 </header>
-<main id="stage"></main>
-<p id="legend"></p>
+<main id="stage"><p class="msg">Loading…</p></main>
+<p id="legend" aria-live="polite"></p>
 <div id="answer" hidden></div>
 <footer id="ctrl" hidden>
   <button type="button" id="t-aux" aria-pressed="false">Auxiliary lines</button>
