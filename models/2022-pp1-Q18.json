@@ -1,212 +1,49 @@
 {
  "id": "2022-pp1-Q18",
  "points": {
-  "P": [
-   0,
-   0,
-   0
-  ],
-  "Q": [
-   30,
-   0,
-   0
-  ],
-  "R": [
-   -2.178894,
-   8.268224,
-   23.492316
-  ],
-  "M": [
-   13.910553,
-   4.134112,
-   11.746158
-  ]
+  "P": [0, 0, 0],
+  "Q": [30, 0, 0],
+  "R": [-2.178894, 8.268224, 23.492316],
+  "M": [13.910553, 4.134112, 11.746158]
  },
- "aux_points": {
-  "D": [
-   -2.178894,
-   8.268224,
-   0
-  ],
-  "N": [
-   13.910553,
-   4.134112,
-   0
-  ]
- },
- "faces": [
-  [
-   "P",
-   "Q",
-   "R"
-  ]
- ],
- "edges": [
-  [
-   "P",
-   "Q"
-  ],
-  [
-   "Q",
-   "R"
-  ],
-  [
-   "R",
-   "P"
-  ],
-  [
-   "P",
-   "M"
-  ]
- ],
+ "aux_points": {"D": [-2.178894, 8.268224, 0], "N": [13.910553, 4.134112, 0]},
+ "faces": [["P", "Q", "R"]],
+ "edges": [["P", "Q"], ["Q", "R"], ["R", "P"], ["P", "M"]],
  "given": {
-  "lengths": [
-   {
-    "p": [
-     "P",
-     "Q"
-    ],
-    "value": 30,
-    "text": "30 cm"
-   },
-   {
-    "p": [
-     "P",
-     "R"
-    ],
-    "value": 25,
-    "text": "25 cm"
-   }
-  ],
-  "angles": [
-   {
-    "at": "P",
-    "from": "Q",
-    "to": "R",
-    "deg": 95,
-    "text": "95°"
-   },
-   {
-    "at": "P",
-    "from": "R",
-    "to": "D",
-    "deg": 70,
-    "text": "70°"
-   }
-  ]
+  "lengths": [{"p": ["P", "Q"], "value": 30, "text": "30 cm"}, {"p": ["P", "R"], "value": 25, "text": "25 cm"}],
+  "angles": [{"at": "P", "from": "Q", "to": "R", "deg": 95, "text": "95°"}]
  },
  "parts": {
   "b": {
    "tab": "(b)",
    "legend": [
-    {
-     "text": "PQ lies on the horizontal ground"
-    },
-    {
-     "text": "M = mid-point of QR"
-    },
-    {
-     "color": "#dc2626",
-     "text": "Line PR (70° to the ground)"
-    },
-    {
-     "color": "#ea580c",
-     "text": "Line PM"
-    },
-    {
-     "text": "θ = angle between PM and the ground"
-    }
+    {"text": "PQ lies on the horizontal ground"},
+    {"text": "M = mid-point of QR"},
+    {"color": "#dc2626", "text": "Line PR (70° to the ground)"},
+    {"color": "#ea580c", "text": "Line PM"},
+    {"text": "θ = angle between PM and the ground"}
    ],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "P",
-       "Q",
-       "R"
-      ],
-      "color": "#2563eb"
-     }
-    ],
-    "lines": [
-     {
-      "pts": [
-       "P",
-       "R"
-      ],
-      "color": "#dc2626"
-     },
-     {
-      "pts": [
-       "P",
-       "M"
-      ],
-      "color": "#ea580c"
-     }
-    ],
-    "angles": [
-     {
-      "at": "P",
-      "from": "M",
-      "to": "N",
-      "text": "θ"
-     }
-    ]
+    "faces": [{"pts": ["P", "Q", "R"], "color": "#2563eb"}, {"pts": ["P", "M", "N"], "color": "#ea580c"}],
+    "lines": [{"pts": ["P", "R"], "color": "#dc2626"}, {"pts": ["P", "M"], "color": "#ea580c"}],
+    "angles": [{"at": "P", "from": "M", "to": "N", "text": "θ"}]
    },
    "aux": {
-    "points": [
-     "D",
-     "N"
-    ],
-    "lines": [
-     [
-      "R",
-      "D"
-     ],
-     [
-      "M",
-      "N"
-     ],
-     [
-      "P",
-      "D"
-     ],
-     [
-      "P",
-      "N"
-     ]
-    ],
+    "points": ["D", "N"],
+    "lines": [["R", "D"], ["M", "N"], ["P", "D"], ["P", "N"], ["Q", "D"]],
     "angles": [
-     {
-      "at": "D",
-      "from": "R",
-      "to": "P",
-      "right": true
-     },
-     {
-      "at": "N",
-      "from": "M",
-      "to": "P",
-      "right": true
-     }
+     {"at": "D", "from": "R", "to": "P", "right": true},
+     {"at": "N", "from": "M", "to": "P", "right": true},
+     {"at": "P", "from": "R", "to": "D", "text": "70°"}
     ]
    },
    "answer": [
-    "θ ≈ 38.99° < 40°",
-    "The claim is not correct"
+    "PM ≈ 18.67 cm (cosine formula in △PQM)",
+    "MN = ½RD = ½(25 sin 70°) ≈ 11.75 cm",
+    "sinθ = MN/PM, θ ≈ 38.99° < 40°",
+    "The claim is not correct."
    ]
   }
  },
- "view": {
-  "position": [
-   -31.286,
-   -12.316,
-   49.324
-  ],
-  "target": [
-   13.911,
-   4.134,
-   11.746
-  ]
- }
+ "view": {"dir": [0.43698, -0.78189, 0.44464]}
 }

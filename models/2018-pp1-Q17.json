@@ -1,241 +1,54 @@
 {
  "id": "2018-pp1-Q17",
- "points": {
-  "A": [
-   56.381557,
-   20.521209,
-   0
-  ],
-  "B": [
-   0,
-   0,
-   0
-  ],
-  "C": [
-   24.456224,
-   6.370651,
-   19.507302
-  ],
-  "D": [
-   80.837781,
-   0,
-   0
-  ]
- },
- "aux_points": {
-  "M": [
-   56.381557,
-   0,
-   0
-  ],
-  "K": [
-   56.381557,
-   6.370651,
-   19.507302
-  ]
- },
- "faces": [
-  [
-   "A",
-   "B",
-   "D"
-  ],
-  [
-   "C",
-   "B",
-   "D"
-  ]
- ],
- "edges": [
-  [
-   "A",
-   "B"
-  ],
-  [
-   "B",
-   "D"
-  ],
-  [
-   "D",
-   "A"
-  ],
-  [
-   "C",
-   "B"
-  ],
-  [
-   "D",
-   "C"
-  ]
- ],
+ "points": {"A": [25.160224, -2.378068, 19.507302], "B": [75.962666, -27.648149, 0], "C": [60, 0, 0], "D": [0, 0, 0]},
+ "aux_points": {"P": [22.981333, -8.364521, 0], "Q": [26.02577, 0, 0]},
+ "faces": [["A", "B", "D"], ["C", "B", "D"]],
+ "edges": [["A", "B"], ["B", "D"], ["D", "A"], ["C", "B"], ["D", "C"]],
  "given": {
-  "lengths": [
-   {
-    "p": [
-     "A",
-     "B"
-    ],
-    "value": 60,
-    "text": "60 cm"
-   },
-   {
-    "p": [
-     "A",
-     "C"
-    ],
-    "value": 40,
-    "text": "40 cm"
-   }
-  ],
+  "lengths": [{"p": ["A", "B"], "value": 60, "text": "60 cm"}, {"p": ["A", "C"], "value": 40, "text": "40 cm"}],
   "angles": [
-   {
-    "at": "B",
-    "from": "A",
-    "to": "D",
-    "deg": 20,
-    "text": "20°"
-   },
-   {
-    "at": "A",
-    "from": "B",
-    "to": "D",
-    "deg": 120,
-    "text": "120°"
-   }
+   {"at": "B", "from": "A", "to": "D", "deg": 20, "text": "20°"},
+   {"at": "A", "from": "B", "to": "D", "deg": 120, "text": "120°"}
   ]
  },
  "parts": {
   "b-i": {
    "tab": "(b)(i)",
-   "legend": [
-    {
-     "text": "Paper card folded along BD"
-    },
-    {
-     "color": "#dc2626",
-     "text": "Line AC = 40 cm"
-    }
-   ],
+   "legend": [{"text": "Paper card folded along BD"}, {"color": "#dc2626", "text": "Line AC = 40 cm"}],
    "highlight": {
-    "lines": [
-     {
-      "pts": [
-       "A",
-       "C"
-      ],
-      "color": "#dc2626"
-     }
-    ],
-    "angles": [
-     {
-      "at": "B",
-      "from": "A",
-      "to": "C",
-      "text": "∠ABC"
-     }
-    ]
+    "faces": [{"pts": ["A", "B", "C"], "color": "#ea580c"}],
+    "lines": [{"pts": ["A", "C"], "color": "#dc2626"}],
+    "angles": [{"at": "B", "from": "A", "to": "C", "text": "∠ABC"}]
    },
-   "aux": {
-    "lines": [
-     [
-      "A",
-      "C"
-     ]
-    ]
-   },
+   "aux": {},
    "answer": [
+    "BC = AD ≈ 31.93 cm (from (a))",
+    "cos∠ABC = (AB² + BC² − AC²) / (2(AB)(BC))",
+    "= (60² + 31.93² − 40²) / (2(60)(31.93))",
     "∠ABC ≈ 38.0°"
    ]
   },
   "b-ii": {
    "tab": "(b)(ii)",
-   "legend": [
-    {
-     "color": "#2563eb",
-     "text": "Plane ABD"
-    },
-    {
-     "color": "#16a34a",
-     "text": "Plane BCD"
-    }
-   ],
+   "legend": [{"color": "#2563eb", "text": "Plane ABD"}, {"color": "#16a34a", "text": "Plane BCD"}],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "A",
-       "B",
-       "D"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "C",
-       "B",
-       "D"
-      ],
-      "color": "#16a34a"
-     }
-    ],
-    "angles": [
-     {
-      "at": "M",
-      "from": "A",
-      "to": "K",
-      "text": "θ"
-     }
-    ]
+    "faces": [{"pts": ["A", "B", "D"], "color": "#2563eb"}, {"pts": ["C", "B", "D"], "color": "#16a34a"}],
+    "angles": [{"at": "P", "from": "A", "to": "Q", "text": "∠APQ"}]
    },
    "aux": {
-    "points": [
-     "M",
-     "K"
-    ],
-    "lines": [
-     [
-      "A",
-      "M"
-     ],
-     [
-      "M",
-      "K"
-     ],
-     [
-      "C",
-      "K"
-     ]
-    ],
-    "angles": [
-     {
-      "at": "M",
-      "from": "A",
-      "to": "B",
-      "right": true
-     },
-     {
-      "at": "M",
-      "from": "K",
-      "to": "B",
-      "right": true
-     }
-    ]
+    "points": ["P", "Q"],
+    "lines": [["A", "P"], ["P", "Q"], ["A", "Q"]],
+    "angles": [{"at": "P", "from": "A", "to": "B", "right": true}, {"at": "P", "from": "Q", "to": "B", "right": true}]
    },
    "answer": [
-    "θ ≈ 71.9°"
+    "P = foot of the perpendicular from A to BD; AP produced (in Figure 3(a)) meets CD at Q",
+    "The required angle is ∠APQ",
+    "AP = AD sin 40° ≈ 20.52 cm, DP ≈ 24.46 cm",
+    "PQ = DP tan 20° ≈ 8.90 cm, DQ ≈ 26.03 cm",
+    "AQ² = AD² + DQ² − 2(AD)(DQ) cos∠ADC, ∠ADC = ∠ABC, AQ ≈ 19.67 cm",
+    "cos∠APQ = (AP² + PQ² − AQ²) / (2(AP)(PQ)), ∠APQ ≈ 71.9°"
    ]
   }
  },
- "view": {
-  "position": [
-   136.778,
-   -45.373,
-   73.993
-  ],
-  "target": [
-   40.419,
-   10.261,
-   9.754
-  ]
- }
+ "view": {"position": [68.772, -158.684, 102.295], "target": [37.981, -13.824, 9.754]}
 }

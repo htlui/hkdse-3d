@@ -1,300 +1,96 @@
 {
  "id": "2017-pp1-Q19",
  "points": {
-  "A": [
-   -10.795976,
-   28.548732,
-   10
-  ],
-  "B": [
-   0,
-   0,
-   0
-  ],
-  "C": [
-   23.916521,
-   0,
-   2
-  ],
-  "D": [
-   -10.795976,
-   28.548732,
-   0
-  ],
-  "E": [
-   23.916521,
-   0,
-   0
-  ],
-  "F": [
-   32.594646,
-   -7.137183,
-   0.0
-  ]
+  "A": [-10.795976, 28.548732, 10],
+  "B": [0, 0, 0],
+  "C": [23.916521, 0, 2],
+  "D": [-10.795976, 28.548732, 0],
+  "E": [23.916521, 0, 0],
+  "F": [32.594646, -7.137183, 0.0]
  },
- "aux_points": {
-  "H": [
-   -16.267267,
-   3.56201,
-   0.0
-  ]
- },
- "faces": [
-  [
-   "A",
-   "B",
-   "C"
-  ],
-  [
-   "B",
-   "D",
-   "F"
-  ]
- ],
- "edges": [
-  [
-   "A",
-   "B"
-  ],
-  [
-   "B",
-   "C"
-  ],
-  [
-   "A",
-   "F"
-  ],
-  [
-   "B",
-   "F"
-  ],
-  [
-   "A",
-   "D"
-  ],
-  [
-   "C",
-   "E"
-  ],
-  [
-   "B",
-   "D"
-  ],
-  [
-   "D",
-   "F"
-  ]
- ],
+ "aux_points": {"P": [-16.267267, 3.56201, 0.0], "G": [10.354545, 11.153829, 5.125555]},
+ "faces": [["A", "B", "C"], ["B", "D", "F"]],
+ "edges": [["A", "B"], ["B", "C"], ["A", "C"], ["B", "F"], ["A", "D"], ["C", "E"], ["B", "D"], ["D", "F"]],
  "given": {
   "lengths": [
-   {
-    "p": [
-     "B",
-     "C"
-    ],
-    "value": 24,
-    "text": "24 cm"
-   },
-   {
-    "p": [
-     "A",
-     "D"
-    ],
-    "value": 10,
-    "text": "10 cm"
-   },
-   {
-    "p": [
-     "C",
-     "E"
-    ],
-    "value": 2,
-    "text": "2 cm"
-   }
+   {"p": ["B", "C"], "value": 24, "text": "24 cm"},
+   {"p": ["A", "D"], "value": 10, "text": "10 cm"},
+   {"p": ["C", "E"], "value": 2, "text": "2 cm"}
   ],
   "angles": [
-   {
-    "at": "A",
-    "from": "B",
-    "to": "C",
-    "deg": 30,
-    "text": "30°"
-   },
-   {
-    "at": "C",
-    "from": "B",
-    "to": "A",
-    "deg": 42,
-    "text": "42°"
-   }
+   {"at": "A", "from": "B", "to": "C", "deg": 30, "text": "30°"},
+   {"at": "C", "from": "B", "to": "A", "deg": 42, "text": "42°"}
   ]
  },
  "parts": {
   "b-i": {
    "tab": "(b)(i)",
    "legend": [
-    {
-     "text": "Only B lies on the horizontal ground (shaded)"
-    },
-    {
-     "color": "#dc2626",
-     "text": "Line CF"
-    }
+    {"text": "Only B lies on the horizontal ground; F = AC produced meets the ground"},
+    {"color": "#16a34a", "text": "△ADF"},
+    {"color": "#ea580c", "text": "△CEF (similar to △ADF)"},
+    {"color": "#dc2626", "text": "Line CF"}
    ],
    "highlight": {
-    "lines": [
-     {
-      "pts": [
-       "C",
-       "F"
-      ],
-      "color": "#dc2626"
-     }
-    ]
+    "faces": [{"pts": ["A", "D", "F"], "color": "#16a34a"}, {"pts": ["C", "E", "F"], "color": "#ea580c"}],
+    "lines": [{"pts": ["C", "F"], "color": "#dc2626"}]
    },
-   "aux": {},
+   "aux": {"dashed": [["C", "F"]]},
    "answer": [
-    "CF ≈ 11.41 cm"
+    "AC = 24 sin 108° / sin 30° ≈ 45.65 cm (from (a))",
+    "△ADF ~ △CEF, so AF/CF = AD/CE = 10/2",
+    "AC + CF = 5CF, CF = AC/4",
+    "CF ≈ 11.4 cm"
    ]
   },
   "b-ii": {
    "tab": "(b)(ii)",
-   "legend": [
-    {
-     "color": "#2563eb",
-     "text": "△ABF"
-    }
-   ],
-   "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "A",
-       "B",
-       "F"
-      ],
-      "color": "#2563eb"
-     }
-    ]
+   "legend": [{"color": "#2563eb", "text": "△ABF"}, {"text": "BG = BC sin∠ACB = height of △ABF on base AF"}],
+   "highlight": {"faces": [{"pts": ["A", "B", "F"], "color": "#2563eb"}]},
+   "aux": {
+    "points": ["G"],
+    "lines": [["B", "G"]],
+    "angles": [{"at": "G", "from": "B", "to": "F", "right": true}],
+    "dashed": [["C", "F"]]
    },
-   "aux": {},
-   "answer": [
-    "Area of △ABF ≈ 458.19 cm²"
-   ]
+   "answer": ["Area of △ABF = ½(AC + CF)(BC sin∠ACB)", "≈ ½(45.65 + 11.41)(24 sin 42°)", "≈ 458 cm²"]
   },
   "b-iii": {
    "tab": "(b)(iii)",
    "legend": [
-    {
-     "color": "#2563eb",
-     "text": "Sheet ABC (plane ABF)"
-    },
-    {
-     "color": "#16a34a",
-     "text": "Ground"
-    },
-    {
-     "text": "H = foot of perpendicular from D to BF"
-    }
+    {"color": "#2563eb", "text": "Sheet ABC (plane ABF)"},
+    {"color": "#16a34a", "text": "Ground"},
+    {"text": "P = foot of the perpendicular from A (and D) to FB produced"}
    ],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "A",
-       "B",
-       "F"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "B",
-       "D",
-       "F"
-      ],
-      "color": "#16a34a"
-     }
-    ],
-    "angles": [
-     {
-      "at": "H",
-      "from": "A",
-      "to": "D",
-      "text": "θ"
-     }
-    ]
+    "faces": [{"pts": ["A", "B", "F"], "color": "#2563eb"}, {"pts": ["B", "D", "F"], "color": "#16a34a"}],
+    "angles": [{"at": "P", "from": "A", "to": "D", "text": "∠APD"}]
    },
    "aux": {
-    "points": [
-     "H"
-    ],
-    "lines": [
-     [
-      "D",
-      "H"
-     ],
-     [
-      "A",
-      "H"
-     ]
-    ],
-    "angles": [
-     {
-      "at": "H",
-      "from": "D",
-      "to": "B",
-      "right": true
-     },
-     {
-      "at": "H",
-      "from": "A",
-      "to": "B",
-      "right": true
-     }
-    ]
+    "points": ["P"],
+    "lines": [["D", "P"], ["A", "P"]],
+    "angles": [{"at": "P", "from": "D", "to": "B", "right": true}, {"at": "P", "from": "A", "to": "B", "right": true}],
+    "dashed": [["C", "F"]]
    },
    "answer": [
-    "Inclination ≈ 21.35°"
+    "∠BCF = 138°, BF² = CF² + BC² − 2(CF)(BC) cos 138°, BF ≈ 33.37 cm",
+    "Area of △ABF = ½(AP)(BF), so AP ≈ 2(458.19)/33.37 ≈ 27.46 cm",
+    "DP ⊥ FB produced, so the inclination is ∠APD",
+    "sin∠APD = AD/AP ≈ 10/27.46",
+    "∠APD ≈ 21.4°"
    ]
   },
   "b-iv": {
    "tab": "(b)(iv)",
-   "legend": [
-    {
-     "color": "#16a34a",
-     "text": "△BDF"
-    }
-   ],
-   "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "B",
-       "D",
-       "F"
-      ],
-      "color": "#16a34a"
-     }
-    ]
-   },
-   "aux": {},
+   "legend": [{"color": "#16a34a", "text": "△BDF = projection of △ABF on the ground"}],
+   "highlight": {"faces": [{"pts": ["B", "D", "F"], "color": "#16a34a"}]},
+   "aux": {"dashed": [["C", "F"]]},
    "answer": [
-    "Area of △BDF ≈ 426.74 cm² < 460 cm²",
-    "Disagree"
+    "Area of △BDF = (area of △ABF) cos∠APD",
+    "≈ 458.19 cos 21.35° ≈ 427 cm² < 460 cm²",
+    "The claim is disagreed."
    ]
   }
  },
- "view": {
-  "position": [
-   -75.333,
-   41.096,
-   28.809
-  ],
-  "target": [
-   8.164,
-   10.706,
-   5.0
-  ]
- }
+ "view": {"dir": [-0.52002, -0.78269, 0.34202]}
 }

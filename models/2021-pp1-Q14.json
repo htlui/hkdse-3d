@@ -1,195 +1,45 @@
 {
  "id": "2021-pp1-Q14",
  "points": {
-  "O1": [
-   -30,
-   0,
-   0
-  ],
-  "X": [
-   -30,
-   0,
-   20
-  ],
-  "A": [
-   -20,
-   0,
-   0
-  ],
-  "O2": [
-   0,
-   0,
-   0
-  ],
-  "Y": [
-   0,
-   0,
-   24
-  ],
-  "B": [
-   10,
-   0,
-   0
-  ],
-  "O3": [
-   45,
-   0,
-   0
-  ],
-  "Z": [
-   45,
-   0,
-   21
-  ],
-  "C": [
-   65,
-   0,
-   0
-  ]
+  "O1": [-30, 0, 0],
+  "X": [-30, 0, 20],
+  "A": [-20, 0, 0],
+  "O2": [0, 0, 0],
+  "Y": [0, 0, 24],
+  "B": [10, 0, 0],
+  "O3": [45, 0, 0],
+  "Z": [45, 0, 21],
+  "C": [65, 0, 0]
  },
  "solids": [
-  {
-   "id": "X",
-   "type": "frustum",
-   "center": [
-    -30,
-    0,
-    0
-   ],
-   "height": 20,
-   "r1": 10,
-   "r2": 10
-  },
-  {
-   "id": "Y",
-   "type": "frustum",
-   "center": [
-    0,
-    0,
-    0
-   ],
-   "height": 24,
-   "r1": 10,
-   "r2": 0
-  },
-  {
-   "id": "Z",
-   "type": "frustum",
-   "center": [
-    45,
-    0,
-    0
-   ],
-   "height": 21,
-   "r1": 20,
-   "r2": 0
-  }
+  {"id": "X", "type": "frustum", "center": [-30, 0, 0], "height": 20, "r1": 10, "r2": 10},
+  {"id": "Y", "type": "frustum", "center": [0, 0, 0], "height": 24, "r1": 10, "r2": 0},
+  {"id": "Z", "type": "frustum", "center": [45, 0, 0], "height": 21, "r1": 20, "r2": 0}
  ],
  "faces": [],
- "edges": [
-  [
-   "O1",
-   "X"
-  ],
-  [
-   "O1",
-   "A"
-  ],
-  [
-   "O2",
-   "Y"
-  ],
-  [
-   "O2",
-   "B"
-  ],
-  [
-   "O3",
-   "Z"
-  ],
-  [
-   "O3",
-   "C"
-  ]
- ],
+ "edges": [["O1", "X"], ["O1", "A"], ["O2", "Y"], ["O2", "B"], ["O3", "Z"], ["O3", "C"]],
  "given": {
-  "lengths": [
-   {
-    "p": [
-     "O1",
-     "X"
-    ],
-    "value": 20,
-    "text": "20 cm"
-   },
-   {
-    "p": [
-     "O2",
-     "Y"
-    ],
-    "value": 24,
-    "text": "24 cm"
-   }
-  ]
+  "lengths": [{"p": ["O1", "X"], "value": 20, "text": "20 cm"}, {"p": ["O2", "Y"], "value": 24, "text": "24 cm"}]
  },
  "parts": {
   "a": {
    "tab": "(a)",
    "legend": [
-    {
-     "color": "#2563eb",
-     "text": "Cone Y: height 24 cm, volume 800π cm³"
-    }
+    {"color": "#2563eb", "text": "Cone Y: height 24 cm, volume 800π cm³"},
+    {"color": "#dc2626", "text": "r = base radius of Y"}
    ],
-   "highlight": {
-    "solids": [
-     {
-      "id": "Y",
-      "color": "#2563eb"
-     }
-    ]
-   },
-   "aux": {
-    "points": [
-     "B"
-    ],
-    "lines": [
-     [
-      "O2",
-      "B"
-     ]
-    ]
-   },
-   "answer": [
-    "Let r cm be the base radius of Y",
-    "(1/3)πr²(24) = 800π",
-    "r = 10",
-    "The base radius of Y is 10 cm."
-   ]
+   "highlight": {"solids": [{"id": "Y", "color": "#2563eb"}], "lines": [{"pts": ["O2", "B"], "color": "#dc2626"}]},
+   "answer": ["Let r cm be the base radius of Y", "(1/3)πr²(24) = 800π", "r = 10", "The base radius of Y is 10 cm."]
   },
   "b": {
    "tab": "(b)",
    "legend": [
-    {
-     "color": "#2563eb",
-     "text": "Cone Y"
-    },
-    {
-     "color": "#ea580c",
-     "text": "Cone Z: base radius = base diameter of X = 20 cm"
-    }
+    {"color": "#16a34a", "text": "Cylinder X"},
+    {"color": "#2563eb", "text": "Cone Y"},
+    {"color": "#ea580c", "text": "Cone Z: base radius = base diameter of X = 20 cm, volume = X + Y"}
    ],
    "highlight": {
-    "solids": [
-     {
-      "id": "Y",
-      "color": "#2563eb"
-     },
-     {
-      "id": "Z",
-      "color": "#ea580c"
-     }
-    ]
+    "solids": [{"id": "X", "color": "#16a34a"}, {"id": "Y", "color": "#2563eb"}, {"id": "Z", "color": "#ea580c"}]
    },
    "answer": [
     "Volume of Z = π(10²)(20) + 800π = 2800π cm³",
@@ -201,34 +51,12 @@
   "c": {
    "tab": "(c)",
    "legend": [
-    {
-     "color": "#16a34a",
-     "text": "Cylinder X"
-    },
-    {
-     "color": "#2563eb",
-     "text": "Cone Y"
-    },
-    {
-     "color": "#ea580c",
-     "text": "Cone Z"
-    }
+    {"color": "#16a34a", "text": "Cylinder X"},
+    {"color": "#2563eb", "text": "Cone Y"},
+    {"color": "#ea580c", "text": "Cone Z"}
    ],
    "highlight": {
-    "solids": [
-     {
-      "id": "X",
-      "color": "#16a34a"
-     },
-     {
-      "id": "Y",
-      "color": "#2563eb"
-     },
-     {
-      "id": "Z",
-      "color": "#ea580c"
-     }
-    ]
+    "solids": [{"id": "X", "color": "#16a34a"}, {"id": "Y", "color": "#2563eb"}, {"id": "Z", "color": "#ea580c"}]
    },
    "answer": [
     "Curved surface area of X = 2π(10)(20) = 400π cm²",
@@ -240,16 +68,5 @@
    ]
   }
  },
- "view": {
-  "position": [
-   60.5571,
-   -134.0551,
-   61.303
-  ],
-  "target": [
-   17,
-   0,
-   10
-  ]
- }
+ "view": {"position": [60.5571, -134.0551, 61.303], "target": [17, 0, 10]}
 }

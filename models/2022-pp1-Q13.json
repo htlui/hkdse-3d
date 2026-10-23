@@ -1,158 +1,30 @@
 {
  "id": "2022-pp1-Q13",
- "points": {
-  "F": [
-   6,
-   0,
-   9
-  ],
-  "A": [
-   18,
-   0,
-   10
-  ],
-  "D": [
-   24,
-   0,
-   0
-  ],
-  "B": [
-   42,
-   0,
-   23.75
-  ],
-  "E": [
-   54,
-   0,
-   0
-  ]
- },
+ "points": {"A": [18, 0, 10], "B": [42, 0, 23.75]},
  "solids": [
-  {
-   "id": "small",
-   "type": "sphere",
-   "center": [
-    -20,
-    0,
-    6
-   ],
-   "r": 6
-  },
-  {
-   "id": "large",
-   "type": "sphere",
-   "center": [
-    -3,
-    0,
-    9
-   ],
-   "r": 9
-  },
-  {
-   "id": "A",
-   "type": "frustum",
-   "center": [
-    18,
-    0,
-    0
-   ],
-   "height": 10,
-   "r1": 6,
-   "r2": 0
-  },
-  {
-   "id": "B",
-   "type": "frustum",
-   "center": [
-    42,
-    0,
-    0
-   ],
-   "height": 23.75,
-   "r1": 12,
-   "r2": 0
-  }
+  {"id": "small", "type": "sphere", "center": [-20, 0, 6], "r": 6},
+  {"id": "large", "type": "sphere", "center": [-3, 0, 9], "r": 9},
+  {"id": "A", "type": "frustum", "center": [18, 0, 0], "height": 10, "r1": 6, "r2": 0},
+  {"id": "B", "type": "frustum", "center": [42, 0, 0], "height": 23.75, "r1": 12, "r2": 0}
  ],
  "faces": [],
- "edges": [
-  [
-   "O2",
-   "F"
-  ],
-  [
-   "C1",
-   "A"
-  ],
-  [
-   "C1",
-   "D"
-  ],
-  [
-   "C2",
-   "E"
-  ]
- ],
+ "edges": [["O2", "F"], ["C1", "A"], ["C1", "D"], ["C2", "E"]],
  "given": {
   "lengths": [
-   {
-    "p": [
-     "O2",
-     "F"
-    ],
-    "value": 9,
-    "text": "9 cm"
-   },
-   {
-    "p": [
-     "C1",
-     "A"
-    ],
-    "value": 10,
-    "text": "10 cm"
-   },
-   {
-    "p": [
-     "C1",
-     "D"
-    ],
-    "value": 6,
-    "text": "6 cm"
-   },
-   {
-    "p": [
-     "C2",
-     "E"
-    ],
-    "value": 12,
-    "text": "12 cm"
-   }
+   {"p": ["O2", "F"], "value": 9, "text": "9 cm"},
+   {"p": ["C1", "A"], "value": 10, "text": "10 cm"},
+   {"p": ["C1", "D"], "value": 6, "text": "6 cm"},
+   {"p": ["C2", "E"], "value": 12, "text": "12 cm"}
   ]
  },
  "parts": {
   "a": {
    "tab": "(a)",
    "legend": [
-    {
-     "color": "#2563eb",
-     "text": "Smaller sphere (surface areas 4 : 9)"
-    },
-    {
-     "color": "#16a34a",
-     "text": "Larger sphere, radius 9 cm"
-    }
+    {"color": "#2563eb", "text": "Smaller sphere (surface areas 4 : 9)"},
+    {"color": "#16a34a", "text": "Larger sphere, radius 9 cm"}
    ],
-   "highlight": {
-    "solids": [
-     {
-      "id": "small",
-      "color": "#2563eb"
-     },
-     {
-      "id": "large",
-      "color": "#16a34a"
-     }
-    ]
-   },
+   "highlight": {"solids": [{"id": "small", "color": "#2563eb"}, {"id": "large", "color": "#16a34a"}]},
    "answer": [
     "Surface areas 4 : 9, so radii 2 : 3 and volumes 8 : 27",
     "Volume of the smaller sphere = (4/3)π(9³)(8/27)",
@@ -162,27 +34,10 @@
   "b": {
    "tab": "(b)",
    "legend": [
-    {
-     "color": "#ea580c",
-     "text": "Cone A: height 10 cm, radius 6 cm"
-    },
-    {
-     "color": "#7c3aed",
-     "text": "Cone B: radius 12 cm"
-    }
+    {"color": "#ea580c", "text": "Cone A: height 10 cm, radius 6 cm"},
+    {"color": "#7c3aed", "text": "Cone B: radius 12 cm"}
    ],
-   "highlight": {
-    "solids": [
-     {
-      "id": "A",
-      "color": "#ea580c"
-     },
-     {
-      "id": "B",
-      "color": "#7c3aed"
-     }
-    ]
-   },
+   "highlight": {"solids": [{"id": "A", "color": "#ea580c"}, {"id": "B", "color": "#7c3aed"}]},
    "answer": [
     "Volume of A = (1/3)π(6²)(10) = 120π cm³",
     "Volume of B = 288π + (4/3)π(9³) − 120π = 1140π cm³",
@@ -192,38 +47,14 @@
    ]
   }
  },
- "view": {
-  "position": [
-   54.6644,
-   -125.1516,
-   55.88
-  ],
-  "target": [
-   14,
-   0,
-   8
-  ]
- },
+ "view": {"position": [54.6644, -125.1516, 55.88], "target": [14, 0, 8]},
  "aux_points": {
-  "O1": [
-   -20,
-   0,
-   6
-  ],
-  "O2": [
-   -3,
-   0,
-   9
-  ],
-  "C1": [
-   18,
-   0,
-   0
-  ],
-  "C2": [
-   42,
-   0,
-   0
-  ]
+  "O1": [-20, 0, 6],
+  "O2": [-3, 0, 9],
+  "C1": [18, 0, 0],
+  "C2": [42, 0, 0],
+  "F": [6, 0, 9],
+  "D": [24, 0, 0],
+  "E": [54, 0, 0]
  }
 }

@@ -1,222 +1,85 @@
 {
  "id": "2019-pp1-Q18",
  "points": {
-  "A": [
-   13,
-   0,
-   0
-  ],
-  "B": [
-   8.243508,
-   6.299086,
-   6.030429
-  ],
-  "C": [
-   6.5,
-   11.25833,
-   0
-  ],
-  "D": [
-   0,
-   0,
-   0
-  ]
+  "A": [7.16238, 6.882521, 0],
+  "B": [0, 0, 0],
+  "C": [-5.768428, 5.543036, 0],
+  "D": [0.881144, 4.434901, 11.11554],
+  "P": [4.864176, 5.986976, 4.066998]
  },
- "aux_points": {
-  "P": [
-   8.243508,
-   0.0,
-   0.0
-  ]
- },
- "faces": [
-  [
-   "A",
-   "C",
-   "D"
-  ],
-  [
-   "B",
-   "A",
-   "D"
-  ],
-  [
-   "B",
-   "C",
-   "D"
-  ],
-  [
-   "B",
-   "A",
-   "C"
-  ]
- ],
- "edges": [
-  [
-   "A",
-   "C"
-  ],
-  [
-   "C",
-   "D"
-  ],
-  [
-   "D",
-   "A"
-  ],
-  [
-   "B",
-   "A"
-  ],
-  [
-   "D",
-   "B"
-  ],
-  [
-   "B",
-   "C"
-  ]
- ],
+ "aux_points": {"N": [-2.299971, 5.902329, 0]},
+ "faces": [["A", "C", "D"], ["B", "A", "D"], ["B", "C", "D"], ["B", "A", "C"]],
+ "edges": [["A", "C"], ["C", "D"], ["D", "A"], ["B", "A"], ["D", "B"], ["B", "C"]],
  "given": {
   "lengths": [
-   {
-    "p": [
-     "A",
-     "C"
-    ],
-    "value": 13,
-    "text": "13 cm"
-   },
-   {
-    "p": [
-     "A",
-     "D"
-    ],
-    "value": 13,
-    "text": "13 cm"
-   },
-   {
-    "p": [
-     "C",
-     "D"
-    ],
-    "value": 13,
-    "text": "13 cm"
-   },
-   {
-    "p": [
-     "B",
-     "C"
-    ],
-    "value": 8,
-    "text": "8 cm"
-   },
-   {
-    "p": [
-     "B",
-     "D"
-    ],
-    "value": 12,
-    "text": "12 cm"
-   }
+   {"p": ["A", "C"], "value": 13, "text": "13 cm"},
+   {"p": ["A", "D"], "value": 13, "text": "13 cm"},
+   {"p": ["C", "D"], "value": 13, "text": "13 cm"},
+   {"p": ["B", "C"], "value": 8, "text": "8 cm"},
+   {"p": ["B", "D"], "value": 12, "text": "12 cm"}
   ],
-  "angles": [
-   {
-    "at": "B",
-    "from": "A",
-    "to": "D",
-    "deg": 72,
-    "text": "72°"
-   }
-  ]
+  "angles": [{"at": "B", "from": "A", "to": "D", "deg": 72, "text": "72°"}]
  },
  "parts": {
+  "a-i": {
+   "tab": "(a)(i)",
+   "legend": [{"color": "#2563eb", "text": "Face ABD"}],
+   "highlight": {
+    "faces": [{"pts": ["A", "B", "D"], "color": "#2563eb"}],
+    "angles": [{"at": "A", "from": "B", "to": "D", "text": "∠BAD"}]
+   },
+   "answer": ["sin∠BAD / 12 = sin 72° / 13", "∠BAD ≈ 61.4° (118.6° rejected)"]
+  },
+  "a-ii": {
+   "tab": "(a)(ii)",
+   "legend": [
+    {"color": "#2563eb", "text": "Face ABD: BP ⟂ AD"},
+    {"color": "#16a34a", "text": "△ACP in face ACD"},
+    {"color": "#dc2626", "text": "CP"}
+   ],
+   "highlight": {
+    "faces": [{"pts": ["A", "B", "D"], "color": "#2563eb"}, {"pts": ["A", "C", "P"], "color": "#16a34a"}],
+    "lines": [{"pts": ["B", "P"], "color": "#2563eb"}, {"pts": ["C", "P"], "color": "#dc2626"}],
+    "angles": [{"at": "A", "from": "C", "to": "P", "text": "60°"}]
+   },
+   "aux": {"angles": [{"at": "P", "from": "B", "to": "A", "right": true}]},
+   "answer": [
+    "∠ADB ≈ 180° − 72° − 61.39° ≈ 46.61°",
+    "AP = 13 − 12 cos∠ADB ≈ 4.756",
+    "∠CAP = 60°, CP² = 13² + AP² − 2(13)(AP) cos 60°",
+    "CP ≈ 11.4 cm"
+   ]
+  },
   "b": {
    "tab": "(b)",
    "legend": [
-    {
-     "text": "BP ⟂ AD, P on AD"
-    },
-    {
-     "color": "#2563eb",
-     "text": "Face ABD"
-    },
-    {
-     "color": "#16a34a",
-     "text": "Face ACD"
-    },
-    {
-     "text": "Claimed angle: ∠BPC"
-    }
+    {"text": "BP ⟂ AD, P on AD"},
+    {"color": "#2563eb", "text": "Face ABD"},
+    {"color": "#16a34a", "text": "Face ACD"},
+    {"text": "Claimed angle: ∠BPC"}
    ],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "A",
-       "B",
-       "D"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "A",
-       "C",
-       "D"
-      ],
-      "color": "#16a34a"
-     }
-    ],
-    "angles": [
-     {
-      "at": "P",
-      "from": "B",
-      "to": "C",
-      "text": "∠BPC"
-     }
-    ]
+    "faces": [{"pts": ["A", "B", "D"], "color": "#2563eb"}, {"pts": ["A", "C", "D"], "color": "#16a34a"}],
+    "lines": [{"pts": ["B", "P"], "color": "#2563eb"}, {"pts": ["C", "P"], "color": "#16a34a"}],
+    "angles": [{"at": "P", "from": "B", "to": "C", "text": "∠BPC"}]
    },
    "aux": {
-    "points": [
-     "P"
-    ],
-    "lines": [
-     [
-      "B",
-      "P"
-     ],
-     [
-      "C",
-      "P"
-     ]
-    ],
+    "points": ["N"],
+    "lines": [["P", "N"]],
     "angles": [
-     {
-      "at": "P",
-      "from": "B",
-      "to": "A",
-      "right": true
-     }
+     {"at": "P", "from": "B", "to": "A", "right": true},
+     {"at": "P", "from": "A", "to": "C", "text": "∠APC ≈ 98.8°"},
+     {"at": "P", "from": "N", "to": "A", "right": true},
+     {"at": "P", "from": "B", "to": "N", "text": "≈ 43.8°"}
     ]
    },
    "answer": [
-    "CP ≈ 11.39 cm, not perpendicular to AD",
-    "∠BPC ≈ 44.5° is not the angle between faces ABD and ACD: claim is incorrect",
-    "The actual angle ≈ 43.8°"
+    "AP² + CP² ≈ 152.41 ≠ 169 = AC²",
+    "So ∠APC is not a right angle, and ∠BPC is not the angle between faces ABD and ACD",
+    "The claim is not correct.",
+    "(The actual angle is ∠BPN ≈ 43.8°, where PN ⟂ AD in face ACD)"
    ]
   }
  },
- "view": {
-  "position": [
-   1.915,
-   -20.374,
-   10.09
-  ],
-  "target": [
-   6.5,
-   5.629,
-   3.015
-  ]
- }
+ "view": {"dir": [-0.08769, -0.87858, 0.46947]}
 }

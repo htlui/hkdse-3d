@@ -1,345 +1,86 @@
 {
  "id": "2012-pp1-Q18",
  "points": {
-  "A": [
-   0,
-   0,
-   0
-  ],
-  "B": [
-   20,
-   0,
-   0
-  ],
-  "C": [
-   20,
-   20,
-   0
-  ],
-  "D": [
-   0,
-   20,
-   0
-  ],
-  "V": [
-   10,
-   10,
-   29.106934
-  ],
-  "P": [
-   7.202272,
-   7.202272,
-   20.963606
-  ],
-  "Q": [
-   7.202272,
-   12.797728,
-   20.963606
-  ]
+  "A": [0, 0, 0],
+  "B": [20, 0, 0],
+  "C": [20, 20, 0],
+  "D": [0, 20, 0],
+  "P": [7.202272, 7.202272, 20.963606],
+  "Q": [7.202272, 12.797728, 20.963606]
  },
- "aux_points": {
-  "T": [
-   20,
-   7.202272,
-   0
-  ],
-  "X": [
-   7.202272,
-   7.202272,
-   0
-  ]
- },
- "faces": [
-  [
-   "A",
-   "B",
-   "C",
-   "D"
-  ],
-  [
-   "V",
-   "A",
-   "B"
-  ],
-  [
-   "V",
-   "B",
-   "C"
-  ],
-  [
-   "V",
-   "C",
-   "D"
-  ],
-  [
-   "V",
-   "D",
-   "A"
-  ]
- ],
- "edges": [
-  [
-   "A",
-   "B"
-  ],
-  [
-   "B",
-   "C"
-  ],
-  [
-   "C",
-   "D"
-  ],
-  [
-   "D",
-   "A"
-  ],
-  [
-   "V",
-   "A"
-  ],
-  [
-   "B",
-   "V"
-  ],
-  [
-   "C",
-   "V"
-  ],
-  [
-   "D",
-   "V"
-  ],
-  [
-   "P",
-   "B"
-  ],
-  [
-   "Q",
-   "C"
-  ],
-  [
-   "P",
-   "Q"
-  ]
- ],
+ "aux_points": {"V": [10, 10, 29.106934], "S": [0, 7.202272, 0], "T": [20, 7.202272, 0], "X": [7.202272, 7.202272, 0]},
+ "faces": [["A", "B", "C", "D"], ["A", "B", "P"], ["A", "P", "Q", "D"], ["D", "Q", "C"], ["P", "B", "C", "Q"]],
+ "edges": [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"], ["A", "P"], ["D", "Q"], ["P", "B"], ["Q", "C"], ["P", "Q"]],
  "given": {
-  "lengths": [
-   {
-    "p": [
-     "A",
-     "B"
-    ],
-    "value": 20,
-    "text": "20 cm"
-   }
-  ],
+  "lengths": [{"p": ["A", "B"], "value": 20, "text": "20 cm"}],
   "angles": [
-   {
-    "at": "A",
-    "from": "V",
-    "to": "B",
-    "deg": 72,
-    "text": "72°"
-   },
-   {
-    "at": "B",
-    "from": "P",
-    "to": "A",
-    "deg": 60,
-    "text": "60°"
-   }
+   {"at": "A", "from": "P", "to": "B", "deg": 72, "text": "72°"},
+   {"at": "B", "from": "P", "to": "A", "deg": 60, "text": "60°"}
   ]
  },
  "parts": {
+  "a": {
+   "tab": "(a)",
+   "legend": [
+    {"text": "Solid ABCDPQ = right pyramid VABCD minus pyramid VPBCQ (dashed)"},
+    {"color": "#2563eb", "text": "△ABP"}
+   ],
+   "highlight": {
+    "faces": [{"pts": ["A", "B", "P"], "color": "#2563eb"}],
+    "lines": [{"pts": ["A", "P"], "color": "#dc2626"}],
+    "angles": [{"at": "P", "from": "A", "to": "B", "text": "48°"}]
+   },
+   "aux": {"points": ["V"], "dashed": [["B", "V"], ["C", "V"]]},
+   "answer": ["∠APB = 180° − 72° − 60° = 48°", "AP/sin 60° = 20/sin 48°", "AP ≈ 23.3 cm"]
+  },
   "b-i": {
    "tab": "(b)(i)",
    "legend": [
-    {
-     "text": "Right pyramid VABCD; PQ ∥ BC"
-    },
-    {
-     "color": "#2563eb",
-     "text": "Plane PBCQ"
-    },
-    {
-     "color": "#16a34a",
-     "text": "Base ABCD"
-    },
-    {
-     "text": "α = angle between PBCQ and ABCD"
-    }
+    {"color": "#2563eb", "text": "Plane PBCQ"},
+    {"color": "#16a34a", "text": "Base ABCD"},
+    {"text": "S, T = feet of the perpendiculars from P to AD, BC; α = ∠PTS"}
    ],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "P",
-       "B",
-       "C",
-       "Q"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "A",
-       "B",
-       "C",
-       "D"
-      ],
-      "color": "#16a34a"
-     }
-    ],
-    "angles": [
-     {
-      "at": "T",
-      "from": "P",
-      "to": "X",
-      "text": "α"
-     }
-    ]
+    "faces": [{"pts": ["P", "B", "C", "Q"], "color": "#2563eb"}, {"pts": ["A", "B", "C", "D"], "color": "#16a34a"}],
+    "angles": [{"at": "T", "from": "P", "to": "S", "text": "α"}]
    },
    "aux": {
-    "points": [
-     "T",
-     "X"
-    ],
-    "lines": [
-     [
-      "P",
-      "T"
-     ],
-     [
-      "T",
-      "X"
-     ],
-     [
-      "P",
-      "X"
-     ]
-    ],
-    "angles": [
-     {
-      "at": "T",
-      "from": "P",
-      "to": "C",
-      "right": true
-     },
-     {
-      "at": "X",
-      "from": "P",
-      "to": "T",
-      "right": true
-     }
-    ]
+    "points": ["S", "T"],
+    "lines": [["P", "S"], ["S", "T"], ["P", "T"]],
+    "angles": [{"at": "S", "from": "P", "to": "A", "right": true}, {"at": "T", "from": "P", "to": "C", "right": true}]
    },
    "answer": [
+    "PS = AP sin 72° ≈ 22.17 cm, AS = AP cos 72° ≈ 7.20 cm",
+    "PB/sin 72° = 20/sin 48°, PB ≈ 25.60 cm",
+    "PT² = PB² − AS², PT ≈ 24.56 cm",
+    "cos α = (PT² + ST² − PS²)/(2·PT·ST), ST = 20 cm",
     "α ≈ 58.6°"
    ]
   },
   "b-ii": {
    "tab": "(b)(ii)",
    "legend": [
-    {
-     "color": "#2563eb",
-     "text": "Plane PBCQ"
-    },
-    {
-     "color": "#dc2626",
-     "text": "Line PB"
-    },
-    {
-     "text": "α = angle between PBCQ and ABCD"
-    },
-    {
-     "text": "β = angle between PB and ABCD"
-    }
+    {"color": "#2563eb", "text": "Plane PBCQ"},
+    {"color": "#dc2626", "text": "Line PB"},
+    {"text": "α = angle between PBCQ and ABCD"},
+    {"text": "β = angle between PB and ABCD"}
    ],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "P",
-       "B",
-       "C",
-       "Q"
-      ],
-      "color": "#2563eb"
-     }
-    ],
-    "lines": [
-     {
-      "pts": [
-       "P",
-       "B"
-      ],
-      "color": "#dc2626"
-     }
-    ],
-    "angles": [
-     {
-      "at": "T",
-      "from": "P",
-      "to": "X",
-      "text": "α"
-     },
-     {
-      "at": "B",
-      "from": "P",
-      "to": "X",
-      "text": "β"
-     }
-    ]
+    "faces": [{"pts": ["P", "B", "C", "Q"], "color": "#2563eb"}],
+    "lines": [{"pts": ["P", "B"], "color": "#dc2626"}],
+    "angles": [{"at": "T", "from": "P", "to": "X", "text": "α"}, {"at": "B", "from": "P", "to": "X", "text": "β"}]
    },
    "aux": {
-    "points": [
-     "T",
-     "X"
-    ],
-    "lines": [
-     [
-      "P",
-      "T"
-     ],
-     [
-      "T",
-      "X"
-     ],
-     [
-      "P",
-      "X"
-     ],
-     [
-      "B",
-      "X"
-     ]
-    ],
-    "angles": [
-     {
-      "at": "X",
-      "from": "P",
-      "to": "T",
-      "right": true
-     }
-    ]
+    "points": ["T", "X"],
+    "lines": [["P", "T"], ["T", "X"], ["P", "X"], ["B", "X"]],
+    "angles": [{"at": "X", "from": "P", "to": "T", "right": true}]
    },
    "answer": [
-    "β ≈ 55.0° < α ≈ 58.6°",
-    "α is greater"
+    "X = projection of P on ABCD: β = ∠PBX",
+    "PB > PT, so sin α = PX/PT > PX/PB = sin β",
+    "β ≈ 55.0° < α ≈ 58.6°: α is greater"
    ]
   }
  },
- "view": {
-  "position": [
-   -22,
-   -72,
-   52
-  ],
-  "target": [
-   10,
-   10,
-   12
-  ]
- }
+ "view": {"dir": [0.40629, -0.85565, 0.32061]}
 }

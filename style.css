@@ -45,6 +45,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 #answer { margin: 0; padding: 10px 14px; background: var(--warn); border-top: 1px solid var(--warn-line); font-weight: 600; max-height: 30dvh; overflow: auto; }
 #answer p { margin: 2px 0; }
 
+#params { display: flex; flex-direction: column; gap: 2px; padding: 6px 14px; background: var(--card); border-top: 1px solid var(--line); }
+#params label { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+#params span { flex: none; min-width: 2.5em; font: italic 600 17px "Times New Roman", Times, serif; }
+#params input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent); }
+#params output { flex: none; min-width: 5.5em; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); }
+#params[hidden] { display: none; }
+
 #ctrl { display: flex; gap: 8px; padding: 10px 14px 12px; background: var(--card); border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 #ctrl::-webkit-scrollbar { display: none; }
 #ctrl button { flex: 1 0 auto; min-height: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); white-space: nowrap; transition: background .15s, border-color .15s; }

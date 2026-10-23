@@ -1,213 +1,34 @@
 {
  "id": "2014-pp1-Q17",
- "points": {
-  "A": [
-   0,
-   0,
-   0
-  ],
-  "B": [
-   18,
-   0,
-   0
-  ],
-  "C": [
-   18,
-   10,
-   0
-  ],
-  "D": [
-   0,
-   10,
-   0
-  ],
-  "V": [
-   -6.36864,
-   5,
-   16.768105
-  ],
-  "P": [
-   9,
-   0,
-   0
-  ],
-  "Q": [
-   9,
-   10,
-   0
-  ],
-  "M": [
-   5.81568,
-   2.5,
-   8.384053
-  ],
-  "N": [
-   5.81568,
-   7.5,
-   8.384053
-  ]
+ "points": {"A": [0, 0, 0], "B": [18, 0, 0], "C": [18, 10, 0], "D": [0, 10, 0], "V": [-6.36864, 5, 16.768105]},
+ "aux_points": {
+  "P": [9, 0, 0],
+  "Q": [9, 10, 0],
+  "M": [5.81568, 2.5, 8.384053],
+  "N": [5.81568, 7.5, 8.384053],
+  "K": [9, 2.5, 0]
  },
- "faces": [
-  [
-   "A",
-   "B",
-   "C",
-   "D"
-  ],
-  [
-   "V",
-   "A",
-   "B"
-  ],
-  [
-   "V",
-   "B",
-   "C"
-  ],
-  [
-   "V",
-   "C",
-   "D"
-  ],
-  [
-   "V",
-   "D",
-   "A"
-  ]
- ],
- "edges": [
-  [
-   "A",
-   "B"
-  ],
-  [
-   "B",
-   "C"
-  ],
-  [
-   "C",
-   "D"
-  ],
-  [
-   "D",
-   "A"
-  ],
-  [
-   "V",
-   "A"
-  ],
-  [
-   "B",
-   "V"
-  ],
-  [
-   "C",
-   "V"
-  ],
-  [
-   "D",
-   "V"
-  ],
-  [
-   "P",
-   "Q"
-  ],
-  [
-   "M",
-   "N"
-  ],
-  [
-   "P",
-   "M"
-  ],
-  [
-   "Q",
-   "N"
-  ]
- ],
+ "faces": [["A", "B", "C", "D"], ["V", "A", "B"], ["V", "B", "C"], ["V", "C", "D"], ["V", "D", "A"]],
+ "edges": [["A", "B"], ["B", "C"], ["C", "D"], ["D", "A"], ["V", "A"], ["B", "V"], ["C", "V"], ["D", "V"]],
  "given": {
   "lengths": [
-   {
-    "p": [
-     "A",
-     "B"
-    ],
-    "value": 18,
-    "text": "18 cm"
-   },
-   {
-    "p": [
-     "B",
-     "C"
-    ],
-    "value": 10,
-    "text": "10 cm"
-   },
-   {
-    "p": [
-     "V",
-     "B"
-    ],
-    "value": 30,
-    "text": ""
-   },
-   {
-    "p": [
-     "V",
-     "C"
-    ],
-    "value": 30,
-    "text": ""
-   }
+   {"p": ["A", "B"], "value": 18, "text": "18 cm"},
+   {"p": ["B", "C"], "value": 10, "text": "10 cm"},
+   {"p": ["V", "B"], "value": 30, "text": "30 cm"},
+   {"p": ["V", "C"], "value": 30, "text": "30 cm"}
   ],
   "angles": [
-   {
-    "at": "A",
-    "from": "V",
-    "to": "B",
-    "deg": 110,
-    "text": "110°"
-   },
-   {
-    "at": "D",
-    "from": "V",
-    "to": "C",
-    "deg": 110,
-    "text": "110°"
-   }
+   {"at": "A", "from": "V", "to": "B", "deg": 110, "text": "110°"},
+   {"at": "D", "from": "V", "to": "C", "deg": 110, "text": "110°"}
   ]
  },
  "parts": {
   "a": {
    "tab": "(a)",
-   "legend": [
-    {
-     "color": "#2563eb",
-     "text": "Triangle VAB"
-    },
-    {
-     "text": "θ = ∠VBA"
-    }
-   ],
+   "legend": [{"color": "#2563eb", "text": "Triangle VAB"}, {"text": "θ = ∠VBA"}],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "V",
-       "A",
-       "B"
-      ],
-      "color": "#2563eb"
-     }
-    ],
-    "angles": [
-     {
-      "at": "B",
-      "from": "V",
-      "to": "A",
-      "text": "θ"
-     }
-    ]
+    "faces": [{"pts": ["V", "A", "B"], "color": "#2563eb"}],
+    "angles": [{"at": "B", "from": "V", "to": "A", "text": "θ"}]
    },
    "answer": [
     "In triangle VAB, sin∠AVB / AB = sin∠VAB / VB",
@@ -219,35 +40,17 @@
   "b": {
    "tab": "(b)",
    "legend": [
-    {
-     "color": "#ea580c",
-     "text": "Trapezium PQNM"
-    },
-    {
-     "text": "P, Q, M, N = mid-points of AB, CD, VB, VC"
-    }
+    {"color": "#ea580c", "text": "Trapezium PQNM"},
+    {"color": "#2563eb", "text": "△MBP"},
+    {"text": "P, Q, M, N = mid-points of AB, CD, VB, VC; MK = height of the trapezium"}
    ],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "P",
-       "Q",
-       "N",
-       "M"
-      ],
-      "color": "#ea580c"
-     }
-    ]
+    "faces": [{"pts": ["P", "Q", "N", "M"], "color": "#ea580c"}, {"pts": ["M", "B", "P"], "color": "#2563eb"}]
    },
    "aux": {
-    "points": [],
-    "lines": [
-     [
-      "P",
-      "M"
-     ]
-    ]
+    "points": ["P", "Q", "M", "N", "K"],
+    "lines": [["M", "K"]],
+    "angles": [{"at": "B", "from": "M", "to": "P", "text": "35.7°"}, {"at": "K", "from": "M", "to": "Q", "right": true}]
    },
    "answer": [
     "In triangle MBP: BP = 9, BM = 15, ∠MBP = 35.68°",
@@ -259,16 +62,5 @@
    ]
   }
  },
- "view": {
-  "position": [
-   25.7125,
-   -40.9172,
-   24.785
-  ],
-  "target": [
-   9,
-   5,
-   7
-  ]
- }
+ "view": {"dir": [0.38419, -0.85887, 0.33874]}
 }

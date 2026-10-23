@@ -1,290 +1,73 @@
 {
  "id": "2020-pp1-Q19",
  "points": {
-  "P": [
-   51.961524,
-   25.441443,
-   15.897578
-  ],
-  "Q": [
-   0,
-   0,
-   0
-  ],
-  "R": [
-   72.96775,
-   0,
-   0
-  ],
-  "S": [
-   86.60254,
-   8.480481,
-   5.299193
-  ]
+  "P": [51.961524, 25.441443, 15.897578],
+  "Q": [0, 0, 0],
+  "R": [72.96775, 0, 0],
+  "S": [86.60254, 8.480481, 5.299193]
  },
  "aux_points": {
-  "X": [
-   51.961524,
-   0,
-   0
-  ],
-  "F": [
-   51.961524,
-   25.441443,
-   0
-  ],
-  "T": [
-   86.60254,
-   8.480481,
-   0
-  ]
+  "H": [51.961524, 0, 0],
+  "G": [51.961524, 25.441443, 0],
+  "K": [86.60254, 8.480481, 0],
+  "T": [103.923048, 0, 0]
  },
- "faces": [
-  [
-   "P",
-   "Q",
-   "R",
-   "S"
-  ]
- ],
- "edges": [
-  [
-   "P",
-   "Q"
-  ],
-  [
-   "Q",
-   "R"
-  ],
-  [
-   "R",
-   "S"
-  ],
-  [
-   "S",
-   "P"
-  ]
- ],
+ "faces": [["P", "Q", "R", "S"]],
+ "edges": [["P", "Q"], ["Q", "R"], ["R", "S"], ["S", "P"], ["P", "R"]],
  "given": {
-  "lengths": [
-   {
-    "p": [
-     "P",
-     "Q"
-    ],
-    "value": 60,
-    "text": "60 cm"
-   },
-   {
-    "p": [
-     "P",
-     "S"
-    ],
-    "value": 40,
-    "text": "40 cm"
-   }
-  ],
+  "lengths": [{"p": ["P", "Q"], "value": 60, "text": "60 cm"}, {"p": ["P", "S"], "value": 40, "text": "40 cm"}],
   "angles": [
-   {
-    "at": "Q",
-    "from": "P",
-    "to": "R",
-    "deg": 30,
-    "text": "30°"
-   },
-   {
-    "at": "R",
-    "from": "P",
-    "to": "Q",
-    "deg": 55,
-    "text": "55°"
-   },
-   {
-    "at": "P",
-    "from": "Q",
-    "to": "S",
-    "deg": 120,
-    "text": "120°"
-   }
+   {"at": "Q", "from": "P", "to": "R", "deg": 30, "text": "30°"},
+   {"at": "R", "from": "P", "to": "Q", "deg": 55, "text": "55°"},
+   {"at": "P", "from": "Q", "to": "S", "deg": 120, "text": "120°"}
   ]
  },
  "parts": {
   "c-i": {
    "tab": "(c)(i)",
    "legend": [
-    {
-     "text": "QR lies on the horizontal ground"
-    },
-    {
-     "color": "#2563eb",
-     "text": "Paper card"
-    },
-    {
-     "color": "#dc2626",
-     "text": "Shortest distance from P to the ground"
-    },
-    {
-     "text": "Card is inclined at 32° to the ground"
-    }
+    {"text": "QR lies on the horizontal ground"},
+    {"color": "#2563eb", "text": "Paper card"},
+    {"color": "#dc2626", "text": "Shortest distance from P to the ground"},
+    {"text": "Card is inclined at 32° to the ground"}
    ],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "P",
-       "Q",
-       "R",
-       "S"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "P",
-       "X",
-       "F"
-      ],
-      "color": "#16a34a"
-     }
-    ],
-    "lines": [
-     {
-      "pts": [
-       "P",
-       "F"
-      ],
-      "color": "#dc2626"
-     }
-    ],
-    "angles": [
-     {
-      "at": "X",
-      "from": "P",
-      "to": "F",
-      "text": "32°"
-     }
-    ]
+    "faces": [{"pts": ["P", "Q", "R", "S"], "color": "#2563eb"}, {"pts": ["P", "H", "G"], "color": "#16a34a"}],
+    "lines": [{"pts": ["P", "G"], "color": "#dc2626"}],
+    "angles": [{"at": "H", "from": "P", "to": "G", "text": "32°"}]
    },
    "aux": {
-    "points": [
-     "X",
-     "F"
-    ],
-    "lines": [
-     [
-      "P",
-      "X"
-     ],
-     [
-      "X",
-      "F"
-     ]
-    ],
-    "angles": [
-     {
-      "at": "X",
-      "from": "P",
-      "to": "Q",
-      "right": true
-     },
-     {
-      "at": "F",
-      "from": "P",
-      "to": "X",
-      "right": true
-     }
-    ]
+    "points": ["H", "G"],
+    "lines": [["P", "H"], ["H", "G"]],
+    "angles": [{"at": "H", "from": "P", "to": "Q", "right": true}, {"at": "G", "from": "P", "to": "H", "right": true}]
    },
-   "answer": [
-    "Shortest distance from P to the ground ≈ 15.90 cm"
-   ]
+   "answer": ["PH = 60 sin 30° = 30 cm", "PG = 30 sin 32° ≈ 15.9 cm"]
   },
   "c-ii": {
    "tab": "(c)(ii)",
    "legend": [
-    {
-     "text": "QR lies on the horizontal ground"
-    },
-    {
-     "color": "#2563eb",
-     "text": "Paper card"
-    },
-    {
-     "color": "#dc2626",
-     "text": "Line RS"
-    },
-    {
-     "text": "φ = angle between RS and the ground"
-    }
+    {"text": "QR lies on the horizontal ground"},
+    {"color": "#2563eb", "text": "Paper card"},
+    {"color": "#dc2626", "text": "Line RS"},
+    {"text": "φ = angle between RS and the ground"}
    ],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "P",
-       "Q",
-       "R",
-       "S"
-      ],
-      "color": "#2563eb"
-     }
-    ],
-    "lines": [
-     {
-      "pts": [
-       "R",
-       "S"
-      ],
-      "color": "#dc2626"
-     }
-    ],
-    "angles": [
-     {
-      "at": "R",
-      "from": "S",
-      "to": "T",
-      "text": "φ"
-     }
-    ]
+    "faces": [{"pts": ["P", "Q", "R", "S"], "color": "#2563eb"}, {"pts": ["R", "S", "K"], "color": "#16a34a"}],
+    "lines": [{"pts": ["R", "S"], "color": "#dc2626"}],
+    "angles": [{"at": "R", "from": "S", "to": "K", "text": "φ"}]
    },
    "aux": {
-    "points": [
-     "T"
-    ],
-    "lines": [
-     [
-      "S",
-      "T"
-     ],
-     [
-      "R",
-      "T"
-     ]
-    ],
-    "angles": [
-     {
-      "at": "T",
-      "from": "S",
-      "to": "R",
-      "right": true
-     }
-    ]
+    "points": ["K", "G", "T"],
+    "lines": [["S", "K"], ["R", "K"], ["P", "G"], ["G", "T"], ["R", "T"], ["S", "T"]],
+    "angles": [{"at": "K", "from": "S", "to": "R", "right": true}]
    },
    "answer": [
-    "φ ≈ 18.26°"
+    "PS produced meets QR produced at T, PT = 60 cm, ST/PT = 1/3",
+    "SK = PG/3 = 10 sin 32° ≈ 5.299 cm",
+    "sinφ = SK/RS, φ ≈ 18.3° ≤ 20°",
+    "The claim is correct."
    ]
   }
  },
- "view": {
-  "position": [
-   162.36,
-   12.721,
-   76.687
-  ],
-  "target": [
-   43.301,
-   12.721,
-   7.949
-  ]
- }
+ "view": {"dir": [0.04138, -0.55038, 0.83389]}
 }

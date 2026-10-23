@@ -100,12 +100,97 @@ function solidData(s) {
   return { geo, rings, gens };
 }
 
-function build(model) {
-  const stage = $('stage');
+// ---- Parameters: numbers in a model may be expressions of slider values. No eval: a small parser.
+// Grammar: sum = product (('+'|'-') product)*; product = unary (('*'|'/') unary)*;
+// unary = ('-'|'+') unary | power; power = atom ('^' unary)?; atom = number | name | fn(args) | (sum)
+const FN = { sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan, abs: Math.abs, min: Math.min, max: Math.max };
+const compiled = new Map();
+
+function compile(src) {
+  const toks = src.match(/\d*\.?\d+(?:e[+-]?\d+)?|[A-Za-z_]\w*|\S/g) || [];
+  let i = 0;
+  const fail = () => { throw new Error(`bad expression: ${src}`); };
+  const eat = (t) => { if (toks[i] !== t) fail(); i++; };
+  const atom = () => {
+    const t = toks[i++];
+    if (t === '(') { const e = sum(); eat(')'); return e; }
+    if (t !== undefined && /^[\d.]/.test(t)) { const n = Number(t); return () => n; }
+    if (t !== undefined && /^[A-Za-z_]/.test(t)) {
+      if (toks[i] === '(') {
+        const f = Object.hasOwn(FN, t) ? FN[t] : fail();
+        i++;
+        const args = [sum()];
+        while (toks[i] === ',') { i++; args.push(sum()); }
+        eat(')');
+        return (v) => f(...args.map((a) => a(v)));
+      }
+      if (t === 'pi') return () => Math.PI;
+      return (v) => (Object.hasOwn(v, t) ? v[t] : fail());
+    }
+    return fail();
+  };
+  const power = () => { const b = atom(); if (toks[i] !== '^') return b; i++; const e = unary(); return (v) => b(v) ** e(v); };
+  const unary = () => {
+    if (toks[i] === '-') { i++; const e = unary(); return (v) => -e(v); }
+    if (toks[i] === '+') { i++; return unary(); }
+    return power();
+  };
+  const product = () => {
+    let e = unary();
+    while (toks[i] === '*' || toks[i] === '/') {
+      const op = toks[i++];
+      const a = e;
+      const b = unary();
+      e = op === '*' ? (v) => a(v) * b(v) : (v) => a(v) / b(v);
+    }
+    return e;
+  };
+  const sum = () => {
+    let e = product();
+    while (toks[i] === '+' || toks[i] === '-') {
+      const op = toks[i++];
+      const a = e;
+      const b = product();
+      e = op === '+' ? (v) => a(v) + b(v) : (v) => a(v) - b(v);
+    }
+    return e;
+  };
+  const e = sum();
+  if (i !== toks.length) fail();
+  return e;
+}
+
+function evaluate(src, vars) {
+  if (!compiled.has(src)) compiled.set(src, compile(src));
+  return compiled.get(src)(vars);
+}
+
+// Copy of the model for one set of slider values: expressions -> numbers, "{expr}" / "{expr:d}" in texts -> values.
+function resolve(model, vars) {
+  const num = (x) => (typeof x === 'string' ? evaluate(x, vars) : x);
+  const txt = (s) => (typeof s === 'string' ? s.replace(/\{([^{}:]+)(?::(\d))?\}/g, (_, e, d) => String(+evaluate(e, vars).toFixed(d === undefined ? 2 : +d))) : s);
+  const pts = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, v.map(num)]));
+  const withText = (o) => ({ ...o, text: txt(o.text) });
+  const solids = (model.solids || []).map((s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, k === 'id' || k === 'type' ? v : Array.isArray(v) ? v.map(num) : num(v)])));
+  const g = model.given || {};
+  const parts = {};
+  for (const [id, p] of Object.entries(model.parts)) {
+    const hl = p.highlight || {};
+    const ax = p.aux || {};
+    parts[id] = { ...p, legend: (p.legend || []).map(withText), answer: (p.answer || []).map(txt),
+      highlight: { ...hl, angles: (hl.angles || []).map(withText) }, aux: { ...ax, angles: (ax.angles || []).map(withText) } };
+  }
+  return { ...model, points: pts(model.points), aux_points: pts(model.aux_points), solids, parts,
+    given: { ...g, lengths: (g.lengths || []).map(withText), angles: (g.angles || []).map(withText) } };
+}
+
+// Scene content of a resolved model.
+function makeWorld(m) {
+  const root = new THREE.Group();
   const P = {};
-  for (const [k, v] of Object.entries({ ...model.points, ...(model.aux_points || {}) })) P[k] = new THREE.Vector3(...v);
+  for (const [k, v] of Object.entries({ ...m.points, ...(m.aux_points || {}) })) P[k] = new THREE.Vector3(...v);
   const solids = {};
-  for (const s of model.solids || []) solids[s.id] = solidData(s);
+  for (const s of m.solids || []) solids[s.id] = solidData(s);
   const box = new THREE.Box3().setFromPoints(Object.values(P));
   for (const o of Object.values(solids)) {
     o.geo.computeBoundingBox();
@@ -113,29 +198,6 @@ function build(model) {
   }
   const center = box.getCenter(new THREE.Vector3());
   const radius = box.getBoundingSphere(new THREE.Sphere()).radius;
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, radius * 0.05, radius * 40);
-  camera.up.set(0, 0, 1);
-
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(0xffffff);
-  stage.replaceChildren(renderer.domElement);
-  const labelRenderer = new CSS2DRenderer();
-  labelRenderer.domElement.className = 'css2d';
-  stage.append(labelRenderer.domElement);
-
-  const hint = document.createElement('div');
-  hint.id = 'hint';
-  hint.textContent = 'Drag to rotate · Pinch or scroll to zoom';
-  stage.append(hint);
-
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.addEventListener('start', () => hint.classList.add('gone'), { once: true });
-  controls.enableDamping = true;
-  controls.minDistance = radius * 1.2;
-  controls.maxDistance = radius * 10;
 
   const lineMats = [];
   const line = (pts, { color = 0x111111, width = 2, dashed = false, depthTest = true, order = 2, opacity = 1 } = {}) => {
@@ -213,7 +275,7 @@ function build(model) {
   const base = new THREE.Group();
   const depthMat = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 8 });
   const tintMat = new THREE.MeshBasicMaterial({ color: 0x6b8cc7, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false });
-  for (const f of model.faces || []) {
+  for (const f of m.faces || []) {
     const geo = polyGeometry(f);
     const m1 = new THREE.Mesh(geo, depthMat);
     m1.renderOrder = 0;
@@ -228,26 +290,54 @@ function build(model) {
       base.add(line(pts, { color: 0x111111, width: 2, order: 2 }));
     }
   }
-  for (const [a, b] of model.edges || []) edge(base, a, b, 0x111111, 2.5);
-  for (const name of Object.keys(model.points)) pointLabel(name, base, 'pt');
-  scene.add(base);
+  for (const [a, b] of m.edges || []) edge(base, a, b, 0x111111, 2.5);
+  for (const name of Object.keys(m.points)) pointLabel(name, base, 'pt');
+  root.add(base);
 
   // Given data
   const given = new THREE.Group();
-  const gv = model.given || {};
+  const gv = m.given || {};
   for (const l of gv.lengths || []) {
     if (l.text) given.add(label(l.text, P[l.p[0]].clone().add(P[l.p[1]]).multiplyScalar(0.5), 'giv'));
   }
   for (const a of gv.angles || []) {
     if (a.text || a.right) given.add(angleMark(a, 0x0b6b3a, 'giv'));
   }
-  scene.add(given);
+  root.add(given);
+
+  // An aux point on a base edge produced (outside the solid): dashed extension from the nearer end of the edge.
+  const extensions = (part) => {
+    const ax = part.aux || {};
+    const names = new Set([...(ax.points || []), ...(ax.lines || []).flat(), ...((part.highlight || {}).lines || []).flatMap((l) => l.pts)]);
+    const tol = radius * 1e-3;
+    const out = [];
+    for (const x of names) {
+      if (!(m.aux_points || {})[x]) continue;
+      const X = P[x];
+      const ends = [];
+      for (const [a, b] of m.edges || []) {
+        const A = P[a];
+        const AB = P[b].clone().sub(A);
+        const t = X.clone().sub(A).dot(AB) / AB.lengthSq();
+        if (t > -1e-3 && t < 1 + 1e-3) continue;
+        if (X.clone().sub(A).addScaledVector(AB, -t).length() > tol) continue;
+        ends.push(t < 0 ? A : P[b]);
+      }
+      ends.sort((e1, e2) => e1.distanceTo(X) - e2.distanceTo(X));
+      const kept = [];
+      for (const E of ends) {
+        if (kept.some((K) => Math.abs(E.distanceTo(K) + K.distanceTo(X) - E.distanceTo(X)) < tol)) continue;
+        kept.push(E);
+        out.push([E, X]);
+      }
+    }
+    return out;
+  };
 
   // Parts
-  const partIds = Object.keys(model.parts);
   const groups = {};
-  for (const id of partIds) {
-    const part = model.parts[id];
+  for (const id of Object.keys(m.parts)) {
+    const part = m.parts[id];
     const hi = new THREE.Group();
     for (const f of (part.highlight && part.highlight.faces) || []) {
       const color = new THREE.Color(f.color);
@@ -279,24 +369,104 @@ function build(model) {
       pointLabel(name, aux, 'pt aux');
     }
     for (const a of ax.angles || []) aux.add(angleMark(a, 0xb0114f, 'ang'));
+    const dashed = [...extensions(part), ...(ax.dashed || []).map(([a, b]) => [P[a], P[b]])];
+    for (const pts of dashed) aux.add(line(pts, { color: AUX, width: 2, dashed: true, depthTest: false, order: 3 }));
     groups[id] = { hi, aux };
-    scene.add(hi, aux);
+    root.add(hi, aux);
   }
+  const extent = [...Object.values(P), ...Object.values(solids).flatMap((o) => o.rings.flat())];
+  return { m, root, given, groups, center, radius, extent, lineMats };
+}
 
-  const state = { part: params.get('p') && model.parts[params.get('p')] ? params.get('p') : partIds[0], aux: params.get('aux') === '1', given: true, letters: true, answer: false };
+function build(model) {
+  const stage = $('stage');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 1000);
+  camera.up.set(0, 0, 1);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0xffffff);
+  stage.replaceChildren(renderer.domElement);
+  const labelRenderer = new CSS2DRenderer();
+  labelRenderer.domElement.className = 'css2d';
+  stage.append(labelRenderer.domElement);
+
+  const hint = document.createElement('div');
+  hint.id = 'hint';
+  hint.textContent = 'Drag to rotate · Pinch or scroll to zoom';
+  stage.append(hint);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.addEventListener('start', () => hint.classList.add('gone'), { once: true });
+  controls.enableDamping = true;
+
+  const partIds = Object.keys(model.parts);
+  const defs = model.params || [];
+  const vars = Object.fromEntries(defs.map((p) => [p.id, p.value]));
+  const state = { part: params.get('p') && model.parts[params.get('p')] ? params.get('p') : partIds[0], aux: params.get('aux') !== '0', given: true, letters: true, answer: false };
+  const live = () => defs.filter((p) => !p.parts || p.parts.includes(state.part));
+  let W = null;
+  let size = [1, 1];
+  const rebuild = () => {
+    if (W) {
+      scene.remove(W.root);
+      W.root.traverse((o) => {
+        if (o.element) o.element.remove();
+        if (o.geometry) o.geometry.dispose();
+        if (o.material) o.material.dispose();
+      });
+    }
+    const on = live();
+    W = makeWorld(resolve(model, Object.fromEntries(defs.map((p) => [p.id, on.includes(p) ? vars[p.id] : p.value]))));
+    for (const mat of W.lineMats) mat.resolution.set(...size);
+    scene.add(W.root);
+  };
+  rebuild();
+  camera.near = W.radius * 0.02;
+  camera.far = W.radius * 80;
+  controls.minDistance = W.radius * 0.6;
+  controls.maxDistance = W.radius * 12;
+
+  const decimals = (step) => Math.max(0, Math.min(4, Math.ceil(-Math.log10(step || 1) - 1e-9)));
+  const renderParams = () => {
+    const box = $('params');
+    const on = live();
+    box.hidden = !on.length;
+    box.replaceChildren(...on.map((p) => {
+      const row = document.createElement('label');
+      const name = document.createElement('span');
+      name.textContent = p.label || p.id;
+      const input = document.createElement('input');
+      Object.assign(input, { type: 'range', min: p.min, max: p.max, step: p.step || 'any' });
+      input.value = vars[p.id];
+      const out = document.createElement('output');
+      const show = () => { out.textContent = `${vars[p.id].toFixed(decimals(p.step))}${p.unit ? ` ${p.unit}` : ''}`; };
+      show();
+      input.addEventListener('input', () => {
+        vars[p.id] = Number(input.value);
+        show();
+        rebuild();
+        refresh();
+      });
+      row.append(name, input, out);
+      return row;
+    }));
+  };
+
   const setVis = (g, v) => g.traverse((o) => { o.visible = v; });
   const refresh = () => {
     for (const id of partIds) {
-      setVis(groups[id].hi, id === state.part);
-      setVis(groups[id].aux, id === state.part && state.aux);
+      setVis(W.groups[id].hi, id === state.part);
+      setVis(W.groups[id].aux, id === state.part && state.aux);
     }
-    setVis(given, state.given);
+    setVis(W.given, state.given);
     document.body.classList.toggle('noletters', !state.letters);
     for (const b of $('parts').children) b.setAttribute('aria-pressed', String(b.dataset.id === state.part));
     $('t-aux').setAttribute('aria-pressed', String(state.aux));
     $('t-given').setAttribute('aria-pressed', String(state.given));
     $('t-letters').setAttribute('aria-pressed', String(state.letters));
-    const lines = model.parts[state.part].answer || [];
+    const lines = W.m.parts[state.part].answer || [];
     $('t-answer').hidden = !lines.length;
     $('t-answer').setAttribute('aria-pressed', String(state.answer));
     const ans = $('answer');
@@ -304,7 +474,7 @@ function build(model) {
     ans.replaceChildren(...lines.map((t) => Object.assign(document.createElement('p'), { textContent: t })));
     const legend = $('legend');
     legend.replaceChildren();
-    for (const it of model.parts[state.part].legend || []) {
+    for (const it of W.m.parts[state.part].legend || []) {
       const s = document.createElement('span');
       if (it.color) {
         const sw = document.createElement('i');
@@ -330,6 +500,10 @@ function build(model) {
         const u = new URL(location.href);
         u.searchParams.set('p', id);
         history.replaceState(null, '', u);
+        if (defs.length) {
+          rebuild();
+          renderParams();
+        }
         refresh();
       });
       $('parts').append(b);
@@ -340,12 +514,30 @@ function build(model) {
     $(`t-${k}`).addEventListener('click', () => { state[k] = !state[k]; refresh(); });
   }
 
+  // Look from `view.dir` (fitted to the question's figure) and frame the whole model.
   const resetView = () => {
     const v = model.view || {};
-    const t = v.target ? new THREE.Vector3(...v.target) : center;
-    const pos = v.position ? new THREE.Vector3(...v.position) : center.clone().add(new THREE.Vector3(-1, -1.2, 0.9).normalize().multiplyScalar(radius * 4.2));
-    camera.position.copy(pos);
-    controls.target.copy(t);
+    const dir = v.dir || (v.position ? v.position.map((x, i) => x - (v.target || W.center.toArray())[i]) : [-1, -1.2, 0.9]);
+    const d = new THREE.Vector3(...dir).normalize();
+    const right = new THREE.Vector3().crossVectors(camera.up, d);
+    if (right.lengthSq() < 1e-9) right.set(1, 0, 0);
+    right.normalize();
+    const up = new THREE.Vector3().crossVectors(d, right);
+    const q = W.extent.map((p) => p.clone().sub(W.center));
+    const xs = q.map((p) => p.dot(right));
+    const ys = q.map((p) => p.dot(up));
+    const target = W.center.clone()
+      .addScaledVector(right, (Math.min(...xs) + Math.max(...xs)) / 2)
+      .addScaledVector(up, (Math.min(...ys) + Math.max(...ys)) / 2);
+    const tv = Math.tan((camera.fov * Math.PI) / 360);
+    let dist = 0;
+    for (const p of W.extent) {
+      const r = p.clone().sub(target);
+      const z = r.dot(d);
+      dist = Math.max(dist, z + Math.abs(r.dot(right)) / (tv * camera.aspect), z + Math.abs(r.dot(up)) / tv);
+    }
+    camera.position.copy(target).addScaledVector(d, dist * 1.15);
+    controls.target.copy(target);
     controls.update();
   };
   $('reset').addEventListener('click', resetView);
@@ -359,9 +551,11 @@ function build(model) {
     // keep the horizontal field of view in portrait so the model is never cropped sideways
     camera.fov = camera.aspect < 1 ? (2 * Math.atan(Math.tan((35 * Math.PI) / 360) / camera.aspect) * 180) / Math.PI : 35;
     camera.updateProjectionMatrix();
-    for (const m of lineMats) m.resolution.set(w, h);
+    size = [w, h];
+    for (const mat of W.lineMats) mat.resolution.set(w, h);
   };
   new ResizeObserver(resize).observe(stage);
+  renderParams();
   resize();
   resetView();
   refresh();

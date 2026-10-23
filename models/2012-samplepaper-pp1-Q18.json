@@ -1,186 +1,83 @@
 {
  "id": "2012-samplepaper-pp1-Q18",
+ "params": [
+  {
+   "id": "adb",
+   "label": "∠ADB",
+   "unit": "°",
+   "min": 40,
+   "max": 140,
+   "step": 0.1,
+   "value": 46.60320866,
+   "parts": ["b-ii"]
+  }
+ ],
  "points": {
-  "A": [
-   0,
-   -14.142136,
-   0
-  ],
-  "B": [
-   0,
-   -16.829141,
-   17.798315
-  ],
-  "C": [
-   14.142136,
-   0,
-   0
-  ],
-  "D": [
-   0,
-   0,
-   0
-  ]
+  "A": [0, -14.142136, 0],
+  "B": [0, "-10*sqrt(6)*cos(adb*pi/180)", "10*sqrt(6)*sin(adb*pi/180)"],
+  "C": [-14.142136, 0, 0],
+  "D": [0, 0, 0]
  },
- "faces": [
-  [
-   "A",
-   "C",
-   "D"
-  ],
-  [
-   "B",
-   "C",
-   "D"
-  ],
-  [
-   "A",
-   "B",
-   "C"
-  ],
-  [
-   "A",
-   "B",
-   "D"
-  ]
- ],
- "edges": [
-  [
-   "A",
-   "C"
-  ],
-  [
-   "C",
-   "D"
-  ],
-  [
-   "D",
-   "A"
-  ],
-  [
-   "B",
-   "C"
-  ],
-  [
-   "D",
-   "B"
-  ],
-  [
-   "A",
-   "B"
-  ]
- ],
+ "faces": [["A", "C", "D"], ["B", "C", "D"]],
+ "edges": [["A", "C"], ["C", "D"], ["D", "A"], ["B", "C"], ["D", "B"]],
  "given": {
   "lengths": [
+   {"p": ["A", "C"], "value": 20, "text": "20 cm"},
    {
-    "p": [
-     "A",
-     "C"
-    ],
-    "value": 20,
-    "text": "20 cm"
-   },
-   {
-    "p": [
-     "A",
-     "B"
-    ],
-    "value": 18,
-    "text": "18 cm"
+    "p": ["A", "B"],
+    "value": "sqrt(800-400*sqrt(3)*cos(adb*pi/180))",
+    "text": "{sqrt(800-400*sqrt(3)*cos(adb*pi/180)):1} cm"
    }
   ],
   "angles": [
-   {
-    "at": "A",
-    "from": "C",
-    "to": "D",
-    "deg": 45,
-    "text": "45°"
-   },
-   {
-    "at": "B",
-    "from": "C",
-    "to": "D",
-    "deg": 30,
-    "text": "30°"
-   }
+   {"at": "A", "from": "C", "to": "D", "deg": 45, "text": "45°"},
+   {"at": "B", "from": "C", "to": "D", "deg": 30, "text": "30°"}
   ]
  },
  "parts": {
   "b-i": {
    "tab": "(b)(i)",
    "legend": [
-    {
-     "text": "Card folded along CD; △ACD lies on the horizontal plane"
-    },
-    {
-     "color": "#16a34a",
-     "text": "△ACD (horizontal)"
-    },
-    {
-     "color": "#2563eb",
-     "text": "Plane BCD"
-    }
+    {"text": "Card folded along CD; △ACD lies on the horizontal plane; AB = 18 cm"},
+    {"color": "#16a34a", "text": "△ACD (horizontal)"},
+    {"color": "#2563eb", "text": "Plane BCD"}
    ],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "A",
-       "C",
-       "D"
-      ],
-      "color": "#16a34a"
-     },
-     {
-      "pts": [
-       "B",
-       "C",
-       "D"
-      ],
-      "color": "#2563eb"
-     }
-    ],
-    "angles": [
-     {
-      "at": "D",
-      "from": "A",
-      "to": "B",
-      "text": "θ"
-     }
-    ]
+    "faces": [{"pts": ["A", "C", "D"], "color": "#16a34a"}, {"pts": ["B", "C", "D"], "color": "#2563eb"}],
+    "angles": [{"at": "D", "from": "A", "to": "B", "text": "∠ADB"}]
    },
    "aux": {
-    "angles": [
-     {
-      "at": "D",
-      "from": "A",
-      "to": "C",
-      "right": true
-     },
-     {
-      "at": "D",
-      "from": "B",
-      "to": "C",
-      "right": true
-     }
-    ]
+    "angles": [{"at": "D", "from": "A", "to": "C", "right": true}, {"at": "D", "from": "B", "to": "C", "right": true}],
+    "dashed": [["A", "B"]]
    },
    "answer": [
-    "θ ≈ 46.6°"
+    "AD ⊥ CD and BD ⊥ CD, so the required angle is ∠ADB",
+    "AD = 20 cos 45° = 10√2 cm, BD = 10√6 cm",
+    "cos∠ADB = ((10√6)² + (10√2)² − 18²)/(2(10√6)(10√2))",
+    "∠ADB ≈ 46.6°"
+   ]
+  },
+  "b-ii": {
+   "tab": "(b)(ii)",
+   "legend": [
+    {"color": "#2563eb", "text": "Base △ABD"},
+    {"color": "#dc2626", "text": "Height CD = 10√2 cm (CD ⊥ plane ABD)"},
+    {"text": "Volume = (1/3)(½·AD·BD·sin∠ADB)·CD = {1000*sqrt(6)/3*sin(adb*pi/180):1} cm³"}
+   ],
+   "highlight": {
+    "faces": [{"pts": ["A", "B", "D"], "color": "#2563eb"}],
+    "lines": [{"pts": ["C", "D"], "color": "#dc2626"}],
+    "angles": [{"at": "D", "from": "A", "to": "B", "text": "{adb:1}°"}]
+   },
+   "aux": {
+    "angles": [{"at": "D", "from": "A", "to": "C", "right": true}, {"at": "D", "from": "B", "to": "C", "right": true}]
+   },
+   "answer": [
+    "Volume = (1/3)(½)(10√2)(10√6) sin∠ADB × 10√2 = (1000√6/3) sin∠ADB",
+    "The volume varies directly as sin∠ADB",
+    "40° → 90°: the volume increases; 90° → 140°: the volume decreases"
    ]
   }
  },
- "view": {
-  "position": [
-   62,
-   -34,
-   28
-  ],
-  "target": [
-   5,
-   -9,
-   5
-  ]
- }
+ "view": {"dir": [0.90683, 0.21103, 0.36488]}
 }

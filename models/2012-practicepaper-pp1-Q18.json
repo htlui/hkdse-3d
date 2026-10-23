@@ -1,227 +1,77 @@
 {
  "id": "2012-practicepaper-pp1-Q18",
- "points": {
-  "A": [
-   -18.734994,
-   0,
-   0
-  ],
-  "B": [
-   -3.7897,
-   0,
-   8.979876
-  ],
-  "C": [
-   0,
-   7,
-   0
-  ],
-  "D": [
-   0,
-   -7,
-   0
-  ]
- },
+ "params": [
+  {"id": "ap", "label": "AP", "unit": "cm", "min": 0, "max": 17.4356, "step": 0.1, "value": 8, "parts": ["c"]}
+ ],
+ "points": {"A": [-18.734994, 0, 0], "B": [-3.7897, 0, 8.979876], "C": [0, 7, 0], "D": [0, -7, 0]},
  "aux_points": {
-  "Q": [
-   -4.969591,
-   0.0,
-   8.270939
-  ]
+  "Q": [-4.969591, 0.0, 8.270939],
+  "P": ["-sqrt(351)+70*ap/sqrt(6669)", 0, "ap*sqrt(1769/6669)"],
+  "M": [0, 0, 0]
  },
- "faces": [
-  [
-   "A",
-   "C",
-   "D"
-  ],
-  [
-   "B",
-   "C",
-   "D"
-  ],
-  [
-   "A",
-   "B",
-   "C"
-  ],
-  [
-   "A",
-   "B",
-   "D"
-  ]
- ],
- "edges": [
-  [
-   "A",
-   "C"
-  ],
-  [
-   "C",
-   "D"
-  ],
-  [
-   "D",
-   "A"
-  ],
-  [
-   "B",
-   "C"
-  ],
-  [
-   "D",
-   "B"
-  ],
-  [
-   "A",
-   "B"
-  ]
- ],
+ "faces": [["A", "C", "D"], ["B", "C", "D"], ["A", "B", "C"], ["A", "B", "D"]],
+ "edges": [["A", "C"], ["C", "D"], ["D", "A"], ["B", "C"], ["D", "B"], ["A", "B"]],
  "given": {
   "lengths": [
-   {
-    "p": [
-     "A",
-     "C"
-    ],
-    "value": 20,
-    "text": "20 cm"
-   },
-   {
-    "p": [
-     "A",
-     "D"
-    ],
-    "value": 20,
-    "text": "20 cm"
-   },
-   {
-    "p": [
-     "B",
-     "C"
-    ],
-    "value": 12,
-    "text": "12 cm"
-   },
-   {
-    "p": [
-     "B",
-     "D"
-    ],
-    "value": 12,
-    "text": "12 cm"
-   },
-   {
-    "p": [
-     "C",
-     "D"
-    ],
-    "value": 14,
-    "text": "14 cm"
-   }
+   {"p": ["A", "C"], "value": 20, "text": "20 cm"},
+   {"p": ["A", "D"], "value": 20, "text": "20 cm"},
+   {"p": ["B", "C"], "value": 12, "text": "12 cm"},
+   {"p": ["B", "D"], "value": 12, "text": "12 cm"},
+   {"p": ["C", "D"], "value": 14, "text": "14 cm"}
   ],
-  "angles": [
-   {
-    "at": "C",
-    "from": "A",
-    "to": "B",
-    "deg": 60,
-    "text": "60°"
-   }
-  ]
+  "angles": [{"at": "C", "from": "A", "to": "B", "deg": 60, "text": "60°"}]
  },
  "parts": {
+  "a": {
+   "tab": "(a)",
+   "legend": [{"color": "#2563eb", "text": "△ABC"}, {"color": "#dc2626", "text": "AB"}],
+   "highlight": {
+    "faces": [{"pts": ["A", "B", "C"], "color": "#2563eb"}],
+    "lines": [{"pts": ["A", "B"], "color": "#dc2626"}]
+   },
+   "answer": ["AB² = 20² + 12² − 2(20)(12) cos 60°", "AB = 4√19 ≈ 17.4 cm"]
+  },
   "b": {
    "tab": "(b)",
    "legend": [
+    {"color": "#2563eb", "text": "Plane ABC"},
+    {"color": "#16a34a", "text": "Plane ABD"},
+    {"text": "Q = foot of perpendicular from C to AB (△ABC ≅ △ABD, so DQ ⊥ AB too)"}
+   ],
+   "highlight": {
+    "faces": [{"pts": ["A", "B", "C"], "color": "#2563eb"}, {"pts": ["A", "B", "D"], "color": "#16a34a"}],
+    "angles": [{"at": "Q", "from": "C", "to": "D", "text": "∠CQD"}]
+   },
+   "aux": {
+    "points": ["Q"],
+    "lines": [["C", "Q"], ["D", "Q"]],
+    "angles": [{"at": "Q", "from": "C", "to": "A", "right": true}, {"at": "Q", "from": "D", "to": "A", "right": true}]
+   },
+   "answer": ["CQ = DQ = 12 sin∠ABC ≈ 11.92 cm", "cos∠CQD = (CQ² + DQ² − 14²)/(2·CQ·DQ)", "∠CQD ≈ 71.9°"]
+  },
+  "c": {
+   "tab": "(c)",
+   "legend": [
+    {"color": "#dc2626", "text": "CP, DP"},
     {
-     "color": "#2563eb",
-     "text": "Plane ABC"
-    },
-    {
-     "color": "#16a34a",
-     "text": "Plane ABD"
-    },
-    {
-     "text": "Q = foot of perpendicular from C to AB"
+     "text": "∠CPD = {2*asin(7/sqrt((-sqrt(351)+70*ap/sqrt(6669))^2+49+ap^2*1769/6669))*180/pi:1}° (largest when P = Q, AP ≈ 16.1 cm)"
     }
    ],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "A",
-       "B",
-       "C"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "A",
-       "B",
-       "D"
-      ],
-      "color": "#16a34a"
-     }
-    ],
-    "angles": [
-     {
-      "at": "Q",
-      "from": "C",
-      "to": "D",
-      "text": "θ"
-     }
-    ]
+    "lines": [{"pts": ["C", "P", "D"], "color": "#dc2626"}],
+    "angles": [{"at": "P", "from": "C", "to": "D", "text": "∠CPD"}]
    },
    "aux": {
-    "points": [
-     "Q"
-    ],
-    "lines": [
-     [
-      "C",
-      "Q"
-     ],
-     [
-      "D",
-      "Q"
-     ],
-     [
-      "C",
-      "D"
-     ]
-    ],
-    "angles": [
-     {
-      "at": "Q",
-      "from": "C",
-      "to": "A",
-      "right": true
-     },
-     {
-      "at": "Q",
-      "from": "D",
-      "to": "A",
-      "right": true
-     }
-    ]
+    "points": ["P", "Q", "M"],
+    "lines": [["C", "Q"], ["P", "M"]],
+    "angles": [{"at": "Q", "from": "C", "to": "A", "right": true}]
    },
    "answer": [
-    "θ ≈ 71.9°"
+    "sin(∠CPD/2) = (½CD)/CP = 7/CP",
+    "CP ≥ CQ, so ∠CPD ≤ ∠CQD",
+    "∠CPD increases as P moves from A to Q and decreases as P moves from Q to B"
    ]
   }
  },
- "view": {
-  "position": [
-   -33.898,
-   8.928,
-   31.522
-  ],
-  "target": [
-   -9.367,
-   0.0,
-   4.49
-  ]
- }
+ "view": {"dir": [0.46258, -0.85197, 0.24531]}
 }

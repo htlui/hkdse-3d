@@ -1,244 +1,77 @@
 {
  "id": "2024-pp1-Q13",
+ "params": [
+  {
+   "id": "k",
+   "label": "Z: (base side − top side)/2 (not given)",
+   "unit": "cm",
+   "min": 0.5,
+   "max": 10.5,
+   "step": 0.1,
+   "value": 4,
+   "parts": ["b"]
+  }
+ ],
  "points": {
-  "A": [
-   -32,
-   -32,
-   0
-  ],
-  "B": [
-   32,
-   -32,
-   0
-  ],
-  "C": [
-   32,
-   32,
-   0
-  ],
-  "D": [
-   -32,
-   32,
-   0
-  ],
-  "V": [
-   0,
-   0,
-   24
-  ],
-  "O": [
-   0,
-   0,
-   0
-  ],
-  "E": [
-   -24,
-   -24,
-   6
-  ],
-  "F": [
-   24,
-   -24,
-   6
-  ],
-  "G": [
-   24,
-   24,
-   6
-  ],
-  "H": [
-   -24,
-   24,
-   6
-  ]
+  "A": [-32, -32, 0],
+  "B": [32, -32, 0],
+  "C": [32, 32, 0],
+  "D": [-32, 32, 0],
+  "V": [0, 0, 24],
+  "O": [0, 0, 0],
+  "E": [-24, -24, 6],
+  "F": [24, -24, 6],
+  "G": [24, 24, 6],
+  "H": [-24, 24, 6]
  },
  "aux_points": {
-  "P": [
-   0,
-   -32,
-   0
-  ],
-  "Q": [
-   0,
-   -24,
-   6
-  ],
-  "R": [
-   0,
-   -24,
-   0
-  ]
+  "P": [0, -32, 0],
+  "Q": [0, -24, 6],
+  "R": [0, -24, 0],
+  "K": [0, 0, 6],
+  "Z1": ["60 - (sqrt(489) - sqrt(9 + k^2) + k)/2", "-(sqrt(489) - sqrt(9 + k^2) + k)/2", 0],
+  "Z2": ["60 + (sqrt(489) - sqrt(9 + k^2) + k)/2", "-(sqrt(489) - sqrt(9 + k^2) + k)/2", 0],
+  "Z3": ["60 + (sqrt(489) - sqrt(9 + k^2) + k)/2", "(sqrt(489) - sqrt(9 + k^2) + k)/2", 0],
+  "Z4": ["60 - (sqrt(489) - sqrt(9 + k^2) + k)/2", "(sqrt(489) - sqrt(9 + k^2) + k)/2", 0],
+  "Z5": ["60 - (sqrt(489) - sqrt(9 + k^2) - k)/2", "-(sqrt(489) - sqrt(9 + k^2) - k)/2", 3],
+  "Z6": ["60 + (sqrt(489) - sqrt(9 + k^2) - k)/2", "-(sqrt(489) - sqrt(9 + k^2) - k)/2", 3],
+  "Z7": ["60 + (sqrt(489) - sqrt(9 + k^2) - k)/2", "(sqrt(489) - sqrt(9 + k^2) - k)/2", 3],
+  "Z8": ["60 - (sqrt(489) - sqrt(9 + k^2) - k)/2", "(sqrt(489) - sqrt(9 + k^2) - k)/2", 3],
+  "ZP": [60, "-(sqrt(489) - sqrt(9 + k^2) + k)/2", 0],
+  "ZQ": [60, "-(sqrt(489) - sqrt(9 + k^2) - k)/2", 3]
  },
- "faces": [
-  [
-   "A",
-   "B",
-   "C",
-   "D"
-  ],
-  [
-   "V",
-   "A",
-   "B"
-  ],
-  [
-   "V",
-   "B",
-   "C"
-  ],
-  [
-   "V",
-   "C",
-   "D"
-  ],
-  [
-   "V",
-   "D",
-   "A"
-  ]
- ],
+ "faces": [["A", "B", "C", "D"], ["V", "A", "B"], ["V", "B", "C"], ["V", "C", "D"], ["V", "D", "A"]],
  "edges": [
-  [
-   "A",
-   "B"
-  ],
-  [
-   "B",
-   "C"
-  ],
-  [
-   "C",
-   "D"
-  ],
-  [
-   "D",
-   "A"
-  ],
-  [
-   "V",
-   "A"
-  ],
-  [
-   "B",
-   "V"
-  ],
-  [
-   "C",
-   "V"
-  ],
-  [
-   "D",
-   "V"
-  ],
-  [
-   "E",
-   "F"
-  ],
-  [
-   "F",
-   "G"
-  ],
-  [
-   "G",
-   "H"
-  ],
-  [
-   "H",
-   "E"
-  ],
-  [
-   "V",
-   "O"
-  ]
+  ["A", "B"],
+  ["B", "C"],
+  ["C", "D"],
+  ["D", "A"],
+  ["V", "A"],
+  ["B", "V"],
+  ["C", "V"],
+  ["D", "V"],
+  ["E", "F"],
+  ["F", "G"],
+  ["G", "H"],
+  ["H", "E"],
+  ["V", "O"]
  ],
  "given": {
-  "lengths": [
-   {
-    "p": [
-     "A",
-     "B"
-    ],
-    "value": 64,
-    "text": "64 cm"
-   },
-   {
-    "p": [
-     "V",
-     "O"
-    ],
-    "value": 24,
-    "text": "24 cm"
-   }
-  ]
+  "lengths": [{"p": ["A", "B"], "value": 64, "text": "64 cm"}, {"p": ["V", "O"], "value": 24, "text": "24 cm"}]
  },
  "parts": {
   "a": {
    "tab": "(a)",
-   "legend": [
-    {
-     "color": "#2563eb",
-     "text": "Frustum X"
-    },
-    {
-     "text": "Pyramid Y (above EFGH) has height 18 cm"
-    }
-   ],
+   "legend": [{"color": "#2563eb", "text": "Frustum X"}, {"color": "#dc2626", "text": "Height of Y = 18 cm"}],
    "highlight": {
+    "lines": [{"pts": ["V", "K"], "color": "#dc2626"}],
     "faces": [
-     {
-      "pts": [
-       "A",
-       "B",
-       "C",
-       "D"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "A",
-       "B",
-       "F",
-       "E"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "B",
-       "C",
-       "G",
-       "F"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "C",
-       "D",
-       "H",
-       "G"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "D",
-       "A",
-       "E",
-       "H"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "E",
-       "F",
-       "G",
-       "H"
-      ],
-      "color": "#2563eb"
-     }
+     {"pts": ["A", "B", "C", "D"], "color": "#2563eb"},
+     {"pts": ["A", "B", "F", "E"], "color": "#2563eb"},
+     {"pts": ["B", "C", "G", "F"], "color": "#2563eb"},
+     {"pts": ["C", "D", "H", "G"], "color": "#2563eb"},
+     {"pts": ["D", "A", "E", "H"], "color": "#2563eb"},
+     {"pts": ["E", "F", "G", "H"], "color": "#2563eb"}
     ]
    },
    "answer": [
@@ -250,100 +83,36 @@
   "b": {
    "tab": "(b)",
    "legend": [
+    {"color": "#2563eb", "text": "Frustum X"},
+    {"text": "P, Q = mid-points of AB and EF; R = foot of Q"},
     {
-     "color": "#2563eb",
-     "text": "Frustum X"
+     "color": "#7c3aed",
+     "text": "Frustum Z: height 3 cm, total surface area 960 cm² (shape not fixed: drag the slider)"
     },
     {
-     "text": "P, Q = mid-points of AB and EF; R = foot of Q"
+     "text": "Z: base side {sqrt(489) - sqrt(9 + k^2) + k:1} cm, top side {sqrt(489) - sqrt(9 + k^2) - k:1} cm"
     }
    ],
    "highlight": {
     "faces": [
-     {
-      "pts": [
-       "A",
-       "B",
-       "C",
-       "D"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "A",
-       "B",
-       "F",
-       "E"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "B",
-       "C",
-       "G",
-       "F"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "C",
-       "D",
-       "H",
-       "G"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "D",
-       "A",
-       "E",
-       "H"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "E",
-       "F",
-       "G",
-       "H"
-      ],
-      "color": "#2563eb"
-     }
+     {"pts": ["Z1", "Z2", "Z3", "Z4"], "color": "#7c3aed"},
+     {"pts": ["Z5", "Z6", "Z7", "Z8"], "color": "#7c3aed"},
+     {"pts": ["Z1", "Z2", "Z6", "Z5"], "color": "#7c3aed"},
+     {"pts": ["Z2", "Z3", "Z7", "Z6"], "color": "#7c3aed"},
+     {"pts": ["Z3", "Z4", "Z8", "Z7"], "color": "#7c3aed"},
+     {"pts": ["Z4", "Z1", "Z5", "Z8"], "color": "#7c3aed"},
+     {"pts": ["A", "B", "C", "D"], "color": "#2563eb"},
+     {"pts": ["A", "B", "F", "E"], "color": "#2563eb"},
+     {"pts": ["B", "C", "G", "F"], "color": "#2563eb"},
+     {"pts": ["C", "D", "H", "G"], "color": "#2563eb"},
+     {"pts": ["D", "A", "E", "H"], "color": "#2563eb"},
+     {"pts": ["E", "F", "G", "H"], "color": "#2563eb"}
     ]
    },
    "aux": {
-    "points": [
-     "P",
-     "Q",
-     "R"
-    ],
-    "lines": [
-     [
-      "P",
-      "Q"
-     ],
-     [
-      "Q",
-      "R"
-     ],
-     [
-      "P",
-      "R"
-     ]
-    ],
-    "angles": [
-     {
-      "at": "R",
-      "from": "Q",
-      "to": "P",
-      "right": true
-     }
-    ]
+    "points": ["P", "Q", "R"],
+    "lines": [["P", "Q"], ["Q", "R"], ["P", "R"]],
+    "angles": [{"at": "R", "from": "Q", "to": "P", "right": true}]
    },
    "answer": [
     "EF = 64 × 3/4 = 48 cm; height of X = 6 cm; PQ = √(6² + 8²) = 10 cm",
@@ -354,16 +123,5 @@
    ]
   }
  },
- "view": {
-  "position": [
-   71.7613,
-   -153.8927,
-   52.3363
-  ],
-  "target": [
-   0.0,
-   0.0,
-   10.0
-  ]
- }
+ "view": {"position": [108, -200, 63], "target": [15, 0, 8]}
 }

@@ -1,197 +1,70 @@
 {
  "id": "2016-pp1-Q19",
- "points": {
-  "A": [
-   0.0,
-   -0.384828,
-   5.987646
-  ],
-  "B": [
-   -8,
-   0,
-   0
-  ],
-  "C": [
-   0,
-   0,
-   0
-  ],
-  "D": [
-   2.970306,
-   -10.229975,
-   0
-  ]
- },
- "faces": [
-  [
-   "B",
-   "C",
-   "D"
-  ],
-  [
-   "A",
-   "B",
-   "C"
-  ],
-  [
-   "A",
-   "C",
-   "D"
-  ],
-  [
-   "A",
-   "B",
-   "D"
-  ]
- ],
- "edges": [
-  [
-   "B",
-   "C"
-  ],
-  [
-   "C",
-   "D"
-  ],
-  [
-   "D",
-   "B"
-  ],
-  [
-   "A",
-   "B"
-  ],
-  [
-   "C",
-   "A"
-  ],
-  [
-   "D",
-   "A"
-  ]
- ],
+ "points": {"A": [0.0, -0.384828, 5.987646], "B": [-8, 0, 0], "C": [0, 0, 0], "D": [2.970306, -10.229975, 0]},
+ "aux_points": {"N": [0, -0.384828, 0]},
+ "faces": [["B", "C", "D"], ["A", "B", "C"], ["A", "C", "D"], ["A", "B", "D"]],
+ "edges": [["B", "C"], ["C", "D"], ["D", "B"], ["A", "B"], ["C", "A"], ["D", "A"]],
  "given": {
   "lengths": [
-   {
-    "p": [
-     "A",
-     "B"
-    ],
-    "value": 10,
-    "text": "10 cm"
-   },
-   {
-    "p": [
-     "A",
-     "C"
-    ],
-    "value": 6,
-    "text": "6 cm"
-   },
-   {
-    "p": [
-     "B",
-     "C"
-    ],
-    "value": 8,
-    "text": "8 cm"
-   },
-   {
-    "p": [
-     "B",
-     "D"
-    ],
-    "value": 15,
-    "text": "15 cm"
-   }
+   {"p": ["A", "B"], "value": 10, "text": "10 cm"},
+   {"p": ["A", "C"], "value": 6, "text": "6 cm"},
+   {"p": ["B", "C"], "value": 8, "text": "8 cm"},
+   {"p": ["B", "D"], "value": 15, "text": "15 cm"}
   ],
   "angles": [
-   {
-    "at": "A",
-    "from": "B",
-    "to": "D",
-    "deg": 86,
-    "text": "86°"
-   },
-   {
-    "at": "B",
-    "from": "C",
-    "to": "D",
-    "deg": 43,
-    "text": "43°"
-   }
+   {"at": "A", "from": "B", "to": "D", "deg": 86, "text": "86°"},
+   {"at": "B", "from": "C", "to": "D", "deg": 43, "text": "43°"}
   ]
  },
  "parts": {
+  "a": {
+   "tab": "(a)",
+   "legend": [
+    {"color": "#16a34a", "text": "△ABD"},
+    {"color": "#2563eb", "text": "△BCD"},
+    {"color": "#dc2626", "text": "CD"}
+   ],
+   "highlight": {
+    "faces": [{"pts": ["A", "B", "D"], "color": "#16a34a"}, {"pts": ["B", "C", "D"], "color": "#2563eb"}],
+    "lines": [{"pts": ["C", "D"], "color": "#dc2626"}],
+    "angles": [{"at": "B", "from": "A", "to": "D", "text": "∠ABD"}]
+   },
+   "answer": [
+    "10/sin∠ADB = 15/sin 86°, so ∠ADB ≈ 41.69°",
+    "∠ABD = 180° − 86° − 41.69° ≈ 52.3°",
+    "CD² = 8² + 15² − 2(8)(15) cos 43°",
+    "CD ≈ 10.7 cm"
+   ]
+  },
   "b": {
    "tab": "(b)",
    "legend": [
-    {
-     "color": "#2563eb",
-     "text": "Face BCD"
-    },
-    {
-     "color": "#dc2626",
-     "text": "Line AB"
-    },
-    {
-     "text": "Claimed angle: ∠ABC"
-    }
+    {"color": "#2563eb", "text": "Face BCD"},
+    {"color": "#dc2626", "text": "Line AB"},
+    {"text": "Claimed angle: ∠ABC; N = foot of the perpendicular from A to BCD"}
    ],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "B",
-       "C",
-       "D"
-      ],
-      "color": "#2563eb"
-     }
-    ],
-    "lines": [
-     {
-      "pts": [
-       "A",
-       "B"
-      ],
-      "color": "#dc2626"
-     }
-    ],
-    "angles": [
-     {
-      "at": "B",
-      "from": "A",
-      "to": "C",
-      "text": "∠ABC"
-     }
-    ]
+    "faces": [{"pts": ["B", "C", "D"], "color": "#2563eb"}],
+    "lines": [{"pts": ["A", "B"], "color": "#dc2626"}],
+    "angles": [{"at": "B", "from": "A", "to": "C", "text": "∠ABC"}]
    },
    "aux": {
-    "lines": [
-     [
-      "A",
-      "C"
-     ]
+    "points": ["N"],
+    "lines": [["A", "C"], ["A", "N"], ["B", "N"]],
+    "angles": [
+     {"at": "C", "from": "A", "to": "B", "right": true},
+     {"at": "C", "from": "A", "to": "D", "text": "86.5°"},
+     {"at": "N", "from": "A", "to": "B", "right": true},
+     {"at": "B", "from": "A", "to": "N", "text": "36.8°"}
     ]
    },
    "answer": [
-    "∠ACD ≈ 86.5° ≠ 90°, so AC is not perpendicular to plane BCD",
+    "AC² + BC² = 6² + 8² = 10² = AB², so ∠ACB = 90°",
+    "AD ≈ 11.90 cm, ∠ACD ≈ 86.5° ≠ 90°, so AC is not perpendicular to plane BCD",
     "∠ABC is not the angle between AB and face BCD: disagree",
-    "The actual angle ≈ 36.8°"
+    "The actual angle ∠ABN ≈ 36.8°"
    ]
   }
  },
- "view": {
-  "position": [
-   14.692,
-   -19.553,
-   12.069
-  ],
-  "target": [
-   -2.515,
-   -5.115,
-   2.994
-  ]
- }
+ "view": {"dir": [-0.33479, -0.76267, 0.55339]}
 }

@@ -1,246 +1,57 @@
 {
  "id": "2021-pp1-Q18",
  "points": {
-  "A": [
-   0,
-   34.472,
-   28.925442
-  ],
-  "B": [
-   0,
-   0,
-   0
-  ],
-  "C": [
-   40,
-   0,
-   0
-  ],
-  "D": [
-   52.546782,
-   34.472,
-   0
-  ],
-  "E": [
-   0,
-   34.472,
-   0
-  ]
+  "A": [0, 34.472, 28.925442],
+  "B": [0, 0, 0],
+  "C": [40, 0, 0],
+  "D": [52.546782, 34.472, 0],
+  "E": [0, 34.472, 0]
  },
- "aux_points": {
-  "H": [
-   46.399976,
-   17.58379,
-   0.0
-  ]
- },
- "faces": [
-  [
-   "B",
-   "C",
-   "D",
-   "E"
-  ],
-  [
-   "A",
-   "B",
-   "E"
-  ],
-  [
-   "A",
-   "B",
-   "C"
-  ],
-  [
-   "A",
-   "C",
-   "D"
-  ],
-  [
-   "A",
-   "D",
-   "E"
-  ]
- ],
- "edges": [
-  [
-   "B",
-   "C"
-  ],
-  [
-   "C",
-   "D"
-  ],
-  [
-   "D",
-   "E"
-  ],
-  [
-   "E",
-   "B"
-  ],
-  [
-   "A",
-   "B"
-  ],
-  [
-   "E",
-   "A"
-  ],
-  [
-   "C",
-   "A"
-  ],
-  [
-   "D",
-   "A"
-  ]
- ],
+ "aux_points": {"Q": [46.399976, 17.58379, 0.0]},
+ "faces": [["B", "C", "D", "E"], ["A", "B", "E"], ["A", "B", "C"], ["A", "C", "D"], ["A", "D", "E"]],
+ "edges": [["B", "C"], ["C", "D"], ["D", "E"], ["E", "B"], ["A", "B"], ["E", "A"], ["C", "A"], ["D", "A"]],
  "given": {
-  "lengths": [
-   {
-    "p": [
-     "A",
-     "B"
-    ],
-    "value": 45,
-    "text": "45 cm"
-   },
-   {
-    "p": [
-     "B",
-     "C"
-    ],
-    "value": 40,
-    "text": "40 cm"
-   }
-  ]
+  "lengths": [{"p": ["A", "B"], "value": 45, "text": "45 cm"}, {"p": ["B", "C"], "value": 40, "text": "40 cm"}]
  },
  "parts": {
   "b-i": {
    "tab": "(b)(i)",
-   "legend": [
-    {
-     "text": "AE ⟂ plane BCDE"
-    },
-    {
-     "color": "#2563eb",
-     "text": "△ACD"
-    }
-   ],
+   "legend": [{"text": "AE ⟂ plane BCDE"}, {"color": "#2563eb", "text": "△ACD"}],
    "highlight": {
-    "faces": [
-     {
-      "pts": [
-       "A",
-       "C",
-       "D"
-      ],
-      "color": "#2563eb"
-     }
-    ],
-    "angles": [
-     {
-      "at": "A",
-      "from": "C",
-      "to": "D",
-      "text": "∠CAD"
-     }
-    ]
+    "faces": [{"pts": ["A", "C", "D"], "color": "#2563eb"}],
+    "angles": [{"at": "A", "from": "C", "to": "D", "text": "∠CAD"}]
    },
-   "aux": {},
+   "aux": {
+    "angles": [{"at": "E", "from": "A", "to": "D", "right": true}, {"at": "B", "from": "A", "to": "C", "right": true}]
+   },
    "answer": [
-    "∠CAD ≈ 35.54°"
+    "AD ≈ 59.98 cm, AC ≈ 60.21 cm, CD ≈ 36.68 cm",
+    "cos∠CAD = (AC² + AD² − CD²) / (2(AC)(AD))",
+    "∠CAD ≈ 35.5°"
    ]
   },
   "b-ii": {
    "tab": "(b)(ii)",
    "legend": [
-    {
-     "color": "#2563eb",
-     "text": "Plane ACD"
-    },
-    {
-     "color": "#16a34a",
-     "text": "Plane BCDE"
-    },
-    {
-     "text": "H = foot of perpendicular from E to CD"
-    }
+    {"color": "#2563eb", "text": "Plane ACD"},
+    {"color": "#16a34a", "text": "Plane BCDE"},
+    {"text": "Q = foot of perpendicular from A to CD (also from E, since AE ⟂ BCDE)"}
    ],
    "highlight": {
     "faces": [
-     {
-      "pts": [
-       "A",
-       "C",
-       "D"
-      ],
-      "color": "#2563eb"
-     },
-     {
-      "pts": [
-       "B",
-       "C",
-       "D",
-       "E"
-      ],
-      "color": "#16a34a"
-     }
+     {"pts": ["A", "C", "D"], "color": "#2563eb"},
+     {"pts": ["B", "C", "D", "E"], "color": "#16a34a"},
+     {"pts": ["A", "E", "Q"], "color": "#dc2626"}
     ],
-    "angles": [
-     {
-      "at": "H",
-      "from": "A",
-      "to": "E",
-      "text": "θ"
-     }
-    ]
+    "angles": [{"at": "Q", "from": "A", "to": "E", "text": "θ"}]
    },
    "aux": {
-    "points": [
-     "H"
-    ],
-    "lines": [
-     [
-      "E",
-      "H"
-     ],
-     [
-      "A",
-      "H"
-     ]
-    ],
-    "angles": [
-     {
-      "at": "H",
-      "from": "E",
-      "to": "C",
-      "right": true
-     },
-     {
-      "at": "H",
-      "from": "A",
-      "to": "C",
-      "right": true
-     }
-    ]
+    "points": ["Q"],
+    "lines": [["E", "Q"], ["A", "Q"]],
+    "angles": [{"at": "Q", "from": "E", "to": "C", "right": true}, {"at": "Q", "from": "A", "to": "C", "right": true}]
    },
-   "answer": [
-    "θ ≈ 30.36° (greater than 30°)"
-   ]
+   "answer": ["AQ ≈ 57.23 cm", "sinθ = AE/AQ, θ ≈ 30.4° > 30°", "So the angle exceeds 30°."]
   }
  },
- "view": {
-  "position": [
-   -45.814,
-   17.236,
-   89.111
-  ],
-  "target": [
-   26.273,
-   17.236,
-   14.463
-  ]
- }
+ "view": {"dir": [0.21509, -0.78624, 0.57928]}
 }
