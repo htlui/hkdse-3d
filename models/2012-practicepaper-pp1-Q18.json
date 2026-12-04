@@ -62,7 +62,7 @@
     "angles": [{"at": "P", "from": "C", "to": "D", "text": "∠CPD"}]
    },
    "aux": {
-    "points": ["P", "Q", "M"],
+    "points": ["Q", "M"],
     "lines": [["C", "Q"], ["P", "M"]],
     "angles": [{"at": "Q", "from": "C", "to": "A", "right": true}]
    },
@@ -70,7 +70,8 @@
     "sin(∠CPD/2) = (½CD)/CP = 7/CP",
     "CP ≥ CQ, so ∠CPD ≤ ∠CQD",
     "∠CPD increases as P moves from A to Q and decreases as P moves from Q to B"
-   ]
+   ],
+   "show": {"points": ["P"], "dots": ["P"], "edges": [["C", "P"], ["D", "P"]]}
   }
  },
  "view": {"dir": [0.46258, -0.85197, 0.24531]}

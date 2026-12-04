@@ -1,18 +1,8 @@
 {
  "id": "2018-pp1-Q14",
- "points": {
-  "V": [0, 0, 0],
-  "A": [0, 0, 60],
-  "B": [20, 0, 60],
-  "C": [0, 0, 48],
-  "D": [16, 0, 48],
-  "S": [0, 0, 44.271887],
-  "P": [-45, 0, 0],
-  "Q": [-45, 0, 64],
-  "R": [-37, 0, 0]
- },
+ "points": {},
  "solids": [
-  {"id": "tin", "type": "frustum", "center": [-45, 0, 0], "height": 64, "r1": 8, "r2": 8},
+  {"id": "tin", "type": "frustum", "center": [-45, 0, 0], "height": 64, "r1": 8, "r2": 8, "parts": ["a"]},
   {
    "id": "vessel",
    "type": "frustum",
@@ -29,19 +19,47 @@
    "height": 48,
    "r1": 16,
    "r2": 0,
-   "axis": [0, 0, -1]
+   "axis": [0, 0, -1],
+   "parts": ["a", "b"]
   },
-  {"id": "ball", "type": "sphere", "center": [0, 0, 44.271887], "r": 14},
-  {"id": "space", "type": "frustum", "center": [0, 0, 48], "height": 12, "r1": 16, "r2": 20}
+  {
+   "id": "water_c",
+   "type": "frustum",
+   "center": [0, 0, "209376^(1/3)"],
+   "height": "209376^(1/3)",
+   "r1": "209376^(1/3)/3",
+   "r2": 0,
+   "axis": [0, 0, -1],
+   "parts": ["c"]
+  },
+  {"id": "ball", "type": "sphere", "center": [0, 0, 44.271887], "r": 14, "parts": ["c"]},
+  {
+   "id": "space",
+   "type": "frustum",
+   "center": [0, 0, 48],
+   "height": 12,
+   "r1": 16,
+   "r2": 20,
+   "parts": ["c"],
+   "aid": true
+  }
  ],
  "faces": [],
- "edges": [["V", "A"], ["A", "B"], ["C", "D"], ["P", "Q"], ["P", "R"]],
+ "edges": [
+  ["V", "A"],
+  ["A", "B"],
+  {"p": ["C", "D"], "parts": ["a", "b"]},
+  {"p": ["P", "Q"], "parts": ["a"]},
+  {"p": ["P", "R"], "parts": ["a"]},
+  {"p": ["S", "S2"], "parts": ["c"]}
+ ],
  "given": {
   "lengths": [
-   {"p": ["P", "Q"], "value": 64, "text": "64 cm"},
-   {"p": ["P", "R"], "value": 8, "text": "8 cm"},
+   {"p": ["P", "Q"], "value": 64, "text": "64 cm", "parts": ["a"]},
+   {"p": ["P", "R"], "value": 8, "text": "8 cm", "parts": ["a"]},
    {"p": ["A", "B"], "value": 20, "text": "20 cm"},
-   {"p": ["V", "A"], "value": 60, "text": "60 cm"}
+   {"p": ["V", "A"], "value": 60, "text": "60 cm"},
+   {"p": ["S", "S2"], "value": 14, "text": "14 cm", "parts": ["c"]}
   ]
  },
  "parts": {
@@ -69,10 +87,17 @@
   "c": {
    "tab": "(c)",
    "legend": [
-    {"color": "#ea580c", "text": "Space not occupied by water (before the sphere is put in)"},
+    {"color": "#16a34a", "text": "Water after the sphere is put in (about 59.4 cm deep, below the rim)"},
+    {"color": "#ea580c", "text": "Space not occupied by water before the sphere is put in"},
     {"color": "#dc2626", "text": "Metal sphere, radius 14 cm, resting against the curved surface"}
    ],
-   "highlight": {"solids": [{"id": "space", "color": "#ea580c"}, {"id": "ball", "color": "#dc2626"}]},
+   "highlight": {
+    "solids": [
+     {"id": "water_c", "color": "#16a34a"},
+     {"id": "space", "color": "#ea580c"},
+     {"id": "ball", "color": "#dc2626"}
+    ]
+   },
    "answer": [
     "Volume not occupied by water = (1/3)π(20²)(60) − 4096π = 3904π cm³",
     "Volume of sphere = (4/3)π(14³) = (10976/3)π ≈ 3658.67π cm³ < 3904π cm³",
@@ -80,5 +105,18 @@
    ]
   }
  },
- "view": {"position": [28.557148, -134.055119, 79.303021], "target": [-15, 0, 28]}
+ "view": {"position": [28.557148, -134.055119, 79.303021], "target": [-15, 0, 28]},
+ "aux_points": {
+  "V": [0, 0, 0],
+  "A": [0, 0, 60],
+  "B": [20, 0, 60],
+  "C": [0, 0, 48],
+  "D": [16, 0, 48],
+  "S": [0, 0, 44.271887],
+  "P": [-45, 0, 0],
+  "Q": [-45, 0, 64],
+  "R": [-37, 0, 0],
+  "S2": [14, 0, 44.271887]
+ },
+ "aid_labels": ["V", "C"]
 }

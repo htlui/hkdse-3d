@@ -3,13 +3,14 @@
  "params": [
   {
    "id": "r2",
-   "label": "r₂ (radius of Y; not fixed until (b))",
+   "label": "r₂ (not fixed until (b))",
    "unit": "cm",
    "min": 3,
    "max": 8,
    "step": 0.1,
    "value": 5,
-   "parts": ["a"]
+   "parts": ["a"],
+   "aid": true
   }
  ],
  "points": {"X": [0, 0, "150/r2^2"], "Y": ["3*r2", 0, "225/r2^2"], "Z": ["7*r2", 0, "375/r2^2"]},
@@ -28,7 +29,12 @@
  ],
  "faces": [],
  "edges": [["P1", "X"], ["P1", "Q1"], ["P2", "Y"], ["P2", "Q2"], ["P3", "Z"], ["P3", "Q3"], ["O", "K"]],
- "given": {"lengths": [{"p": ["O", "K"], "value": 10, "text": "10 cm"}]},
+ "given": {
+  "lengths": [
+   {"p": ["O", "K"], "value": 10, "text": "10 cm"},
+   {"p": ["P2", "Y"], "value": "225/r2^2", "text": "9 cm", "parts": ["b-i", "b-ii"]}
+  ]
+ },
  "parts": {
   "a": {
    "tab": "(a)",

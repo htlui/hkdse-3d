@@ -171,7 +171,8 @@ function resolve(model, vars) {
   const txt = (s) => (typeof s === 'string' ? s.replace(/\{([^{}:]+)(?::(\d))?\}/g, (_, e, d) => String(+evaluate(e, vars).toFixed(d === undefined ? 2 : +d))) : s);
   const pts = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, v.map(num)]));
   const withText = (o) => ({ ...o, text: txt(o.text) });
-  const solids = (model.solids || []).map((s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, k === 'id' || k === 'type' ? v : Array.isArray(v) ? v.map(num) : num(v)])));
+  const KEEP = new Set(['id', 'type', 'parts', 'aid']);
+  const solids = (model.solids || []).map((s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, KEEP.has(k) ? v : Array.isArray(v) ? v.map(num) : num(v)])));
   const g = model.given || {};
   const parts = {};
   for (const [id, p] of Object.entries(model.parts)) {
@@ -184,28 +185,61 @@ function resolve(model, vars) {
     given: { ...g, lengths: (g.lengths || []).map(withText), angles: (g.angles || []).map(withText) } };
 }
 
-// Scene content of a resolved model.
-function makeWorld(m) {
-  const root = new THREE.Group();
+// ---- Which parts of a model are on screen. `parts` limits an item to some Parts; `aid` shows it only with Aids.
+const forPart = (it, id) => !it.parts || it.parts.includes(id);
+const shown = (it, id, aids) => forPart(it, id) && (!it.aid || aids);
+const edgesOf = (m) => (m.edges || []).map((e) => (Array.isArray(e) ? { p: e } : e));
+const flat = (a) => (a || []).flat();
+
+// Points, solids and extent of what the Part shows (Problem View, plus Aids when on).
+function geometry(m, partId, aids) {
   const P = {};
   for (const [k, v] of Object.entries({ ...m.points, ...(m.aux_points || {}) })) P[k] = new THREE.Vector3(...v);
   const solids = {};
-  for (const s of m.solids || []) solids[s.id] = solidData(s);
-  const box = new THREE.Box3().setFromPoints(Object.values(P));
-  for (const o of Object.values(solids)) {
-    o.geo.computeBoundingBox();
-    box.union(o.geo.boundingBox);
+  for (const s of m.solids || []) if (shown(s, partId, aids)) solids[s.id] = solidData(s);
+  const part = m.parts[partId];
+  const sh = part.show || {};
+  const hl = part.highlight || {};
+  const ax = part.aux || {};
+  const g = m.given || {};
+  const names = new Set(Object.keys(m.points));
+  const add = (a) => a.forEach((n) => names.add(n));
+  for (const e of edgesOf(m)) if (shown(e, partId, aids)) add(e.p);
+  for (const f of m.faces || []) add(f);
+  add(sh.points || []); add(sh.dots || []); add(flat(sh.faces)); add(flat(sh.edges)); add(flat(sh.dashed));
+  for (const l of g.lengths || []) if (forPart(l, partId)) add(l.p);
+  for (const a of g.angles || []) if (forPart(a, partId)) add([a.at, a.from, a.to]);
+  if (aids) {
+    for (const f of hl.faces || []) add(f.pts);
+    for (const l of hl.lines || []) add(l.pts);
+    for (const a of [...(hl.angles || []), ...(ax.angles || [])]) add([a.at, a.from, a.to]);
+    add(ax.points || []); add(flat(ax.lines)); add(flat(ax.dashed));
   }
-  const center = box.getCenter(new THREE.Vector3());
-  const radius = box.getBoundingSphere(new THREE.Sphere()).radius;
+  const extent = [...[...names].map((n) => P[n]), ...Object.values(solids).flatMap((o) => o.rings.flat())];
+  const box = new THREE.Box3().setFromPoints(extent);
+  return { P, solids, extent, names, center: box.getCenter(new THREE.Vector3()), radius: box.getBoundingSphere(new THREE.Sphere()).radius || 1 };
+}
+
+// Scene content of a resolved model for one Part. `ref` is the Part's reference size (fixed while a slider moves).
+function makeWorld(m, partId, aids, ref) {
+  const root = new THREE.Group();
+  const { P, solids, extent, names: onScreen, center, radius } = geometry(m, partId, aids);
+  ref = ref || radius;
+  const part = m.parts[partId];
+  const sh = part.show || {};
+  const hl = part.highlight || {};
+  const ax = part.aux || {};
+  const gv = m.given || {};
+  const edges = edgesOf(m).filter((e) => shown(e, partId, aids));
+  let nLabels = 0;
 
   const lineMats = [];
   const line = (pts, { color = 0x111111, width = 2, dashed = false, depthTest = true, order = 2, opacity = 1 } = {}) => {
     const g = new LineGeometry();
     g.setPositions(pts.flatMap((p) => [p.x, p.y, p.z]));
-    const m = new LineMaterial({ color, linewidth: width, dashed, dashSize: radius * 0.04, gapSize: radius * 0.03, depthTest, transparent: opacity < 1, opacity });
-    lineMats.push(m);
-    const l = new Line2(g, m);
+    const mat = new LineMaterial({ color, linewidth: width, dashed, dashSize: ref * 0.04, gapSize: ref * 0.03, depthTest, transparent: opacity < 1, opacity });
+    lineMats.push(mat);
+    const l = new Line2(g, mat);
     if (dashed) l.computeLineDistances();
     l.renderOrder = order;
     return l;
@@ -239,7 +273,15 @@ function makeWorld(m) {
   const pointLabel = (name, g, cls) => {
     const dir = P[name].clone().sub(center);
     if (dir.lengthSq() > 0) dir.normalize();
-    g.add(label(name, P[name].clone().addScaledVector(dir, radius * 0.07), cls));
+    g.add(label(name, P[name].clone().addScaledVector(dir, ref * 0.07), cls));
+    nLabels++;
+  };
+
+  const dot = (name, color) => {
+    const d = new THREE.Mesh(new THREE.SphereGeometry(ref * 0.014, 12, 8), new THREE.MeshBasicMaterial({ color, depthTest: false }));
+    d.position.copy(P[name]);
+    d.renderOrder = 4;
+    return d;
   };
 
   const angleMark = (a, color, textCls) => {
@@ -247,7 +289,7 @@ function makeWorld(m) {
     const V = P[a.at];
     const u = P[a.from].clone().sub(V);
     const w = P[a.to].clone().sub(V);
-    const rho = Math.min(radius * 0.14, 0.35 * Math.min(u.length(), w.length()));
+    const rho = Math.min(ref * 0.14, 0.35 * Math.min(u.length(), w.length()));
     u.normalize();
     w.normalize();
     let pts;
@@ -271,11 +313,11 @@ function makeWorld(m) {
     return g;
   };
 
-  // Base solid
+  // Problem View: what the question (and this Part) states
   const base = new THREE.Group();
   const depthMat = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 8 });
   const tintMat = new THREE.MeshBasicMaterial({ color: 0x6b8cc7, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false });
-  for (const f of m.faces || []) {
+  for (const f of [...(m.faces || []), ...(sh.faces || [])]) {
     const geo = polyGeometry(f);
     const m1 = new THREE.Mesh(geo, depthMat);
     m1.renderOrder = 0;
@@ -290,98 +332,103 @@ function makeWorld(m) {
       base.add(line(pts, { color: 0x111111, width: 2, order: 2 }));
     }
   }
-  for (const [a, b] of m.edges || []) edge(base, a, b, 0x111111, 2.5);
+  for (const e of edges) edge(base, e.p[0], e.p[1], 0x111111, 2.5);
+  for (const [a, b] of sh.edges || []) edge(base, a, b, 0x111111, 2.5);
+  for (const [a, b] of sh.dashed || []) base.add(line([P[a], P[b]], { color: 0x555555, width: 2, dashed: true, depthTest: false, order: 3 }));
+  for (const n of sh.dots || []) base.add(dot(n, 0x111111));
   for (const name of Object.keys(m.points)) pointLabel(name, base, 'pt');
+  for (const name of sh.points || []) pointLabel(name, base, 'pt');
   root.add(base);
 
   // Given data
   const given = new THREE.Group();
-  const gv = m.given || {};
-  for (const l of gv.lengths || []) {
-    if (l.text) given.add(label(l.text, P[l.p[0]].clone().add(P[l.p[1]]).multiplyScalar(0.5), 'giv'));
-  }
-  for (const a of gv.angles || []) {
-    if (a.text || a.right) given.add(angleMark(a, 0x0b6b3a, 'giv'));
-  }
+  const lens = (gv.lengths || []).filter((l) => forPart(l, partId) && l.text);
+  const angs = (gv.angles || []).filter((a) => forPart(a, partId) && (a.text || a.right));
+  for (const l of lens) given.add(label(l.text, P[l.p[0]].clone().add(P[l.p[1]]).multiplyScalar(0.5), 'giv'));
+  for (const a of angs) given.add(angleMark(a, 0x0b6b3a, 'giv'));
   root.add(given);
 
-  // An aux point on a base edge produced (outside the solid): dashed extension from the nearer end of the edge.
-  const extensions = (part) => {
-    const ax = part.aux || {};
-    const names = new Set([...(ax.points || []), ...(ax.lines || []).flat(), ...((part.highlight || {}).lines || []).flatMap((l) => l.pts)]);
-    const tol = radius * 1e-3;
-    const out = [];
-    for (const x of names) {
-      if (!(m.aux_points || {})[x]) continue;
-      const X = P[x];
-      const ends = [];
-      for (const [a, b] of m.edges || []) {
-        const A = P[a];
-        const AB = P[b].clone().sub(A);
-        const t = X.clone().sub(A).dot(AB) / AB.lengthSq();
-        if (t > -1e-3 && t < 1 + 1e-3) continue;
-        if (X.clone().sub(A).addScaledVector(AB, -t).length() > tol) continue;
-        ends.push(t < 0 ? A : P[b]);
-      }
-      ends.sort((e1, e2) => e1.distanceTo(X) - e2.distanceTo(X));
-      const kept = [];
-      for (const E of ends) {
-        if (kept.some((K) => Math.abs(E.distanceTo(K) + K.distanceTo(X) - E.distanceTo(X)) < tol)) continue;
-        kept.push(E);
-        out.push([E, X]);
-      }
-    }
-    return out;
-  };
+  // Aids: highlights, constructions, Invented Points
+  const hasAids = !!((part.legend || []).length || (hl.faces || []).length || (hl.solids || []).length || (hl.lines || []).length || (hl.angles || []).length
+    || (ax.points || []).length || (ax.labels || []).length || (ax.lines || []).length || (ax.angles || []).length || (ax.dashed || []).length
+    || (m.aid_labels || []).length || (m.solids || []).some((s) => s.aid && forPart(s, partId))
+    || edgesOf(m).some((e) => e.aid && forPart(e, partId)) || (m.params || []).some((p) => p.aid && forPart(p, partId)));
 
-  // Parts
-  const groups = {};
-  for (const id of Object.keys(m.parts)) {
-    const part = m.parts[id];
+  if (aids) {
+    const AUX = 0xc2410c;
+    const aid = new THREE.Group();
+    const labelled = new Set([...Object.keys(m.points), ...(sh.points || []), ...(ax.points || [])]);
     const hi = new THREE.Group();
-    for (const f of (part.highlight && part.highlight.faces) || []) {
+    for (const f of hl.faces || []) {
       const color = new THREE.Color(f.color);
       const mesh = new THREE.Mesh(polyGeometry(f.pts), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.35, side: THREE.DoubleSide, depthTest: false, depthWrite: false }));
       mesh.renderOrder = 3;
       hi.add(mesh);
       hi.add(line([...f.pts, f.pts[0]].map((n) => P[n]), { color, width: 3, depthTest: false, order: 4 }));
     }
-    for (const sh of (part.highlight && part.highlight.solids) || []) {
-      const color = new THREE.Color(sh.color);
-      const o = solids[sh.id];
+    for (const s of hl.solids || []) {
+      const o = solids[s.id];
+      if (!o) continue;
+      const color = new THREE.Color(s.color);
       const mesh = new THREE.Mesh(o.geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthTest: false, depthWrite: false }));
       mesh.renderOrder = 3;
       hi.add(mesh);
       for (const pts of o.rings) hi.add(line(pts, { color, width: 3, depthTest: false, order: 4 }));
     }
-    for (const l of (part.highlight && part.highlight.lines) || []) hi.add(line(l.pts.map((n) => P[n]), { color: new THREE.Color(l.color), width: 4, depthTest: false, order: 4 }));
-    for (const a of (part.highlight && part.highlight.angles) || []) hi.add(angleMark(a, 0xb0114f, 'ang'));
+    for (const l of hl.lines || []) hi.add(line(l.pts.map((n) => P[n]), { color: new THREE.Color(l.color), width: 4, depthTest: false, order: 4 }));
+    for (const a of hl.angles || []) hi.add(angleMark(a, 0xb0114f, 'ang'));
+    aid.add(hi);
 
-    const aux = new THREE.Group();
-    const ax = part.aux || {};
-    const AUX = 0xc2410c;
-    for (const [a, b] of ax.lines || []) edge(aux, a, b, AUX, 2.5);
+    for (const e of edgesOf(m).filter((x) => x.aid && forPart(x, partId))) edge(aid, e.p[0], e.p[1], 0x111111, 2.5);
+    for (const [a, b] of ax.lines || []) edge(aid, a, b, AUX, 2.5);
     for (const name of ax.points || []) {
-      const dot = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.014, 12, 8), new THREE.MeshBasicMaterial({ color: AUX, depthTest: false }));
-      dot.position.copy(P[name]);
-      dot.renderOrder = 4;
-      aux.add(dot);
-      pointLabel(name, aux, 'pt aux');
+      aid.add(dot(name, AUX));
+      pointLabel(name, aid, 'pt aux');
     }
-    for (const a of ax.angles || []) aux.add(angleMark(a, 0xb0114f, 'ang'));
-    const dashed = [...extensions(part), ...(ax.dashed || []).map(([a, b]) => [P[a], P[b]])];
-    for (const pts of dashed) aux.add(line(pts, { color: AUX, width: 2, dashed: true, depthTest: false, order: 3 }));
-    groups[id] = { hi, aux };
-    root.add(hi, aux);
+    for (const name of [...(ax.labels || []), ...(m.aid_labels || [])]) {
+      if (labelled.has(name) || !onScreen.has(name)) continue;
+      labelled.add(name);
+      pointLabel(name, aid, 'pt aux');
+    }
+    for (const a of ax.angles || []) aid.add(angleMark(a, 0xb0114f, 'ang'));
+
+    // An aux point on a base edge produced (outside the solid): dashed extension from the nearer end of the edge.
+    const ends = new Set(edges.flatMap((e) => e.p));
+    const names = new Set([...(ax.points || []), ...flat(ax.lines), ...(hl.lines || []).flatMap((l) => l.pts)]);
+    const tol = ref * 1e-3;
+    const dashed = [];
+    for (const x of names) {
+      if (!(m.aux_points || {})[x] || ends.has(x)) continue;
+      const X = P[x];
+      const cand = [];
+      for (const { p: [a, b] } of edges) {
+        const A = P[a];
+        const AB = P[b].clone().sub(A);
+        const t = X.clone().sub(A).dot(AB) / AB.lengthSq();
+        if (t > -1e-3 && t < 1 + 1e-3) continue;
+        if (X.clone().sub(A).addScaledVector(AB, -t).length() > tol) continue;
+        cand.push(t < 0 ? A : P[b]);
+      }
+      cand.sort((e1, e2) => e1.distanceTo(X) - e2.distanceTo(X));
+      const kept = [];
+      for (const E of cand) {
+        if (kept.some((K) => Math.abs(E.distanceTo(K) + K.distanceTo(X) - E.distanceTo(X)) < tol)) continue;
+        kept.push(E);
+        dashed.push([E, X]);
+      }
+    }
+    for (const [a, b] of ax.dashed || []) dashed.push([P[a], P[b]]);
+    for (const pts of dashed) aid.add(line(pts, { color: AUX, width: 2, dashed: true, depthTest: false, order: 3 }));
+    root.add(aid);
   }
-  const extent = [...Object.values(P), ...Object.values(solids).flatMap((o) => o.rings.flat())];
-  return { m, root, given, groups, center, radius, extent, lineMats };
+  return { m, root, given, center, radius, extent, lineMats, hasAids, hasGiven: lens.length + angs.length > 0, hasLabels: nLabels > 0 };
 }
 
 function build(model) {
   const stage = $('stage');
+  const FOV = 28; // fixed: portrait screens move the camera back instead of widening the view
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 1000);
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 1000);
   camera.up.set(0, 0, 1);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -397,17 +444,25 @@ function build(model) {
   hint.textContent = 'Drag to rotate · Pinch or scroll to zoom';
   stage.append(hint);
 
+  let touched = false;
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.addEventListener('start', () => hint.classList.add('gone'), { once: true });
+  controls.addEventListener('start', () => { touched = true; hint.classList.add('gone'); });
   controls.enableDamping = true;
 
   const partIds = Object.keys(model.parts);
   const defs = model.params || [];
   const vars = Object.fromEntries(defs.map((p) => [p.id, p.value]));
-  const state = { part: params.get('p') && model.parts[params.get('p')] ? params.get('p') : partIds[0], aux: params.get('aux') !== '0', given: true, letters: true, answer: false };
-  const live = () => defs.filter((p) => !p.parts || p.parts.includes(state.part));
+  const state = { part: params.get('p') && model.parts[params.get('p')] ? params.get('p') : partIds[0],
+    aids: params.get('aids') === '1' || params.get('aux') === '1', given: true, letters: true, answer: false };
+  const live = () => defs.filter((p) => forPart(p, state.part) && (!p.aid || state.aids));
+
+  // Reference size of a Part at the default slider values: dashes, arcs and label offsets keep it while a slider moves.
+  const refs = {};
+  const refFor = (id) => (refs[id] ??= geometry(resolve(model, Object.fromEntries(defs.map((p) => [p.id, p.value]))), id, false).radius);
+
   let W = null;
   let size = [1, 1];
+  let framed = null;
   const rebuild = () => {
     if (W) {
       scene.remove(W.root);
@@ -418,15 +473,11 @@ function build(model) {
       });
     }
     const on = live();
-    W = makeWorld(resolve(model, Object.fromEntries(defs.map((p) => [p.id, on.includes(p) ? vars[p.id] : p.value]))));
+    W = makeWorld(resolve(model, Object.fromEntries(defs.map((p) => [p.id, on.includes(p) ? vars[p.id] : p.value]))), state.part, state.aids, refFor(state.part));
     for (const mat of W.lineMats) mat.resolution.set(...size);
     scene.add(W.root);
   };
   rebuild();
-  camera.near = W.radius * 0.02;
-  camera.far = W.radius * 80;
-  controls.minDistance = W.radius * 0.6;
-  controls.maxDistance = W.radius * 12;
 
   const decimals = (step) => Math.max(0, Math.min(4, Math.ceil(-Math.log10(step || 1) - 1e-9)));
   const renderParams = () => {
@@ -449,24 +500,24 @@ function build(model) {
         rebuild();
         refresh();
       });
-      row.append(name, input, out);
+      row.append(name, out, input);
       return row;
     }));
   };
 
   const setVis = (g, v) => g.traverse((o) => { o.visible = v; });
   const refresh = () => {
-    for (const id of partIds) {
-      setVis(W.groups[id].hi, id === state.part);
-      setVis(W.groups[id].aux, id === state.part && state.aux);
-    }
     setVis(W.given, state.given);
     document.body.classList.toggle('noletters', !state.letters);
     for (const b of $('parts').children) b.setAttribute('aria-pressed', String(b.dataset.id === state.part));
-    $('t-aux').setAttribute('aria-pressed', String(state.aux));
+    $('t-aids').hidden = !W.hasAids;
+    $('t-given').hidden = !W.hasGiven;
+    $('t-letters').hidden = !W.hasLabels;
+    $('t-aids').setAttribute('aria-pressed', String(state.aids));
     $('t-given').setAttribute('aria-pressed', String(state.given));
     $('t-letters').setAttribute('aria-pressed', String(state.letters));
-    const lines = W.m.parts[state.part].answer || [];
+    const part = W.m.parts[state.part];
+    const lines = part.answer || [];
     $('t-answer').hidden = !lines.length;
     $('t-answer').setAttribute('aria-pressed', String(state.answer));
     const ans = $('answer');
@@ -474,47 +525,31 @@ function build(model) {
     ans.replaceChildren(...lines.map((t) => Object.assign(document.createElement('p'), { textContent: t })));
     const legend = $('legend');
     legend.replaceChildren();
-    for (const it of W.m.parts[state.part].legend || []) {
-      const s = document.createElement('span');
-      if (it.color) {
-        const sw = document.createElement('i');
-        sw.style.background = it.color;
-        s.append(sw);
+    if (state.aids) {
+      for (const it of part.legend || []) {
+        const s = document.createElement('span');
+        if (it.color) {
+          const sw = document.createElement('i');
+          sw.style.background = it.color;
+          s.append(sw);
+        }
+        s.append(it.text);
+        legend.append(s);
       }
-      s.append(it.text);
+    } else if (W.hasAids) {
+      const s = document.createElement('span');
+      s.className = 'hint-aids';
+      const b = document.createElement('b');
+      b.textContent = 'Aids';
+      s.append('Tap ', b, ` for hints${partIds.length > 1 ? ` on ${part.tab || state.part}` : ''}`);
       legend.append(s);
     }
   };
 
   $('qid').textContent = model.id;
   document.title = `${model.id} · HKDSE 3D`;
-  if (partIds.length > 1) {
-    for (const id of partIds) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.dataset.id = id;
-      b.textContent = model.parts[id].tab || id;
-      b.addEventListener('click', () => {
-        state.part = id;
-        state.answer = false;
-        const u = new URL(location.href);
-        u.searchParams.set('p', id);
-        history.replaceState(null, '', u);
-        if (defs.length) {
-          rebuild();
-          renderParams();
-        }
-        refresh();
-      });
-      $('parts').append(b);
-    }
-  }
-  $('ctrl').hidden = false;
-  for (const k of ['aux', 'given', 'letters', 'answer']) {
-    $(`t-${k}`).addEventListener('click', () => { state[k] = !state[k]; refresh(); });
-  }
 
-  // Look from `view.dir` (fitted to the question's figure) and frame the whole model.
+  // Look from `view.dir` (fitted to the question's figure) and frame what the Part shows.
   const resetView = () => {
     const v = model.view || {};
     const dir = v.dir || (v.position ? v.position.map((x, i) => x - (v.target || W.center.toArray())[i]) : [-1, -1.2, 0.9]);
@@ -536,11 +571,53 @@ function build(model) {
       const z = r.dot(d);
       dist = Math.max(dist, z + Math.abs(r.dot(right)) / (tv * camera.aspect), z + Math.abs(r.dot(up)) / tv);
     }
+    camera.near = W.radius * 0.02;
+    camera.far = W.radius * 80;
+    camera.updateProjectionMatrix();
+    controls.minDistance = W.radius * 0.6;
+    controls.maxDistance = W.radius * 12;
     camera.position.copy(target).addScaledVector(d, dist * 1.15);
     controls.target.copy(target);
     controls.update();
+    framed = { center: W.center.clone(), radius: W.radius };
+  };
+  // After a Part or Aids change: keep the student's angle unless the framing really changed.
+  const maybeRefit = () => {
+    if (W.center.distanceTo(framed.center) > 0.08 * framed.radius || Math.abs(W.radius - framed.radius) / framed.radius > 0.12) resetView();
   };
   $('reset').addEventListener('click', resetView);
+
+  if (partIds.length > 1) {
+    for (const id of partIds) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.id = id;
+      b.textContent = model.parts[id].tab || id;
+      b.addEventListener('click', () => {
+        state.part = id;
+        state.answer = false;
+        const u = new URL(location.href);
+        u.searchParams.set('p', id);
+        history.replaceState(null, '', u);
+        rebuild();
+        renderParams();
+        maybeRefit();
+        refresh();
+      });
+      $('parts').append(b);
+    }
+  }
+  $('ctrl').hidden = false;
+  $('t-aids').addEventListener('click', () => {
+    state.aids = !state.aids;
+    rebuild();
+    renderParams();
+    maybeRefit();
+    refresh();
+  });
+  for (const k of ['given', 'letters', 'answer']) {
+    $(`t-${k}`).addEventListener('click', () => { state[k] = !state[k]; refresh(); });
+  }
 
   const resize = () => {
     const w = stage.clientWidth || 1;
@@ -548,13 +625,16 @@ function build(model) {
     renderer.setSize(w, h);
     labelRenderer.setSize(w, h);
     camera.aspect = w / h;
-    // keep the horizontal field of view in portrait so the model is never cropped sideways
-    camera.fov = camera.aspect < 1 ? (2 * Math.atan(Math.tan((35 * Math.PI) / 360) / camera.aspect) * 180) / Math.PI : 35;
     camera.updateProjectionMatrix();
     size = [w, h];
     for (const mat of W.lineMats) mat.resolution.set(w, h);
+    if (!touched && framed) resetView();
   };
-  new ResizeObserver(resize).observe(stage);
+  let rafResize = 0;
+  new ResizeObserver(() => {
+    if (rafResize) return;
+    rafResize = requestAnimationFrame(() => { rafResize = 0; resize(); });
+  }).observe(stage);
   renderParams();
   resize();
   resetView();

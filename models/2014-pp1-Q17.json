@@ -48,7 +48,7 @@
     "faces": [{"pts": ["P", "Q", "N", "M"], "color": "#ea580c"}, {"pts": ["M", "B", "P"], "color": "#2563eb"}]
    },
    "aux": {
-    "points": ["P", "Q", "M", "N", "K"],
+    "points": ["K"],
     "lines": [["M", "K"]],
     "angles": [{"at": "B", "from": "M", "to": "P", "text": "35.7°"}, {"at": "K", "from": "M", "to": "Q", "right": true}]
    },
@@ -59,7 +59,8 @@
     "Height of the trapezium h = √(9.310² − ((10 − 5)/2)²) ≈ 8.968 cm",
     "Area = (1/2)(5 + 10)(8.968) ≈ 67.26 cm² < 70 cm²",
     "The claim is agreed."
-   ]
+   ],
+   "show": {"points": ["P", "Q", "M", "N"], "edges": [["P", "Q"], ["Q", "N"], ["N", "M"], ["M", "P"]]}
   }
  },
  "view": {"dir": [0.38419, -0.85887, 0.33874]}

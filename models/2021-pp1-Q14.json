@@ -1,16 +1,6 @@
 {
  "id": "2021-pp1-Q14",
- "points": {
-  "O1": [-30, 0, 0],
-  "X": [-30, 0, 20],
-  "A": [-20, 0, 0],
-  "O2": [0, 0, 0],
-  "Y": [0, 0, 24],
-  "B": [10, 0, 0],
-  "O3": [45, 0, 0],
-  "Z": [45, 0, 21],
-  "C": [65, 0, 0]
- },
+ "points": {"X": [-30, 0, 20], "Y": [0, 0, 24], "Z": [45, 0, 21]},
  "solids": [
   {"id": "X", "type": "frustum", "center": [-30, 0, 0], "height": 20, "r1": 10, "r2": 10},
   {"id": "Y", "type": "frustum", "center": [0, 0, 0], "height": 24, "r1": 10, "r2": 0},
@@ -29,7 +19,8 @@
     {"color": "#dc2626", "text": "r = base radius of Y"}
    ],
    "highlight": {"solids": [{"id": "Y", "color": "#2563eb"}], "lines": [{"pts": ["O2", "B"], "color": "#dc2626"}]},
-   "answer": ["Let r cm be the base radius of Y", "(1/3)πr²(24) = 800π", "r = 10", "The base radius of Y is 10 cm."]
+   "answer": ["Let r cm be the base radius of Y", "(1/3)πr²(24) = 800π", "r = 10", "The base radius of Y is 10 cm."],
+   "aux": {"labels": ["O2", "B"]}
   },
   "b": {
    "tab": "(b)",
@@ -68,5 +59,6 @@
    ]
   }
  },
- "view": {"position": [60.5571, -134.0551, 61.303], "target": [17, 0, 10]}
+ "view": {"position": [60.5571, -134.0551, 61.303], "target": [17, 0, 10]},
+ "aux_points": {"O1": [-30, 0, 0], "A": [-20, 0, 0], "O2": [0, 0, 0], "B": [10, 0, 0], "O3": [45, 0, 0], "C": [65, 0, 0]}
 }

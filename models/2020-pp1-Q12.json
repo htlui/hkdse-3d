@@ -1,14 +1,6 @@
 {
  "id": "2020-pp1-Q12",
- "points": {
-  "V": [0, 0, 36],
-  "O1": [0, 0, 0],
-  "O2": [0, 0, 12],
-  "O3": [0, 0, 24],
-  "A": [15, 0, 0],
-  "B": [10, 0, 12],
-  "C": [5, 0, 24]
- },
+ "points": {},
  "solids": [
   {"id": "bottom", "type": "frustum", "center": [0, 0, 0], "height": 12, "r1": 15, "r2": 10},
   {"id": "middle", "type": "frustum", "center": [0, 0, 12], "height": 12, "r1": 10, "r2": 5},
@@ -34,7 +26,7 @@
    "tab": "(b)",
    "legend": [{"color": "#ea580c", "text": "Middle part, curved surface"}, {"text": "Radii 10 cm and 5 cm"}],
    "highlight": {"solids": [{"id": "middle", "color": "#ea580c"}], "lines": [{"pts": ["B", "C"], "color": "#dc2626"}]},
-   "aux": {"lines": [["V", "B"], ["V", "C"]]},
+   "aux": {"lines": [["V", "B"], ["V", "C"]], "labels": ["V", "B", "C"]},
    "answer": [
     "Slant heights: √(10² + 24²) = 26 cm and √(5² + 12²) = 13 cm",
     "Curved surface area = π(10)(26) − π(5)(13) = 260π − 65π",
@@ -42,5 +34,14 @@
    ]
   }
  },
- "view": {"position": [34.8457, -107.2441, 59.0424], "target": [0, 0, 18]}
+ "view": {"position": [34.8457, -107.2441, 59.0424], "target": [0, 0, 18]},
+ "aux_points": {
+  "V": [0, 0, 36],
+  "O1": [0, 0, 0],
+  "O2": [0, 0, 12],
+  "O3": [0, 0, 24],
+  "A": [15, 0, 0],
+  "B": [10, 0, 12],
+  "C": [5, 0, 24]
+ }
 }

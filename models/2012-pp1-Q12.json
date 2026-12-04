@@ -1,19 +1,40 @@
 {
  "id": "2012-pp1-Q12",
- "points": {"O": [0, 0, 0], "A": [0, 0, 60], "B": [0, 0, -36], "C": [48, 0, -36]},
- "aux_points": {"E": [30, 0, 0]},
+ "points": {},
+ "aux_points": {"E": [30, 0, 0], "O": [0, 0, 0], "A": [0, 0, 60], "B": [0, 0, -36], "C": [48, 0, -36]},
  "solids": [
-  {"id": "x", "type": "hemisphere", "center": [0, 0, 0], "r": 60},
-  {"id": "cone", "type": "frustum", "center": [0, 0, -36], "height": 96, "r1": 48, "r2": 0},
-  {"id": "under", "type": "frustum", "center": [0, 0, -36], "height": 36, "r1": 48, "r2": 30}
+  {"id": "x", "type": "hemisphere", "center": [0, 0, 0], "r": 60, "parts": ["b-i", "b-ii"]},
+  {
+   "id": "cone",
+   "type": "frustum",
+   "center": [0, 0, -36],
+   "height": 96,
+   "r1": 48,
+   "r2": 0,
+   "parts": ["a", "b-ii"]
+  },
+  {
+   "id": "under",
+   "type": "frustum",
+   "center": [0, 0, -36],
+   "height": 36,
+   "r1": 48,
+   "r2": 30,
+   "parts": ["b-ii"],
+   "aid": true
+  }
  ],
  "faces": [],
- "edges": [["A", "B"], ["B", "C"], ["O", "C"]],
+ "edges": [
+  {"p": ["A", "B"], "parts": ["a", "b-ii"]},
+  {"p": ["B", "C"], "parts": ["a", "b-ii"]},
+  {"p": ["O", "C"], "parts": ["b-i", "b-ii"]}
+ ],
  "given": {
   "lengths": [
-   {"p": ["A", "B"], "value": 96, "text": "96 cm"},
-   {"p": ["B", "C"], "value": 48, "text": "48 cm"},
-   {"p": ["O", "C"], "value": 60, "text": "60 cm"}
+   {"p": ["A", "B"], "value": 96, "text": "96 cm", "parts": ["a", "b-ii"]},
+   {"p": ["B", "C"], "value": 48, "text": "48 cm", "parts": ["a", "b-ii"]},
+   {"p": ["O", "C"], "value": 60, "text": "60 cm", "parts": ["b-i", "b-ii"]}
   ]
  },
  "parts": {
@@ -53,5 +74,6 @@
    ]
   }
  },
- "view": {"dir": [0.00511, -0.9759, 0.21814]}
+ "view": {"dir": [0.00511, -0.9759, 0.21814]},
+ "aid_labels": ["O", "A", "B", "C"]
 }

@@ -1,20 +1,25 @@
 {
  "id": "2022-pp1-Q13",
- "points": {"A": [18, 0, 10], "B": [42, 0, 23.75]},
+ "points": {},
  "solids": [
   {"id": "small", "type": "sphere", "center": [-20, 0, 6], "r": 6},
   {"id": "large", "type": "sphere", "center": [-3, 0, 9], "r": 9},
-  {"id": "A", "type": "frustum", "center": [18, 0, 0], "height": 10, "r1": 6, "r2": 0},
-  {"id": "B", "type": "frustum", "center": [42, 0, 0], "height": 23.75, "r1": 12, "r2": 0}
+  {"id": "A", "type": "frustum", "center": [18, 0, 0], "height": 10, "r1": 6, "r2": 0, "parts": ["b"]},
+  {"id": "B", "type": "frustum", "center": [42, 0, 0], "height": 23.75, "r1": 12, "r2": 0, "parts": ["b"]}
  ],
  "faces": [],
- "edges": [["O2", "F"], ["C1", "A"], ["C1", "D"], ["C2", "E"]],
+ "edges": [
+  ["O2", "F"],
+  {"p": ["C1", "A"], "parts": ["b"]},
+  {"p": ["C1", "D"], "parts": ["b"]},
+  {"p": ["C2", "E"], "parts": ["b"]}
+ ],
  "given": {
   "lengths": [
    {"p": ["O2", "F"], "value": 9, "text": "9 cm"},
-   {"p": ["C1", "A"], "value": 10, "text": "10 cm"},
-   {"p": ["C1", "D"], "value": 6, "text": "6 cm"},
-   {"p": ["C2", "E"], "value": 12, "text": "12 cm"}
+   {"p": ["C1", "A"], "value": 10, "text": "10 cm", "parts": ["b"]},
+   {"p": ["C1", "D"], "value": 6, "text": "6 cm", "parts": ["b"]},
+   {"p": ["C2", "E"], "value": 12, "text": "12 cm", "parts": ["b"]}
   ]
  },
  "parts": {
@@ -44,7 +49,8 @@
     "Volume of B / volume of A = 1140/120 = 19/2",
     "(Base radius of B / base radius of A)³ = (12/6)³ = 8 ≠ 19/2",
     "A and B are not similar. The claim is not correct. (B is drawn with height 23.75 cm, from its volume.)"
-   ]
+   ],
+   "show": {"points": ["A", "B"]}
   }
  },
  "view": {"position": [54.6644, -125.1516, 55.88], "target": [14, 0, 8]},
@@ -55,6 +61,8 @@
   "C2": [42, 0, 0],
   "F": [6, 0, 9],
   "D": [24, 0, 0],
-  "E": [54, 0, 0]
+  "E": [54, 0, 0],
+  "A": [18, 0, 10],
+  "B": [42, 0, 23.75]
  }
 }

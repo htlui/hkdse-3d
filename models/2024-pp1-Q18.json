@@ -13,7 +13,7 @@
   },
   {
    "id": "xv",
-   "label": "X up plane QRS, ⟂ QS (from F)",
+   "label": "X up plane QRS (from F)",
    "unit": "cm",
    "min": -1.4,
    "max": 9.9,
@@ -86,12 +86,13 @@
     "angles": [{"at": "G", "from": "P", "to": "F", "text": "80°"}]
    },
    "aux": {
-    "points": ["G", "F", "X"],
+    "points": ["G", "F"],
     "lines": [["P", "G"], ["G", "F"]],
     "angles": [{"at": "G", "from": "P", "to": "S", "right": true}, {"at": "F", "from": "P", "to": "G", "right": true}]
    },
-   "answer": ["(1/3)(area △PQS)h = (1/3)(area △QRS)d", "d ≈ 8.064 cm", "PX ≥ d > 8 cm", "The claim is correct."]
+   "answer": ["(1/3)(area △PQS)h = (1/3)(area △QRS)d", "d ≈ 8.064 cm", "PX ≥ d > 8 cm", "The claim is correct."],
+   "show": {"points": ["X"], "dots": ["X"], "edges": [["P", "X"]]}
   }
  },
- "view": {"position": [-20, -14, 15], "target": [8, 4, 4]}
+ "view": {"dir": [-0.26326, -0.71939, 0.64279]}
 }

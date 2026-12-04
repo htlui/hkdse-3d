@@ -39,8 +39,8 @@
     "angles": [{"at": "N", "from": "A", "to": "M", "text": "∠ANM"}]
    },
    "aux": {
-    "points": ["N"],
-    "lines": [["M", "N"], ["A", "N"]],
+    "points": [],
+    "lines": [["A", "N"]],
     "angles": [
      {"at": "N", "from": "M", "to": "C", "right": true},
      {"at": "N", "from": "A", "to": "C", "text": "≈90.9°"}
@@ -51,8 +51,9 @@
     "∠ACB ≈ 67.68°, AN ≈ 26.03 cm",
     "CN² + AN² ≈ 783.08 ≠ AC² ≈ 791.80, so ∠ANC ≈ 90.94° ≠ 90°",
     "AN is not perpendicular to BC, so ∠ANM is not the angle between face BCM and the ground: disagree"
-   ]
+   ],
+   "show": {"points": ["N"], "dots": ["N"], "edges": [["M", "N"]]}
   }
  },
- "view": {"position": [-28.31, -17.39, 20.82], "target": [14.0, 9.762, 4.409]}
+ "view": {"dir": [-0.79872, -0.41049, 0.43994]}
 }

@@ -21,14 +21,7 @@
  "faces": [["A", "C", "D"], ["B", "C", "D"]],
  "edges": [["A", "C"], ["C", "D"], ["D", "A"], ["B", "C"], ["D", "B"]],
  "given": {
-  "lengths": [
-   {"p": ["A", "C"], "value": 20, "text": "20 cm"},
-   {
-    "p": ["A", "B"],
-    "value": "sqrt(800-400*sqrt(3)*cos(adb*pi/180))",
-    "text": "{sqrt(800-400*sqrt(3)*cos(adb*pi/180)):1} cm"
-   }
-  ],
+  "lengths": [{"p": ["A", "C"], "value": 20, "text": "20 cm"}, {"p": ["A", "B"], "text": "18 cm", "parts": ["b-i"]}],
   "angles": [
    {"at": "A", "from": "C", "to": "D", "deg": 45, "text": "45°"},
    {"at": "B", "from": "C", "to": "D", "deg": 30, "text": "30°"}
