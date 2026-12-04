@@ -313,6 +313,47 @@ function makeWorld(m, partId, aids, ref) {
     return g;
   };
 
+  // Horizontal ground reference plane (z = 0 by default) for questions that lie on or tilt above the ground.
+  if (m.ground) {
+    const gz = typeof m.ground === 'object' && m.ground.z !== undefined ? m.ground.z : 0;
+    const xs = extent.map((p) => p.x);
+    const ys = extent.map((p) => p.y);
+    let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const minSpan = ref * 0.9;
+    if (x1 - x0 < minSpan) { const c = (x0 + x1) / 2; x0 = c - minSpan / 2; x1 = c + minSpan / 2; }
+    if (y1 - y0 < minSpan) { const c = (y0 + y1) / 2; y0 = c - minSpan / 2; y1 = c + minSpan / 2; }
+    const pad = ref * 0.2;
+    x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+    const gw = x1 - x0, gh = y1 - y0;
+    const gnd = new THREE.Group();
+    const plane = new THREE.Mesh(
+      new THREE.PlaneGeometry(gw, gh),
+      new THREE.MeshBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })
+    );
+    plane.position.set((x0 + x1) / 2, (y0 + y1) / 2, gz - ref * 0.002);
+    plane.renderOrder = -2;
+    gnd.add(plane);
+    const zLine = gz - ref * 0.001;
+    const step = Math.max(gw, gh) / 6;
+    const nx = Math.max(2, Math.round(gw / step));
+    const ny = Math.max(2, Math.round(gh / step));
+    for (let i = 1; i < nx; i++) {
+      const x = x0 + (gw * i) / nx;
+      gnd.add(line([new THREE.Vector3(x, y0, zLine), new THREE.Vector3(x, y1, zLine)], { color: 0xcbd5e1, width: 1, opacity: 0.55, order: -1 }));
+    }
+    for (let j = 1; j < ny; j++) {
+      const y = y0 + (gh * j) / ny;
+      gnd.add(line([new THREE.Vector3(x0, y, zLine), new THREE.Vector3(x1, y, zLine)], { color: 0xcbd5e1, width: 1, opacity: 0.55, order: -1 }));
+    }
+    const corners = [
+      new THREE.Vector3(x0, y0, zLine), new THREE.Vector3(x1, y0, zLine),
+      new THREE.Vector3(x1, y1, zLine), new THREE.Vector3(x0, y1, zLine)
+    ];
+    gnd.add(line([...corners, corners[0]], { color: 0x64748b, width: 1.5, dashed: true, order: 0 }));
+    root.add(gnd);
+    extent.push(...corners);
+  }
+
   // Problem View: what the question (and this Part) states
   const base = new THREE.Group();
   const depthMat = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 8 });
